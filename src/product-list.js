@@ -27,7 +27,7 @@ function card(p) {
         </li>`;
 }
 
-function renderProducts(products) {
+export function renderProducts(products) {
   if (!products.length) {
     return `
       <div class="empty">
@@ -46,5 +46,3 @@ function renderProducts(products) {
       </ul>
       <p class="empty" id="no-match" hidden>Hiện không có máy nào trong mục này.</p>`;
 }
-
-module.exports = { renderProducts };

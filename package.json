@@ -2,13 +2,13 @@
   "name": "thu-nghiem",
   "version": "1.0.0",
   "description": "Website giới thiệu, sửa chữa và bán iPhone",
-  "main": "server.js",
   "scripts": {
-    "start": "node --env-file-if-exists=.env server.js",
-    "dev": "node --watch --env-file-if-exists=.env server.js"
+    "start": "wrangler dev --port 3000",
+    "deploy": "wrangler deploy"
   },
   "license": "MIT",
-  "dependencies": {
-    "express": "^4.22.3"
-  }
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  },
+  "private": true
 }

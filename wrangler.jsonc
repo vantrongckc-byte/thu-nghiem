@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Cấu hình chạy website trên Cloudflare Workers (gói miễn phí)
+  "name": "happyphone",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./public" },
+  // Kho lưu thông tin sản phẩm. Cloudflare tự tạo ở lần đầu đưa lên mạng.
+  "d1_databases": [{ "binding": "DB", "database_name": "happyphone" }],
+  // Kho lưu ảnh sản phẩm, cũng được tự tạo
+  "kv_namespaces": [{ "binding": "IMAGES" }],
+  "send_metrics": false
+}
