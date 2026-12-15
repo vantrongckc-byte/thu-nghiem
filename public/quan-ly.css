@@ -1,0 +1,267 @@
+.admin-nav {
+  flex-direction: row;
+  align-items: center;
+  padding-top: 0;
+}
+
+.admin-nav .menu {
+  width: auto;
+  gap: 16px;
+}
+
+.link {
+  font: inherit;
+  font-size: 15px;
+  background: none;
+  border: 0;
+  color: var(--accent);
+  min-height: 44px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.admin {
+  padding-top: 32px;
+  padding-bottom: 64px;
+}
+
+.admin h1 {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.error {
+  color: var(--red);
+  margin-top: 12px;
+}
+
+.error:empty {
+  display: none;
+}
+
+.login {
+  max-width: 340px;
+  margin: 32px auto;
+}
+
+.login .btn {
+  width: 100%;
+  margin-top: 16px;
+}
+
+label,
+.label {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+/* Cỡ chữ 16px để iPhone không tự phóng to khi bấm vào ô nhập */
+.admin input:not([type="checkbox"], [type="file"]),
+.admin select,
+.admin textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid #b4b4ba;
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-height: 46px;
+}
+
+.admin textarea {
+  resize: vertical;
+}
+
+/* Danh sách */
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.list-head .btn {
+  white-space: nowrap;
+}
+
+.rows {
+  list-style: none;
+}
+
+.rows > li {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.rows .none {
+  display: block;
+  color: var(--muted);
+}
+
+.rows img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+
+.rows img.no-photo {
+  object-fit: contain;
+  padding: 8px;
+}
+
+.rows strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.rows .info {
+  min-width: 0;
+}
+
+.rows .info span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.status {
+  display: flex;
+  background: var(--bg-soft);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.status button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 14px;
+  min-height: 40px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.status button[aria-pressed="true"] {
+  background: var(--green);
+  color: #fff;
+}
+
+.status button.is-sold[aria-pressed="true"] {
+  background: #48484a;
+}
+
+.link.danger {
+  color: var(--red);
+}
+
+/* Form thêm / sửa */
+.editor {
+  max-width: 600px;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+}
+
+.pick {
+  margin: 0;
+  position: relative;
+  font-size: 16px;
+}
+
+.pick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pick:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 12px;
+}
+
+.thumbs:not(:empty) {
+  margin-bottom: 12px;
+}
+
+.thumbs img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--bg-soft);
+}
+
+.thumbs figcaption {
+  font-size: 14px;
+}
+
+.thumbs .link {
+  display: block;
+  font-size: 14px;
+  text-align: left;
+  min-height: 34px;
+}
+
+.thumbs .main-photo {
+  display: block;
+  font-weight: 600;
+  line-height: 34px;
+}
+
+@media (max-width: 760px) {
+  .rows > li {
+    grid-template-columns: 72px 1fr;
+  }
+  .row-actions {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+  }
+}

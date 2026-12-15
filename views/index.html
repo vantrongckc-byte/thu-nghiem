@@ -3,57 +3,80 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trang chủ</title>
+  <title>Sửa &amp; bán iPhone Quận 10</title>
+  <meta name="description" content="Sửa chữa iPhone, thay pin dung lượng cao Molithor và bán iPhone tại Quận 10, TP. Hồ Chí Minh.">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <header>
     <div class="container">
       <nav>
-        <a href="/" class="logo">📱 Thử Nghiệm</a>
+        <a href="/" class="logo">Sửa &amp; bán iPhone Quận 10</a>
         <div class="menu">
-          <a href="/" class="active">Trang chủ</a>
-          <a href="/iphone">iPhone</a>
-          <a href="/thay-pin">Thay pin</a>
+          <a href="/" class="active" aria-current="page">Giới thiệu</a>
+          <a href="/sua-chua">Sửa chữa</a>
+          <a href="/san-pham">Sản phẩm</a>
         </div>
       </nav>
     </div>
   </header>
 
   <main>
-    <div class="container hero">
-      <h1>Chào mừng bạn!</h1>
-      <p>Đây là một website đơn giản được xây dựng bằng Node.js và Express. Hãy cùng tìm hiểu về chiếc điện thoại iPhone.</p>
-      <a href="/iphone" class="btn">Xem giới thiệu iPhone</a>
-      <img class="hero-wide" src="/images/home-hero.svg" alt="Minh hoạ cửa sổ trình duyệt và điện thoại">
+    <div class="container hero split">
+      <div>
+        <!-- CẦN ĐIỀN: tên của bạn -->
+        <h1>Chào bạn, mình là <span class="fill">[Tên của bạn]</span></h1>
+        <p>Mình sửa chữa và bán iPhone tại Quận 10, TP. Hồ Chí Minh. Công việc chính của mình là thay pin dung lượng cao Molithor.</p>
+        <div class="actions">
+          <a href="https://zalo.me/0933309192" class="btn" target="_blank" rel="noopener">Nhắn Zalo cho mình</a>
+          <a href="/san-pham" class="btn btn-outline">Xem máy đang bán</a>
+        </div>
+      </div>
+      <img class="round-photo" src="/images/molithor.jpg" width="800" height="800" alt="Chuyên thay pin iPhone dung lượng cao Molithor">
     </div>
 
     <section class="soft">
       <div class="container">
-        <h2>Website này có gì?</h2>
+        <h2>Mình đang làm gì</h2>
         <div class="grid">
           <div class="card">
-            <div class="icon">⚡</div>
-            <h3>Node.js</h3>
-            <p>Máy chủ được viết bằng Node.js với thư viện Express gọn nhẹ.</p>
+            <h3>Sửa chữa iPhone</h3>
+            <p>Thay pin dung lượng cao Molithor và sửa các lỗi thường gặp. Mình kiểm tra máy và báo giá trước, bạn đồng ý mới làm.</p>
+            <div class="actions"><a href="/sua-chua" class="btn btn-outline">Xem dịch vụ sửa chữa</a></div>
           </div>
           <div class="card">
-            <div class="icon">🎨</div>
-            <h3>Màu sắc đơn giản</h3>
-            <p>Giao diện trắng, xám nhạt và một màu xanh nhấn, dễ nhìn.</p>
+            <h3>Bán iPhone</h3>
+            <p>Mỗi máy đều có ảnh, giá, tình trạng và ghi rõ còn hàng hay đã bán, để bạn xem trước khi ghé.</p>
+            <div class="actions"><a href="/san-pham" class="btn btn-outline">Xem máy đang bán</a></div>
           </div>
-          <div class="card">
-            <div class="icon">📱</div>
-            <h3>Hiển thị tốt trên điện thoại</h3>
-            <p>Bố cục tự co giãn theo kích thước màn hình.</p>
-          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container text">
+        <h2>Về mình</h2>
+        <!-- CẦN ĐIỀN: câu chuyện của bạn -->
+        <p><span class="fill">[Vài câu về bạn: bắt đầu làm nghề từ khi nào, vì sao chọn sửa iPhone, điều bạn muốn khách hàng nhớ về mình.]</span></p>
+      </div>
+    </section>
+
+    <section class="soft" id="lien-he">
+      <div class="container contact">
+        <h2>Liên hệ với mình</h2>
+        <p>Địa chỉ: <strong>Quận 10, TP. Hồ Chí Minh</strong></p>
+        <p>Điện thoại / Zalo: <strong><a href="tel:0933309192">09 3330 9192</a></strong></p>
+        <p>Giờ làm việc: <strong>9h30 – 20h00</strong></p>
+        <div class="actions">
+          <a href="https://zalo.me/0933309192" class="btn" target="_blank" rel="noopener">Nhắn Zalo</a>
+          <a href="tel:0933309192" class="btn btn-outline">Gọi ngay</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">© 2026 Thử Nghiệm. Xây dựng bằng Node.js.</div>
+    <div class="container">© 2026 Sửa &amp; bán iPhone Quận 10. iPhone là thương hiệu của Apple Inc.</div>
   </footer>
 </body>
 </html>

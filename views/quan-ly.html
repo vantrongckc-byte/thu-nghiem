@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Quản lý sản phẩm</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/quan-ly.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav class="admin-nav">
+        <span class="logo">Quản lý</span>
+        <div class="menu">
+          <a href="/san-pham" target="_blank">Xem trang bán</a>
+          <button type="button" class="link" id="logout" hidden>Đăng xuất</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container admin">
+    <form id="login" class="login" hidden>
+      <h1>Đăng nhập</h1>
+      <input type="text" name="username" value="quan-ly" autocomplete="username" hidden>
+      <label for="password">Mật khẩu</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button class="btn">Đăng nhập</button>
+      <p class="error" role="alert"></p>
+    </form>
+
+    <div id="list-view" hidden>
+      <div class="list-head">
+        <p id="summary"></p>
+        <button type="button" class="btn" id="add">Thêm máy</button>
+      </div>
+      <p class="error" id="list-error" role="alert"></p>
+      <ul id="rows" class="rows"></ul>
+    </div>
+
+    <form id="editor" class="editor" hidden>
+      <h1 id="editor-title"></h1>
+
+      <div class="field">
+        <span class="label" id="photo-label">Ảnh (tối đa 8, ảnh đầu tiên là ảnh chính)</span>
+        <div class="thumbs" id="thumbs" aria-labelledby="photo-label"></div>
+        <label class="btn btn-outline pick">Chọn ảnh<input type="file" id="files" accept="image/*" multiple></label>
+      </div>
+
+      <div class="field">
+        <label for="name">Tên máy</label>
+        <input id="name" required maxlength="120" placeholder="iPhone 13 Pro Max" autocomplete="off">
+      </div>
+      <div class="pair">
+        <div class="field">
+          <label for="storage">Bộ nhớ</label>
+          <select id="storage">
+            <option value="">Không ghi</option>
+            <option>64GB</option><option>128GB</option><option>256GB</option><option>512GB</option><option>1TB</option><option>2TB</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="color">Màu</label>
+          <input id="color" maxlength="40" autocomplete="off">
+        </div>
+      </div>
+      <div class="pair">
+        <div class="field">
+          <label for="condition">Tình trạng máy</label>
+          <input id="condition" maxlength="80" placeholder="Đẹp 99%" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="battery">Pin còn (%)</label>
+          <input id="battery" type="number" inputmode="numeric" min="0" max="100">
+        </div>
+      </div>
+      <div class="field">
+        <label for="price">Giá bán (đồng)</label>
+        <input id="price" inputmode="numeric" placeholder="Để trống sẽ hiện “Liên hệ”" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="description">Mô tả thêm</label>
+        <textarea id="description" rows="4" maxlength="2000" placeholder="Phụ kiện đi kèm, bảo hành, lỗi nếu có..."></textarea>
+      </div>
+      <label class="check"><input type="checkbox" id="sold"> Máy này đã bán</label>
+
+      <p class="error" id="editor-error" role="alert"></p>
+      <div class="actions">
+        <button class="btn" id="save">Lưu</button>
+        <button type="button" class="btn btn-outline" id="cancel">Huỷ</button>
+      </div>
+    </form>
+  </main>
+  <script src="/quan-ly.js"></script>
+</body>
+</html>
