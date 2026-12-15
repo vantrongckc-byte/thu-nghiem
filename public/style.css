@@ -191,14 +191,6 @@ section h2 {
   margin-top: 12px;
 }
 
-/* Chỗ chờ điền thông tin thật */
-.fill {
-  background: #fff3b8;
-  color: var(--text);
-  border-radius: 4px;
-  padding: 0 6px;
-}
-
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
