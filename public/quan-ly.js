@@ -199,9 +199,38 @@ async function shrink(file) {
   }
 }
 
-$('files').addEventListener('change', async () => {
+function pickHint() {
+  const agent = navigator.userAgent;
+  if (/Zalo|FBAN|FBAV/i.test(agent)) return 'Bạn đang mở trong Zalo hoặc Facebook nên có thể chỉ chọn được 1 ảnh. Hãy mở trang này bằng Chrome hoặc Safari.';
+  if (/Android/i.test(agent)) return 'Nhấn giữ ảnh đầu tiên, rồi chạm thêm các ảnh khác.';
+  if (/iPhone|iPad/i.test(agent)) return 'Chạm lần lượt vào từng ảnh, rồi bấm Thêm (hoặc Xong).';
+  const key = /Mac/i.test(agent) ? 'Command (⌘)' : 'Ctrl';
+  return `Giữ phím ${key} rồi bấm vào từng ảnh, hoặc kéo nhiều ảnh thả vào đây.`;
+}
+
+$('pick-hint').textContent = pickHint();
+
+$('files').addEventListener('change', () => {
   const files = [...$('files').files];
   $('files').value = '';
+  addPhotos(files);
+});
+
+// Kéo thả nhiều ảnh trên máy tính
+$('editor').addEventListener('dragover', (event) => {
+  event.preventDefault();
+  $('drop').classList.add('over');
+});
+$('editor').addEventListener('dragleave', (event) => {
+  if (!$('editor').contains(event.relatedTarget)) $('drop').classList.remove('over');
+});
+$('editor').addEventListener('drop', (event) => {
+  event.preventDefault();
+  $('drop').classList.remove('over');
+  if (!$('save').disabled) addPhotos([...event.dataTransfer.files]);
+});
+
+async function addPhotos(files) {
   $('editor-error').textContent = '';
   $('save').disabled = true;
   for (const file of files) {
@@ -217,7 +246,7 @@ $('files').addEventListener('change', async () => {
     }
   }
   $('save').disabled = false;
-});
+}
 
 // Tự thêm dấu chấm ngăn cách hàng nghìn khi gõ giá
 $('price').addEventListener('input', () => {
@@ -231,9 +260,11 @@ $('editor').addEventListener('submit', async (event) => {
   $('save').disabled = true;
   $('save').textContent = 'Đang lưu...';
   try {
-    for (const photo of photos) {
+    for (const [i, photo] of photos.entries()) {
+      $('save').textContent = `Đang tải ảnh ${i + 1}/${photos.length}...`;
       if (!photo.url) photo.url = (await api('POST', '/images', photo.blob)).url;
     }
+    $('save').textContent = 'Đang lưu...';
     const digits = $('price').value.replace(/\D/g, '');
     const product = {
       name: $('name').value,

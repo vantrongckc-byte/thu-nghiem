@@ -4,6 +4,9 @@ const esc = (value) => String(value).replace(/[&<>"']/g, (c) => escapes[c]);
 
 const price = (p) => (p.price === null ? 'Liên hệ' : `${p.price.toLocaleString('vi-VN')}đ`);
 
+const chatButtons = (zaloText) => `<a class="btn" href="https://zalo.me/0933309192" target="_blank" rel="noopener">${zaloText}</a>
+            <a class="btn btn-outline" href="https://m.me/molithorhcm" target="_blank" rel="noopener">Nhắn Facebook</a>`;
+
 function card(p) {
   const specs = [p.storage, p.color, p.condition, p.battery !== null && `Pin ${p.battery}%`].filter(Boolean);
   const photos = p.images.length
@@ -22,7 +25,7 @@ function card(p) {
             <p class="specs">${specs.map(esc).join(' · ')}</p>
             ${p.description ? `<p class="description">${esc(p.description)}</p>` : ''}
             <p class="price">${price(p)}</p>
-            ${p.sold ? '' : '<a class="btn" href="https://zalo.me/0933309192" target="_blank" rel="noopener">Hỏi mua qua Zalo</a>'}
+            ${p.sold ? '' : chatButtons('Hỏi mua qua Zalo')}
           </div>
         </li>`;
 }
@@ -31,8 +34,8 @@ export function renderProducts(products) {
   if (!products.length) {
     return `
       <div class="empty">
-        <p>Danh sách máy đang được cập nhật. Bạn nhắn Zalo để hỏi máy đang có nhé.</p>
-        <a class="btn" href="https://zalo.me/0933309192" target="_blank" rel="noopener">Nhắn Zalo</a>
+        <p>Danh sách máy đang được cập nhật. Bạn nhắn Zalo hoặc Facebook để hỏi máy đang có nhé.</p>
+        <div class="actions">${chatButtons('Nhắn Zalo')}</div>
       </div>`;
   }
   const sold = products.filter((p) => p.sold).length;

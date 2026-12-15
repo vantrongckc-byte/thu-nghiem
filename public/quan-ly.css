@@ -220,6 +220,18 @@ label,
   outline-offset: 2px;
 }
 
+.hint {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.drop.over {
+  outline: 2px dashed var(--accent);
+  outline-offset: 8px;
+  border-radius: 10px;
+}
+
 .thumbs {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));

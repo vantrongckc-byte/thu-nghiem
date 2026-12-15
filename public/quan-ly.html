@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <title>Quản lý – Happyphone</title>
+  <link rel="icon" type="image/png" href="/images/icon.png">
+  <link rel="apple-touch-icon" href="/images/icon.png">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/quan-ly.css">
 </head>
@@ -43,10 +45,11 @@
     <form id="editor" class="editor" hidden>
       <h1 id="editor-title"></h1>
 
-      <div class="field">
+      <div class="field drop" id="drop">
         <span class="label" id="photo-label">Ảnh (tối đa 8, ảnh đầu tiên là ảnh chính)</span>
         <div class="thumbs" id="thumbs" aria-labelledby="photo-label"></div>
-        <label class="btn btn-outline pick">Chọn ảnh<input type="file" id="files" accept="image/*" multiple></label>
+        <label class="btn btn-outline pick">Chọn nhiều ảnh<input type="file" id="files" accept="image/*" multiple aria-describedby="pick-hint"></label>
+        <p class="hint" id="pick-hint"></p>
       </div>
 
       <div class="field">

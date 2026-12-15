@@ -77,6 +77,12 @@ nav {
   white-space: nowrap;
 }
 
+.logo img {
+  display: block;
+  width: auto;
+  height: 28px;
+}
+
 .menu {
   display: flex;
   gap: 24px;
@@ -121,6 +127,22 @@ nav {
 .btn-outline {
   background: transparent;
   color: var(--accent);
+}
+
+/* Biểu tượng tự hiện trên mọi nút dẫn tới Zalo và Facebook */
+.btn[href*="zalo.me"]::before,
+.btn[href*="m.me"]::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin: -4px 10px -4px -8px;
+  vertical-align: middle;
+  background: url("/images/zalo.svg") center / contain no-repeat;
+}
+
+.btn[href*="m.me"]::before {
+  background-image: url("/images/facebook.svg");
 }
 
 .actions {
@@ -471,12 +493,16 @@ section h2 {
   margin-top: 14px;
 }
 
+.product-body .btn + .btn {
+  margin-top: 8px;
+}
+
 .empty {
   color: var(--muted);
   padding: 24px 0;
 }
 
-.empty .btn {
+.empty .actions {
   margin-top: 16px;
 }
 
