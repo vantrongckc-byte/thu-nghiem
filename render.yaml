@@ -1,0 +1,22 @@
+# Cấu hình chạy website trên Render (render.com)
+services:
+  - type: web
+    name: happyphone
+    runtime: node
+    region: singapore
+    plan: 0.5c-512mb
+    branch: main
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    # Ổ lưu sản phẩm và ảnh, không bị mất khi cập nhật website
+    disk:
+      name: data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
+    envVars:
+      - key: TRUST_PROXY
+        value: "1"
+      # Render sẽ hỏi mật khẩu trang quản lý khi tạo website
+      - key: ADMIN_PASSWORD
+        sync: false
