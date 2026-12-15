@@ -1,25 +1,11 @@
-// Thông tin sản phẩm lưu trong cơ sở dữ liệu D1, ảnh lưu trong kho KV của Cloudflare
+// Kiểm tra và lưu sản phẩm (thông tin trong shop.js, ảnh trong kho KV của Cloudflare)
 import crypto from 'node:crypto';
+import { shop } from './shop.js';
 
 const MAX_IMAGES = 8;
 const IMAGE_URL = /^\/uploads\/[a-f0-9]{24}\.(jpg|png|webp)$/;
 
 export class InvalidProduct extends Error {}
-
-let tablesReady; // mỗi lần máy chủ khởi động chỉ cần kiểm tra bảng một lần
-
-export async function ready(db) {
-  tablesReady ??= db.batch([
-    db.prepare('CREATE TABLE IF NOT EXISTS products (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, sold INTEGER NOT NULL, data TEXT NOT NULL)'),
-    db.prepare('CREATE TABLE IF NOT EXISTS login_fails (ip TEXT PRIMARY KEY, count INTEGER NOT NULL, until INTEGER NOT NULL)'),
-  ]);
-  try {
-    await tablesReady;
-  } catch (error) {
-    tablesReady = undefined;
-    throw error;
-  }
-}
 
 function text(value, max) {
   return typeof value === 'string' ? value.trim().slice(0, max) : '';
@@ -55,47 +41,37 @@ function clean(input) {
   };
 }
 
-const toProduct = (row) => ({ id: row.id, createdAt: row.created_at, ...JSON.parse(row.data) });
 const imageKey = (url) => url.slice('/uploads/'.length);
-
-async function find(env, id) {
-  const row = await env.DB.prepare('SELECT * FROM products WHERE id = ?').bind(id).first();
-  return row && toProduct(row);
-}
 
 async function deleteImages(env, urls) {
   await Promise.all(urls.map((url) => env.IMAGES.delete(imageKey(url))));
 }
 
-// Máy còn hàng lên trước, trong mỗi nhóm thì máy mới thêm lên trước
-export async function list(env) {
-  const { results } = await env.DB.prepare('SELECT * FROM products ORDER BY sold, created_at DESC').all();
-  return results.map(toProduct);
-}
+export const list = (env) => shop(env).list();
 
 export async function create(env, input) {
-  const data = clean(input);
-  const id = crypto.randomBytes(6).toString('hex');
-  const createdAt = new Date().toISOString();
-  await env.DB.prepare('INSERT INTO products (id, created_at, sold, data) VALUES (?, ?, ?, ?)')
-    .bind(id, createdAt, data.sold ? 1 : 0, JSON.stringify(data)).run();
-  return { id, createdAt, ...data };
+  const product = {
+    id: crypto.randomBytes(6).toString('hex'),
+    createdAt: new Date().toISOString(),
+    ...clean(input),
+  };
+  await shop(env).save(product);
+  return product;
 }
 
 export async function update(env, id, changes) {
-  const old = await find(env, id);
+  const old = await shop(env).find(id);
   if (!old) return null;
-  const data = clean({ ...old, ...changes });
-  await env.DB.prepare('UPDATE products SET sold = ?, data = ? WHERE id = ?')
-    .bind(data.sold ? 1 : 0, JSON.stringify(data), id).run();
-  await deleteImages(env, old.images.filter((url) => !data.images.includes(url)));
-  return { id, createdAt: old.createdAt, ...data };
+  const product = { id, createdAt: old.createdAt, ...clean({ ...old, ...changes }) };
+  await shop(env).save(product);
+  await deleteImages(env, old.images.filter((url) => !product.images.includes(url)));
+  return product;
 }
 
 export async function remove(env, id) {
-  const old = await find(env, id);
+  const old = await shop(env).find(id);
   if (!old) return false;
-  await env.DB.prepare('DELETE FROM products WHERE id = ?').bind(id).run();
+  await shop(env).remove(id);
   await deleteImages(env, old.images);
   return true;
 }

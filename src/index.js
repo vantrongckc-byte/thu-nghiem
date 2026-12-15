@@ -6,6 +6,8 @@ import * as auth from './auth.js';
 import { renderProducts } from './product-list.js';
 import * as store from './store.js';
 
+export { Shop } from './shop.js';
+
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 
 // Đường dẫn của bản website cũ
@@ -67,14 +69,10 @@ async function handle(request, env) {
     });
   }
   if (path === '/san-pham') {
-    await store.ready(env.DB);
     const products = await store.list(env);
     return html(productsPage.replace('<!-- DANH_SACH_SAN_PHAM -->', () => renderProducts(products)));
   }
-  if (path.startsWith('/api/')) {
-    await store.ready(env.DB);
-    return api(request, env, path.slice('/api'.length));
-  }
+  if (path.startsWith('/api/')) return api(request, env, path.slice('/api'.length));
   if (MOVED[path]) return Response.redirect(new URL(MOVED[path], url).href, 301);
   return html(notFoundPage, 404);
 }

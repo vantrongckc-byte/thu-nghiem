@@ -6,9 +6,10 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "assets": { "directory": "./public" },
-  // Kho lưu thông tin sản phẩm. Cloudflare tự tạo ở lần đầu đưa lên mạng.
-  "d1_databases": [{ "binding": "DB", "database_name": "happyphone" }],
-  // Kho lưu ảnh sản phẩm, cũng được tự tạo
+  // Kho lưu thông tin sản phẩm (src/shop.js)
+  "durable_objects": { "bindings": [{ "name": "SHOP", "class_name": "Shop" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Shop"] }],
+  // Kho lưu ảnh sản phẩm. Cloudflare tự tạo ở lần đầu đưa lên mạng.
   "kv_namespaces": [{ "binding": "IMAGES" }],
   "send_metrics": false
 }

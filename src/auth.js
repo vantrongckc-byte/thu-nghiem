@@ -1,5 +1,6 @@
 // Đăng nhập trang quản lý bằng một mật khẩu duy nhất (ADMIN_PASSWORD)
 import crypto from 'node:crypto';
+import { shop } from './shop.js';
 
 const COOKIE = 'quanly';
 const SESSION_SECONDS = 30 * 24 * 60 * 60; // 30 ngày
@@ -31,21 +32,17 @@ export async function login(request, env, body) {
     return Response.json({ error: 'Website chưa được đặt mật khẩu quản lý (ADMIN_PASSWORD).' }, { status: 503 });
   }
   const ip = request.headers.get('CF-Connecting-IP') || 'local';
-  const now = Date.now();
-  await env.DB.prepare('DELETE FROM login_fails WHERE until < ?').bind(now).run();
-  const fails = await env.DB.prepare('SELECT count FROM login_fails WHERE ip = ?').bind(ip).first('count');
-  if (fails >= MAX_FAILS) {
+  if (await shop(env).countFails(ip) >= MAX_FAILS) {
     return Response.json({ error: 'Nhập sai quá nhiều lần. Hãy thử lại sau 15 phút.' }, { status: 429 });
   }
 
   if (typeof body.password !== 'string' || !same(body.password, env.ADMIN_PASSWORD)) {
-    await env.DB.prepare('INSERT INTO login_fails (ip, count, until) VALUES (?1, 1, ?2) ON CONFLICT (ip) DO UPDATE SET count = count + 1, until = ?2')
-      .bind(ip, now + LOCK_MS).run();
+    await shop(env).addFail(ip, LOCK_MS);
     return Response.json({ error: 'Mật khẩu chưa đúng.' }, { status: 401 });
   }
 
-  await env.DB.prepare('DELETE FROM login_fails WHERE ip = ?').bind(ip).run();
-  const expires = String(now + SESSION_SECONDS * 1000);
+  await shop(env).clearFails(ip);
+  const expires = String(Date.now() + SESSION_SECONDS * 1000);
   return Response.json({ ok: true }, {
     headers: { 'Set-Cookie': cookie(request, `${expires}.${sign(env, expires)}`, SESSION_SECONDS) },
   });
