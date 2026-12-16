@@ -47,6 +47,7 @@ async function loadList() {
     $('list-error').textContent = '';
     renderList();
     show('list-view');
+    loadStats();
   } catch (error) {
     if (error.status === 401) return show('login');
     show('list-view');
@@ -71,6 +72,48 @@ $('logout').addEventListener('click', async () => {
   await api('POST', '/logout').catch(() => {});
   show('login');
 });
+
+/* ---------- Thống kê ---------- */
+
+const LABELS = {
+  pages: ['Trang được xem', { '/': 'Giới thiệu', '/sua-chua': 'Sửa chữa', '/san-pham': 'Sản phẩm' }],
+  clicks: ['Bấm nút liên hệ', { zalo: 'Zalo', facebook: 'Facebook', call: 'Gọi điện' }],
+  sources: ['Khách đến từ', { facebook: 'Facebook', zalo: 'Zalo', google: 'Google', direct: 'Vào thẳng', other: 'Trang khác' }],
+  devices: ['Thiết bị', { phone: 'Điện thoại', computer: 'Máy tính' }],
+};
+const number = (value) => value.toLocaleString('vi-VN');
+
+let stats = null;
+let range = 'today';
+
+async function loadStats() {
+  try {
+    stats = await api('GET', '/stats');
+    $('stats-error').textContent = '';
+    renderStats();
+  } catch (error) {
+    $('stats-error').textContent = `Chưa xem được thống kê. ${error.message}`;
+  }
+}
+
+const lines = (entries) => entries.map(([label, value]) => el('div', {}, el('dt', { textContent: label }), el('dd', { textContent: number(value) })));
+
+function renderStats() {
+  const now = stats[range];
+  $('stats-main').replaceChildren(...lines([['Khách', now.visitors], ['Lượt xem', now.views], ['Bấm liên hệ', now.contacts]]));
+
+  const groups = Object.entries(LABELS).map(([key, [title, names]]) => [title, Object.entries(names).map(([id, label]) => [label, now[key][id] ?? 0])]);
+  groups.push(['Máy được hỏi nhiều', now.products.slice(0, 10).map((p) => [p.name, p.count])]);
+  $('stats-more').replaceChildren(...groups.map(([title, entries]) => el('div', {},
+    el('h3', { textContent: title }),
+    entries.length ? el('dl', {}, ...lines(entries)) : el('p', { className: 'hint', textContent: 'Chưa có ai bấm hỏi máy nào.' }))));
+}
+
+document.querySelectorAll('[data-range]').forEach((button) => button.addEventListener('click', () => {
+  range = button.dataset.range;
+  document.querySelectorAll('[data-range]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+  if (stats) renderStats();
+}));
 
 /* ---------- Danh sách ---------- */
 

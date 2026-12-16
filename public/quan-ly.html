@@ -34,6 +34,24 @@
     </form>
 
     <div id="list-view" hidden>
+      <section class="stats" aria-labelledby="stats-title">
+        <div class="stats-head">
+          <h2 id="stats-title">Khách ghé website</h2>
+          <div class="range" role="group" aria-label="Khoảng thời gian">
+            <button type="button" data-range="today" aria-pressed="true">Hôm nay</button>
+            <button type="button" data-range="week" aria-pressed="false">7 ngày</button>
+            <button type="button" data-range="month" aria-pressed="false">30 ngày</button>
+          </div>
+        </div>
+        <p class="error" id="stats-error" role="alert"></p>
+        <dl id="stats-main" class="stats-main"></dl>
+        <details>
+          <summary>Xem chi tiết</summary>
+          <div id="stats-more" class="stats-more"></div>
+          <p class="hint">Số khách là gần đúng. Một người ghé 2 ngày khác nhau được tính là 2 khách. Lượt bạn tự xem khi đang đăng nhập không được tính.</p>
+        </details>
+      </section>
+
       <div class="list-head">
         <p id="summary"></p>
         <button type="button" class="btn" id="add">Thêm máy</button>

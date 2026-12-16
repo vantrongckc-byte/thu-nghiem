@@ -1,6 +1,8 @@
-// Kho dữ liệu của cửa hàng: danh sách sản phẩm và số lần đăng nhập sai.
+// Kho dữ liệu của cửa hàng: danh sách sản phẩm, số lần đăng nhập sai và số lượt truy cập.
 // Chạy bằng Durable Object (SQLite) của Cloudflare, dữ liệu luôn mới nhất ở mọi nơi.
 import { DurableObject } from 'cloudflare:workers';
+
+const MAX_HITS = 300; // một người mỗi ngày chỉ được đếm tối đa chừng này lượt, để không ai làm sai số liệu
 
 const toProduct = (row) => ({ id: row.id, createdAt: row.created_at, ...JSON.parse(row.data) });
 
@@ -10,6 +12,8 @@ export class Shop extends DurableObject {
     this.sql = ctx.storage.sql;
     this.sql.exec('CREATE TABLE IF NOT EXISTS products (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, sold INTEGER NOT NULL, data TEXT NOT NULL)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS login_fails (ip TEXT PRIMARY KEY, count INTEGER NOT NULL, until INTEGER NOT NULL)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS stats (day TEXT, kind TEXT, key TEXT, count INTEGER NOT NULL, PRIMARY KEY (day, kind, key)) WITHOUT ROWID');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS visitors (day TEXT, visitor TEXT, hits INTEGER NOT NULL, PRIMARY KEY (day, visitor)) WITHOUT ROWID');
   }
 
   // Máy còn hàng lên trước, trong mỗi nhóm thì máy mới thêm lên trước
@@ -47,6 +51,33 @@ export class Shop extends DurableObject {
 
   clearFails(ip) {
     this.sql.exec('DELETE FROM login_fails WHERE ip = ?', ip);
+  }
+
+  hit({ day, visitor, page, channel, product, device, source }) {
+    const add = (kind, key) => this.sql.exec(
+      'INSERT INTO stats (day, kind, key, count) VALUES (?, ?, ?, 1) ON CONFLICT (day, kind, key) DO UPDATE SET count = count + 1',
+      day, kind, key,
+    );
+    const [seen] = this.sql.exec('SELECT hits FROM visitors WHERE day = ? AND visitor = ?', day, visitor).toArray();
+    if (seen?.hits >= MAX_HITS) return;
+    if (seen) {
+      this.sql.exec('UPDATE visitors SET hits = hits + 1 WHERE day = ? AND visitor = ?', day, visitor);
+    } else {
+      this.sql.exec('DELETE FROM visitors WHERE day < ?', day);
+      this.sql.exec('INSERT INTO visitors (day, visitor, hits) VALUES (?, ?, 1)', day, visitor);
+      add('visitor', 'all');
+      add('device', device);
+      add('source', source);
+    }
+    if (page) add('page', page);
+    if (channel) {
+      add('click', channel);
+      if (product && this.find(product)) add('product', product);
+    }
+  }
+
+  totals(since) {
+    return this.sql.exec('SELECT kind, key, SUM(count) AS total FROM stats WHERE day >= ? GROUP BY kind, key', since).toArray();
   }
 }
 

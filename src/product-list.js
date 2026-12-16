@@ -14,7 +14,7 @@ function card(p) {
     : '<img class="no-photo" src="/images/iphone-back.svg" alt="Chưa có ảnh">';
 
   return `
-        <li class="product${p.sold ? ' sold' : ''}" data-sold="${p.sold}">
+        <li class="product${p.sold ? ' sold' : ''}" data-sold="${p.sold}" data-id="${esc(p.id)}">
           <div class="photos-wrap">
             <div class="photos"${p.images.length > 1 ? ` tabindex="0" role="group" aria-label="Ảnh ${esc(p.name)}, vuốt ngang để xem thêm"` : ''}>${photos}</div>
             <span class="badge">${p.sold ? 'Đã bán' : 'Còn hàng'}</span>
