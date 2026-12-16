@@ -1,6 +1,7 @@
 // Trợ lý AI trả lời khách, chạy bằng Workers AI trong phần miễn phí mỗi ngày của Cloudflare.
 // Không lưu nội dung trò chuyện. Phần AI được biết về cửa hàng nằm trong knowledge.js.
 import { instructions } from './knowledge.js';
+import { pricesFor, read as readPrices } from './prices.js';
 import { shop } from './shop.js';
 import { lookUp } from './specs.js';
 import { dayVN, visitorOf } from './stats.js';
@@ -71,8 +72,8 @@ export async function reply(request, env) {
     return fail(429, 'Hôm nay trợ lý AI đã hết lượt trả lời. Bạn nhắn Zalo hoặc gọi 09 3330 9192 để được tư vấn nhé.');
   }
   try {
-    const [products, specs] = await Promise.all([db.list(), lookUp(env, messages)]);
-    const system = { role: 'system', content: [instructions(products), specs].filter(Boolean).join('\n\n') };
+    const [products, specs, prices] = await Promise.all([db.list(), lookUp(env, messages), readPrices(env)]);
+    const system = { role: 'system', content: [instructions(products), pricesFor(messages, prices), specs].filter(Boolean).join('\n\n') };
     return Response.json({ reply: await answer(env, [system, ...messages]) });
   } catch (error) {
     console.error(error);

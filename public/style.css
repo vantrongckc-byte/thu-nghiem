@@ -264,34 +264,558 @@ section h2 {
 
 
 /* Danh sách dịch vụ */
+/* Biểu tượng dịch vụ, dùng chung ở trang chủ và trang sửa chữa */
+.repairs svg,
+.services svg,
+.tiles svg {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Trang sửa chữa: hàng chọn dịch vụ và phần riêng của từng dịch vụ */
 .services {
-  list-style: none;
-  border-top: 1px solid var(--border);
-}
-
-.services li {
   display: grid;
-  grid-template-columns: 260px 1fr;
-  gap: 4px 24px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--border);
+  grid-template-columns: repeat(6, 1fr);
+  align-items: stretch;
+  gap: 12px;
+  padding-bottom: 32px;
 }
 
-.services h3 {
-  font-size: 17px;
+.services a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-soft);
+  border-radius: 16px;
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 18px 6px 16px;
+  text-align: center;
+  text-decoration: none;
 }
 
-.services p {
+.services svg {
+  width: 34px;
+  height: 34px;
+}
+
+.services a[aria-current] {
+  background: var(--bg);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  color: var(--accent);
+}
+
+.service {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 48px;
+  background: var(--bg);
+  border-radius: 20px;
+  padding: 28px 32px;
+}
+
+.service h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.service ul {
+  list-style: none;
+}
+
+.service li {
+  position: relative;
+  padding: 5px 0 5px 28px;
+}
+
+.service li::before {
+  position: absolute;
+  left: 2px;
+  color: var(--accent);
+  content: '•' / '';
+  font-weight: 700;
+}
+
+.service .term {
+  color: var(--text);
+}
+
+.term b {
+  color: var(--green);
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+.service p {
   color: var(--muted);
 }
 
-.bullets {
-  padding-left: 20px;
+.service .btn {
+  margin-top: 18px;
+}
+
+/* Giá pin: thanh chọn dòng máy, bên dưới là các phiên bản kèm giá */
+.level {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.level b {
+  font-weight: inherit;
+}
+
+.level span {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background: var(--accent);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 14px;
+  line-height: 24px;
+  text-align: center;
+}
+
+.series {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  background: #e6e6eb;
+  border-radius: 14px;
+  padding: 4px;
+}
+
+.series button,
+.versions button {
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.series button {
+  background: none;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 40px;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.series button[aria-pressed="true"] {
+  background: var(--bg);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+  font-weight: 600;
+}
+
+.quote {
+  display: grid;
+  grid-template: "photo pick" auto "photo info" 1fr "specs specs" auto / 440px 1fr;
+  gap: 0 36px;
+  background: var(--bg);
+  border-radius: 20px;
+  margin-top: 16px;
+  padding: 20px 28px 8px 20px;
+}
+
+.quote-photo {
+  grid-area: photo;
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #f1f1f6;
+  border-radius: 14px;
+}
+
+.quote-pick {
+  grid-area: pick;
+}
+
+.quote-info {
+  grid-area: info;
+}
+
+.quote h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.versions {
+  display: grid;
+  gap: 8px;
+}
+
+.versions button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px #d2d2d7;
+  line-height: 1.4;
+  padding: 10px 16px;
+  text-align: left;
+}
+
+.versions button span {
+  color: inherit;
+  font-size: inherit;
+}
+
+.versions button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  font-weight: 600;
+}
+
+.quote-note {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+  margin-top: 10px;
+}
+
+.quote .btn {
+  margin-top: 18px;
+}
+
+.option {
+  display: block;
+  line-height: 1.4;
+}
+
+.option span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.option b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ask,
+.after {
+  color: var(--muted);
+}
+
+.after {
+  font-size: 14px;
+  margin-top: 14px;
+}
+
+/* So dung lượng pin Molithor với pin gốc của máy */
+.capacity {
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding-top: 14px;
+}
+
+.gain {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.gain b {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.capacity dl > div {
+  display: grid;
+  grid-template-columns: 66px 1fr;
+  align-items: center;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.capacity dt {
+  color: var(--muted);
+}
+
+.capacity dd {
+  display: grid;
+  grid-template-columns: 1fr 82px;
+  gap: 10px;
+  align-items: center;
+}
+
+.capacity i {
+  height: 14px;
+  background: #c7c7cc;
+  border-radius: 7px;
+  transition: width 0.4s ease;
+}
+
+.capacity .ours i {
+  background: var(--green);
+}
+
+.capacity dd b {
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.no-battery {
+  grid-template: "pick" "info" / 1fr;
+  padding-left: 28px;
+}
+
+.no-battery .quote-photo,
+.no-battery .capacity,
+.no-battery .battery-specs {
+  display: none;
+}
+
+/* Thông số từng viên pin và danh sách tất cả đời máy: bấm mới mở */
+.battery-specs {
+  grid-area: specs;
+  margin-top: 8px;
+}
+
+.battery-specs dl {
+  columns: 2;
+  column-gap: 40px;
+  padding: 0 0 12px 4px;
+}
+
+.battery-specs dl > div {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 8px;
+  break-inside: avoid;
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+  line-height: 1.45;
+  padding: 9px 0;
+}
+
+.battery-specs dt {
+  color: var(--muted);
+}
+
+.battery-specs dd {
+  color: var(--text);
+}
+
+.all-prices {
   margin-top: 12px;
 }
 
-.bullets li {
-  margin-bottom: 6px;
+.all-prices summary,
+.battery-specs summary {
+  color: var(--accent);
+  line-height: 44px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.all-prices summary::-webkit-details-marker,
+.battery-specs summary::-webkit-details-marker {
+  display: none;
+}
+
+.all-prices summary::after,
+.battery-specs summary::after {
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.all-prices[open] summary::after,
+.battery-specs[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.batteries {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.batteries li {
+  position: relative;
+  background: var(--bg);
+  border-radius: 14px;
+  overflow: hidden;
+  padding-bottom: 12px;
+}
+
+.batteries li > :not(img, button) {
+  margin: 0 12px;
+}
+
+.batteries img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.batteries h3 {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.batteries p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.batteries button {
+  position: absolute;
+  inset: 0;
+  background: none;
+  border: 0;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+/* Ưu điểm của pin: số to, chữ ít */
+.numbers {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 32px;
+}
+
+.numbers b {
+  display: block;
+  color: var(--green);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.numbers p {
+  margin-top: 4px;
+}
+
+/* Giấy chứng nhận: bấm vào để xem ảnh lớn */
+.next-part {
+  margin-top: 64px;
+}
+
+.certificates ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.certificates a {
+  display: block;
+  height: 100%;
+  background: var(--bg-soft);
+  border-radius: 16px;
+  color: inherit;
+  padding: 16px 16px 18px;
+  text-decoration: none;
+}
+
+.certificates img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.71;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+
+.certificates h3 {
+  font-size: 18px;
+}
+
+.certificates li p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+/* Ô có biểu tượng */
+.tiles {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.tiles li {
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 22px 20px;
+}
+
+.tiles svg {
+  display: block;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+}
+
+.tiles h3 {
+  font-size: 18px;
+}
+
+.tiles p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+/* Bảo hành: dấu tích xanh và dấu chéo đỏ */
+.lead {
+  margin: -10px 0 20px;
+}
+
+.warranty {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.warranty > * {
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 22px 24px;
+}
+
+.warranty h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.warranty ul {
+  list-style: none;
+}
+
+.warranty li {
+  position: relative;
+  padding: 5px 0 5px 28px;
+}
+
+.warranty li::before {
+  position: absolute;
+  left: 2px;
+  color: var(--green);
+  content: '✓' / '';
+  font-weight: 700;
+}
+
+.warranty .no li::before {
+  color: var(--red);
+  content: '✕' / '';
 }
 
 /* Quy trình các bước */
@@ -665,6 +1189,13 @@ section h2 {
   text-decoration: none;
 }
 
+.repairs svg {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin: 0 0 14px -3px;
+}
+
 .repairs h3 {
   font-size: 20px;
   margin-bottom: 4px;
@@ -795,11 +1326,6 @@ footer {
   .round-photo {
     max-width: 200px;
   }
-  .services li {
-    grid-template-columns: 1fr;
-    padding: 12px 0;
-  }
-  .services h3,
   .steps h3 {
     font-size: 16px;
   }
@@ -849,6 +1375,155 @@ footer {
   .strip p {
     font-size: 13px;
   }
+  .level {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .series {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    border-radius: 12px;
+  }
+  .series button {
+    font-size: 14px;
+    line-height: 38px;
+  }
+  .quote,
+  .no-battery {
+    grid-template: "pick" "photo" "info" "specs" / 1fr;
+    gap: 14px;
+    border-radius: 16px;
+    margin-top: 10px;
+    padding: 14px 12px 4px;
+  }
+  .quote h3 {
+    font-size: 16px;
+  }
+  .versions {
+    gap: 6px;
+  }
+  .versions button {
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+  .quote-note {
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .quote-photo {
+    aspect-ratio: 1.12;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  .quote .btn {
+    display: block;
+    margin-top: 14px;
+  }
+  .battery-specs {
+    padding: 0 6px;
+  }
+  .battery-specs dl {
+    columns: 1;
+    padding-left: 0;
+  }
+  .battery-specs dl > div {
+    grid-template-columns: 148px 1fr;
+    font-size: 14px;
+  }
+  .batteries {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .numbers {
+    gap: 18px 16px;
+  }
+  .numbers b {
+    font-size: 30px;
+  }
+  .numbers p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .next-part {
+    margin-top: 36px;
+  }
+  .services {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding-bottom: 20px;
+  }
+  .services a {
+    gap: 5px;
+    border-radius: 12px;
+    font-size: 14px;
+    padding: 11px 2px 10px;
+  }
+  .services svg {
+    width: 28px;
+    height: 28px;
+  }
+  .service {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .service h3 {
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+  .service .btn {
+    display: block;
+    margin-top: 14px;
+  }
+  .certificates ul,
+  .tiles {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .certificates a {
+    border-radius: 12px;
+    padding: 10px 10px 14px;
+  }
+  .certificates img {
+    margin-bottom: 10px;
+  }
+  .certificates h3 {
+    font-size: 16px;
+  }
+  .certificates li p {
+    font-size: 14px;
+  }
+  .tiles li {
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .tiles svg {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 8px;
+  }
+  .tiles h3 {
+    font-size: 16px;
+  }
+  .tiles p {
+    font-size: 14px;
+  }
+  .lead {
+    margin: -6px 0 14px;
+  }
+  .warranty {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .warranty > * {
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .after {
+    font-size: 13px;
+    margin-top: 10px;
+  }
   /* Ba dịch vụ gộp thành một bảng gọn, mỗi dòng một dịch vụ */
   .repairs {
     grid-template-columns: 1fr;
@@ -861,8 +1536,21 @@ footer {
     border-top: 1px solid var(--border);
   }
   .repairs a {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    column-gap: 14px;
     border-radius: 0;
     padding: 12px 0;
+  }
+  .repairs svg {
+    grid-row: 1 / 4;
+    align-self: center;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+  }
+  .repairs a > :not(svg) {
+    grid-column: 2;
   }
   .repairs h3 {
     font-size: 16px;
@@ -977,31 +1665,41 @@ footer {
   }
 }
 
-/* Màn mở đầu trang giới thiệu */
+/* Màn mở đầu trang giới thiệu. Ảnh cao đúng bằng phần chữ: mép trên ngang đầu chữ tiêu đề, mép dưới ngang đáy nút. */
 .opening {
+  --title: 76px;
   display: grid;
-  grid-template-columns: 1fr 280px;
-  gap: 56px;
-  align-items: center;
-  padding-top: 96px;
-  padding-bottom: 104px;
+  grid-template-columns: 1fr 440px;
+  gap: 32px 40px;
+  padding-top: 72px;
+  padding-bottom: 72px;
 }
 
-.mark {
+.opening picture {
   order: 1;
-  display: block;
-  width: 100%;
-  background: #ed1c24;
-  border-radius: 7%;
-  overflow: hidden;
+  position: relative;
+  margin-top: calc(var(--title) * 0.23);
 }
 
-.mark path {
-  fill: #fff;
+.opening source {
+  display: none;
+}
+
+.face,
+.portrait img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.face {
+  object-position: 50% 10%;
 }
 
 .opening h1 {
-  font-size: 76px;
+  font-size: var(--title);
   font-weight: 700;
   line-height: 1.16;
   letter-spacing: -0.035em;
@@ -1025,10 +1723,13 @@ footer {
 
 /* Ba lý do để khách yên tâm */
 .trust {
+  order: 2;
+  grid-column: 1 / -1;
   list-style: none;
-  display: flex;
-  gap: 40px;
-  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.4;
@@ -1041,10 +1742,25 @@ footer {
   font-weight: 600;
 }
 
+.about .container {
+  display: grid;
+  grid-template-columns: 440px 1fr;
+  gap: 40px;
+}
+
+.portrait {
+  position: relative;
+  margin: 8px 0 10px;
+}
+
+.portrait img {
+  object-position: 50% 32%;
+}
+
 .about .lit {
-  font-size: 38px;
+  font-size: 30px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.4;
   letter-spacing: -0.02em;
   text-wrap: pretty;
 }
@@ -1058,41 +1774,70 @@ footer {
   opacity: 1;
 }
 
-/* Điện thoại: logo đã có ở thanh trên cùng nên ẩn bớt, nhường chỗ cho nội dung */
+/* Điện thoại: ảnh thu nhỏ thành hình tròn cạnh lời chào */
 @media (max-width: 760px) {
   .opening {
-    display: block;
+    --title: clamp(21px, 7.3vw, 52px);
+    grid-template-columns: 68px 1fr;
+    gap: 0 14px;
     padding-top: 24px;
     padding-bottom: 28px;
   }
-  .mark {
-    display: none;
+  .opening > div {
+    display: contents;
+  }
+  .opening h1,
+  .opening .actions {
+    grid-column: 1 / -1;
+  }
+  .opening picture {
+    order: 0;
+    grid-area: 2 / 1;
+    align-self: center;
+    height: 68px;
+    margin-top: 0;
+  }
+  .face {
+    border-radius: 50%;
   }
   .opening h1 {
-    font-size: clamp(21px, 7.3vw, 52px);
-    margin-bottom: 0;
+    margin-bottom: 12px;
   }
   .opening .line:nth-child(-n + 2) {
     display: inline-block;
     vertical-align: top;
   }
   .opening p {
-    margin-top: 8px;
+    grid-area: 2 / 2;
+    margin-top: 0;
   }
   .trust {
     display: grid;
     grid-template-columns: repeat(3, auto);
     justify-content: space-between;
     gap: 12px;
+    border-top: 0;
+    padding-top: 0;
     margin-top: 18px;
     font-size: 12px;
   }
   .trust strong {
     font-size: 15px;
   }
+  .about .container {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .portrait {
+    order: 1;
+    aspect-ratio: 4 / 3;
+    margin: 0;
+  }
+  .portrait img {
+    border-radius: 14px;
+  }
   .about .lit {
     font-size: 20px;
-    line-height: 1.4;
     letter-spacing: -0.01em;
   }
 }
@@ -1108,13 +1853,9 @@ footer {
     padding-bottom: 48px;
   }
   .opening {
-    grid-template-columns: 1fr clamp(170px, 24vw, 240px);
-    gap: 40px;
-    padding-top: 56px;
-    padding-bottom: 56px;
-  }
-  .opening h1 {
-    font-size: min(76px, 7.6vw);
+    --title: min(76px, 7.2vw);
+    grid-template-columns: minmax(0, 1fr) clamp(280px, 56vw - 140px, 440px);
+    gap: 28px;
   }
   .hero .actions {
     flex-wrap: nowrap;
@@ -1138,15 +1879,48 @@ footer {
     font-size: 26px;
     margin-bottom: 20px;
   }
+  .about .container {
+    grid-template-columns: clamp(300px, 40vw, 420px) 1fr;
+    gap: 32px;
+  }
   .about .lit {
-    font-size: 28px;
+    font-size: 23px;
+  }
+  .services {
+    gap: 8px;
+  }
+  .services a {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .series button {
+    font-size: 14px;
+  }
+  .quote {
+    grid-template-columns: 46% 1fr;
+    gap: 0 24px;
+    padding: 16px 20px 6px 16px;
+  }
+  .battery-specs dl {
+    column-gap: 24px;
+  }
+  .battery-specs dl > div {
+    grid-template-columns: 148px 1fr;
+    font-size: 14px;
+  }
+  .batteries {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .numbers b {
+    font-size: 34px;
+  }
+  .tiles li {
+    padding: 18px 16px;
   }
   .split {
     grid-template-columns: 1fr clamp(240px, 34vw, 320px);
     gap: 40px;
-  }
-  .services li {
-    grid-template-columns: 200px 1fr;
   }
   .steps {
     grid-template-columns: repeat(4, 1fr);
@@ -1214,44 +1988,34 @@ footer {
     transform: none;
   }
 
-  /* Mở đầu: hai nét logo trượt vào khớp nhau, rồi từng dòng chữ lần lượt vào từ trái, từ phải */
+  /* Mở đầu: ảnh hiện ra, từng dòng chữ lần lượt trượt vào từ trái, từ phải */
   html:not(.seen) .opening {
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
-  html:not(.seen) .mark {
-    animation: mark-in 0.7s var(--ease) backwards;
-  }
-  html:not(.seen) .stroke-left,
-  html:not(.seen) .stroke-right {
-    animation: stroke-in 1s var(--ease) 0.3s backwards;
-  }
-  html:not(.seen) .stroke-left {
-    --from: -84px;
-  }
-  html:not(.seen) .stroke-right {
-    --from: 84px;
+  html:not(.seen) .face {
+    animation: face-in 1s var(--ease) 0.2s backwards;
   }
   html:not(.seen) .from-left,
   html:not(.seen) .from-right {
-    animation: line-in 1.1s var(--ease) 0.75s backwards;
+    animation: line-in 1.1s var(--ease) 0.2s backwards;
   }
   html:not(.seen) .from-left {
     --from: -102%;
   }
   html:not(.seen) .from-right {
     --from: 102%;
-    animation-delay: 0.9s;
+    animation-delay: 0.35s;
   }
   html:not(.seen) .opening p,
   html:not(.seen) .opening .actions,
   html:not(.seen) .opening .trust {
-    animation: rise-in 0.9s var(--ease) 1.45s backwards;
+    animation: rise-in 0.9s var(--ease) 0.8s backwards;
   }
   html:not(.seen) .opening .actions {
-    animation-delay: 1.6s;
+    animation-delay: 0.95s;
   }
   html:not(.seen) .opening .trust {
-    animation-delay: 1.75s;
+    animation-delay: 1.1s;
   }
 
   /* Phần đầu trang thu nhỏ và mờ dần theo tay cuộn, trên trình duyệt có hỗ trợ */
@@ -1264,16 +2028,10 @@ footer {
   }
 }
 
-@keyframes mark-in {
+@keyframes face-in {
   from {
     opacity: 0;
-    transform: scale(0.6);
-  }
-}
-
-@keyframes stroke-in {
-  from {
-    transform: translateY(var(--from));
+    transform: scale(0.9);
   }
 }
 

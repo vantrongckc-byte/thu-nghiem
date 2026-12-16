@@ -1,0 +1,135 @@
+// Bảng giá sửa chữa theo đời máy cho trang /sua-chua. Giá lưu trong kho (shop.js), không ghi trong mã nguồn.
+import { shop } from './shop.js';
+import { InvalidProduct } from './store.js';
+import { batteries, details, photo, startingPrices } from './batteries.js';
+
+const SERVICES = [
+  { id: 'pin', name: 'Thay pin', priceName: 'Giá pin', about: 'Pin dung lượng cao Molithor', warranty: 'Bảo hành 12 tháng, 1 đổi 1' },
+  { id: 'man-hinh', name: 'Thay màn hình', about: 'Màn sọc, chảy mực, liệt cảm ứng', warranty: 'Bảo hành cảm ứng 3 tháng, không bảo hành hiển thị' },
+  { id: 'ep-kinh', name: 'Ép kính', about: 'Chỉ vỡ mặt kính, hình và cảm ứng còn tốt' },
+  { id: 'lung', name: 'Thay lưng', about: 'Mặt lưng nứt, vỡ' },
+];
+const FIRST_SHOWN = 'iPhone 13'; // máy hiện sẵn khi khách mới mở trang
+const MAX_MODELS = 80;
+const MAX_OPTIONS = 4;
+
+const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = (value) => String(value).replace(/[&<>"']/g, (c) => escapes[c]);
+const text = (value, max) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
+
+/* ---------- Lưu giá ---------- */
+
+// Mỗi dịch vụ có thể có vài mức giá, ví dụ màn hình loại thường và loại cao cấp.
+// Dạng dữ liệu: { note, models: [{ name: 'iPhone 13', pin: [{ label: '', price: 500000 }], ... }] }
+function cleanOptions(options, where) {
+  if (!Array.isArray(options)) return [];
+  if (options.length > MAX_OPTIONS) throw new InvalidProduct(`${where}: tối đa ${MAX_OPTIONS} mức giá.`);
+  return options.map((option) => {
+    const price = Number(option?.price);
+    if (!Number.isInteger(price) || price <= 0 || price > 100_000_000) throw new InvalidProduct(`${where}: giá không hợp lệ.`);
+    return { label: text(option.label, 40), price };
+  });
+}
+
+export async function save(env, input) {
+  if (!Array.isArray(input.models) || input.models.length > MAX_MODELS) throw new InvalidProduct('Bảng giá không hợp lệ.');
+  const models = input.models.map((model) => {
+    const name = text(model?.name, 40);
+    if (!name) throw new InvalidProduct('Có dòng chưa nhập tên máy.');
+    return { name, ...Object.fromEntries(SERVICES.map((s) => [s.id, cleanOptions(model[s.id], `${name}, ${s.name}`)])) };
+  });
+  const prices = { note: text(input.note, 200), models };
+  await shop(env).saveSetting('prices', JSON.stringify(prices));
+  return prices;
+}
+
+export async function read(env) {
+  const saved = JSON.parse(await shop(env).readSetting('prices') ?? 'null');
+  return saved?.models.length ? saved : startingPrices;
+}
+
+/* ---------- Hiển thị ---------- */
+
+const cell = (options) => (options?.length
+  ? options.map((o) => `<span class="option">${o.label ? `<span>${esc(o.label)}</span> ` : ''}<b>${o.price.toLocaleString('vi-VN')}đ</b></span>`).join('')
+  : '<span class="ask">Nhắn để báo giá</span>');
+
+const mAh = (value) => `${value.toLocaleString('vi-VN')} mAh`;
+const higher = ({ capacity, original }) => `${((capacity / original - 1) * 100).toLocaleString('vi-VN', { maximumFractionDigits: 1 })}%`;
+
+function card(model, services) {
+  const battery = batteries.get(model.name);
+  const image = battery && photo(battery);
+  return `
+            <li${battery ? ` data-molithor="${battery.capacity}" data-original="${battery.original}" data-higher="${higher(battery)}" data-photo="${image.large}"` : ''}>
+              ${image ? `<img src="${image.small}" width="360" height="360" loading="lazy" alt="Pin Molithor cho ${esc(model.name)}">` : ''}
+              <h3>${esc(model.name)}</h3>
+              ${battery ? `<p>${mAh(battery.capacity)}</p>` : ''}
+              ${services.map((s) => `<div data-service="${s.id}">${cell(model[s.id])}</div>`).join('')}
+              ${battery ? `<template>${details(battery).map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</template>` : ''}
+            </li>`;
+}
+
+// Danh sách đầy đủ luôn có sẵn trong trang. bang-gia.js đọc danh sách này để làm phần chọn đời máy.
+export function renderPrices({ note, models }) {
+  if (!models.length) {
+    return `
+        <h2>Giá thay pin Molithor</h2>
+        <p>Bạn nhắn Zalo đời máy đang dùng để mình báo giá nhé.</p>`;
+  }
+  // Phần này dành cho thay pin, dịch vụ khác có phần riêng trong trang
+  const services = SERVICES.filter((s) => s.id === 'pin');
+  return `
+        <h2>Giá thay pin Molithor</h2>
+        <div class="picker" data-first="${FIRST_SHOWN}" hidden>
+          <h3 class="level"><span>1</span>Chọn dòng máy</h3>
+          <div class="series" role="group" aria-label="Chọn dòng iPhone"></div>
+          <div class="quote">
+            <img class="quote-photo" width="1254" height="1254" alt="">
+            <div class="quote-pick">
+              <h3 class="level"><span>2</span><b>Chọn phiên bản</b></h3>
+              <div class="versions" role="group" aria-label="Chọn phiên bản"></div>
+              <p class="quote-note">Bảo hành 12 tháng, 1 đổi 1. ${esc(note ?? '')}</p>
+            </div>
+            <div class="quote-info" aria-live="polite">
+              <div class="capacity">
+                <p class="gain"><span class="quote-name"></span>: cao hơn pin gốc <b></b></p>
+                <dl>
+                  <div class="ours"><dt>Molithor</dt><dd><i></i><b></b></dd></div>
+                  <div class="original"><dt>Pin gốc</dt><dd><i></i><b></b></dd></div>
+                </dl>
+              </div>
+              <a href="https://zalo.me/0933309192" class="btn" target="_blank" rel="noopener">Nhắn Zalo đặt lịch</a>
+            </div>
+            <details class="battery-specs"><summary class="go">Thông số chi tiết</summary><dl></dl></details>
+          </div>
+        </div>
+        <details class="all-prices" open>
+          <summary class="go">Xem tất cả ${models.length} đời máy</summary>
+          <ul class="batteries">${models.map((m) => card(m, services)).join('')}
+          </ul>
+        </details>`;
+}
+
+/* ---------- Cho trợ lý AI ---------- */
+
+// Chỉ đưa giá của đời máy khách nhắc tới, để không tốn phần miễn phí mỗi ngày
+export function pricesFor(messages, { note, models }) {
+  let asked = messages.filter((m) => m.role === 'user').map((m) => m.content).join(' . ').toLowerCase()
+    .replace(/(iphone|ip)(?=\d|x|se)/g, '$1 ')
+    .replace(/pro\s*max|prm\b|promax/g, 'pro max')
+    .replace(/(\d)(?=pro|plus|mini)/g, '$1 ')
+    .replace(/\bse\s*2\b/g, 'se 2020').replace(/\bse\s*3\b/g, 'se 2022').replace(/\bxsm(ax)?\b/g, 'xs max');
+  const found = [];
+  for (const model of [...models].sort((a, b) => b.name.length - a.name.length)) {
+    const name = new RegExp(`\\b${model.name.replace(/^iPhone /, '').toLowerCase()}\\b(?!\\s*(pro|plus|mini|max)\\b)`, 'g');
+    if (!name.test(asked)) continue;
+    asked = asked.replace(name, ' ');
+    const size = batteries.get(model.name);
+    const list = SERVICES.filter((s) => model[s.id]?.length)
+      .map((s) => `${s.priceName ?? s.name}: ${model[s.id].map((o) => `${o.label} ${o.price.toLocaleString('vi-VN')}đ`.trim()).join(', ')}`);
+    found.push(`- ${model.name}: ${list.join('; ')}${note ? ` (${note})` : ''}${size ? `. Pin Molithor ${mAh(size.capacity)}, pin gốc ${mAh(size.original)}, cao hơn ${higher(size)}${size.diagnostic ? ', có hỗ trợ chẩn đoán' : ''}` : ''}`);
+    if (found.length === 4) break;
+  }
+  return found.length ? `# Giá theo đời máy khách nhắc tới\n${found.join('\n')}` : '';
+}

@@ -1,4 +1,4 @@
-// Kho dữ liệu của cửa hàng: danh sách sản phẩm, số lần đăng nhập sai, số lượt truy cập
+// Kho dữ liệu của cửa hàng: danh sách sản phẩm, bảng giá sửa chữa, số lần đăng nhập sai, số lượt truy cập
 // và số câu đã hỏi trợ lý AI trong ngày (không lưu nội dung).
 // Chạy bằng Durable Object (SQLite) của Cloudflare, dữ liệu luôn mới nhất ở mọi nơi.
 import { DurableObject } from 'cloudflare:workers';
@@ -17,6 +17,7 @@ export class Shop extends DurableObject {
     this.sql.exec('CREATE TABLE IF NOT EXISTS visitors (day TEXT, visitor TEXT, hits INTEGER NOT NULL, PRIMARY KEY (day, visitor)) WITHOUT ROWID');
     this.sql.exec('CREATE TABLE IF NOT EXISTS chats (day TEXT, visitor TEXT, count INTEGER NOT NULL, PRIMARY KEY (day, visitor)) WITHOUT ROWID');
     this.sql.exec('CREATE TABLE IF NOT EXISTS specs (name TEXT PRIMARY KEY, text TEXT NOT NULL, at INTEGER NOT NULL)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
   }
 
   // Máy còn hàng lên trước, trong mỗi nhóm thì máy mới thêm lên trước
@@ -38,6 +39,14 @@ export class Shop extends DurableObject {
 
   remove(id) {
     this.sql.exec('DELETE FROM products WHERE id = ?', id);
+  }
+
+  readSetting(key) {
+    return this.sql.exec('SELECT value FROM settings WHERE key = ?', key).toArray()[0]?.value ?? null;
+  }
+
+  saveSetting(key, value) {
+    this.sql.exec('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', key, value);
   }
 
   countFails(ip) {

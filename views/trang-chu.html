@@ -43,10 +43,10 @@
 
   <main>
     <div class="container hero opening">
-      <svg class="mark" viewBox="0 0 82 84" aria-hidden="true">
-        <path class="stroke-left" d="M11.5 4.5 29 5.4Q31.8 5.8 31.8 8.4V57.4L44.5 51.4 20.5 66.5V10.5Q20.5 6.8 11.5 4.5Z"/>
-        <g class="stroke-right"><path transform="rotate(180 40.9 42)" d="M11.5 4.5 29 5.4Q31.8 5.8 31.8 8.4V57.4L44.5 51.4 20.5 66.5V10.5Q20.5 6.8 11.5 4.5Z"/></g>
-      </svg>
+      <picture>
+        <source media="(max-width: 760px)" srcset="/images/trong-mat.jpg" width="240" height="240">
+        <img class="face" src="/images/trong-2.jpg" width="800" height="1067" alt="Trọng, chủ cửa hàng Happyphone">
+      </picture>
       <div>
         <h1><span class="line"><span class="from-left">Sửa iPhone,</span></span> <span class="line"><span class="from-right">bán điện thoại</span></span> <span class="line"><span class="from-left">tại Hàm Tân</span></span></h1>
         <p>Chào bạn, mình là Trọng, người đứng sau Happyphone. Cần thay pin, thay màn hình, sửa lỗi hay tìm mua máy, bạn cứ nhắn mình.</p>
@@ -54,12 +54,12 @@
           <a href="https://zalo.me/0933309192" class="btn" target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a>
           <a href="https://m.me/molithorhcm" class="btn btn-outline" target="_blank" rel="noopener" aria-label="Nhắn Facebook">Facebook</a>
         </div>
-        <ul class="trust">
-          <li><strong>7 năm</strong> kinh doanh iPhone</li>
-          <li><strong>12 tháng</strong> bảo hành pin</li>
-          <li><strong>Báo giá</strong> trước khi sửa</li>
-        </ul>
       </div>
+      <ul class="trust">
+        <li><strong>7 năm</strong> kinh doanh iPhone</li>
+        <li><strong>12 tháng</strong> bảo hành pin</li>
+        <li><strong>Báo giá</strong> trước khi sửa</li>
+      </ul>
     </div>
 
 <!-- MAY_DANG_BAN -->
@@ -70,17 +70,20 @@
           <a href="/sua-chua" class="go">Xem chi tiết</a>
         </div>
         <ul class="repairs">
-          <li><a href="/sua-chua"><h3>Thay pin</h3><p>Pin dung lượng cao Molithor</p><strong>Bảo hành 12 tháng</strong></a></li>
-          <li><a href="/sua-chua"><h3>Thay màn hình</h3><p>Màn vỡ, sọc, chảy mực, liệt cảm ứng</p><strong>Bảo hành cảm ứng 3 tháng</strong></a></li>
-          <li><a href="/sua-chua"><h3>Sửa lỗi</h3><p>Lỗi sạc, loa, mic, camera và lỗi khác</p><strong>Bảo hành 6 tháng</strong></a></li>
+          <li><a href="/sua-chua#thay-pin"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7.5" width="17.5" height="9.500" rx="2.5"/><path d="M22.500 11v2.500M11.500 9.500l-2.500 3h3.500l-2.500 3"/></svg><h3>Thay pin</h3><p>Pin dung lượng cao Molithor</p><strong>Bảo hành 12 tháng</strong></a></li>
+          <li><a href="/sua-chua#thay-man-hinh"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 6.5v11M12 6.5v11M15 6.5v11"/></svg><h3>Thay màn hình</h3><p>Màn vỡ, sọc, chảy mực, liệt cảm ứng</p><strong>Bảo hành cảm ứng 3 tháng</strong></a></li>
+          <li><a href="/sua-chua#sua-loi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5-3l-2.5 2.5 1 2 2 1L22.500 6.500a4 4 0 0 1-5.500 4.500L8 20a2.100 2.100 0 0 1-3-3l9-9z"/></svg><h3>Sửa lỗi</h3><p>Lỗi sạc, loa, mic, camera và lỗi khác</p><strong>Bảo hành 6 tháng</strong></a></li>
         </ul>
       </div>
     </section>
 
     <section class="about">
       <div class="container">
-        <h2>Về mình</h2>
-        <p class="lit">Mình có 7 năm kinh doanh iPhone tại TP. Hồ Chí Minh. Nay mình về quê an cư lập nghiệp, dùng kinh nghiệm ấy để giúp bà con sửa máy, chọn máy ngay gần nhà.</p>
+        <div class="portrait"><img src="/images/trong-1.jpg" width="800" height="1067" loading="lazy" alt="Trọng đang chụp ảnh bằng điện thoại"></div>
+        <div>
+          <h2>Về mình</h2>
+          <p class="lit">Mình có 7 năm kinh doanh iPhone tại TP. Hồ Chí Minh. Nay mình về quê an cư lập nghiệp, dùng kinh nghiệm ấy để giúp bà con sửa máy, chọn máy ngay gần nhà.</p>
+        </div>
       </div>
     </section>
 

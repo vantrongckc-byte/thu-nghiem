@@ -1,11 +1,13 @@
-// Các trang tĩnh (sửa chữa, quản lý), CSS, JS và ảnh minh hoạ nằm trong thư mục public,
+// Trang quản lý, CSS, JS và ảnh minh hoạ nằm trong thư mục public,
 // Cloudflare tự phục vụ. File này xử lý những phần còn lại.
 import notFoundPage from '../views/404.html';
 import productsPage from '../views/san-pham.html';
+import repairPage from '../views/sua-chua.html';
 import homePage from '../views/trang-chu.html';
 import * as auth from './auth.js';
 import * as chat from './chat.js';
 import { renderProducts, renderStrip } from './product-list.js';
+import * as prices from './prices.js';
 import * as stats from './stats.js';
 import * as store from './store.js';
 
@@ -14,7 +16,7 @@ export { Shop } from './shop.js';
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 
 // Đường dẫn của bản website cũ
-const MOVED = { '/index.html': '/', '/thay-pin': '/sua-chua', '/iphone': '/san-pham' };
+const MOVED = { '/index.html': '/', '/sua-chua.html': '/sua-chua', '/thay-pin': '/sua-chua', '/iphone': '/san-pham' };
 
 const html = (body, status = 200) => new Response(body, {
   status,
@@ -41,6 +43,8 @@ async function api(request, env, path) {
   if (route === 'POST /products') {
     return Response.json(await store.create(env, await readJson(request)), { status: 201 });
   }
+  if (route === 'GET /prices') return Response.json(await prices.read(env));
+  if (route === 'PUT /prices') return Response.json(await prices.save(env, await readJson(request)));
   if (route === 'POST /images') {
     if (Number(request.headers.get('Content-Length')) > MAX_IMAGE_BYTES) return fail(413, 'Ảnh quá lớn (tối đa 8 MB).');
     const buffer = await request.arrayBuffer();
@@ -81,6 +85,13 @@ async function handle(request, env) {
       return [];
     });
     return html(homePage.replace('<!-- MAY_DANG_BAN -->\n', () => renderStrip(products)));
+  }
+  if (path === '/sua-chua') {
+    const list = await prices.read(env).catch((error) => {
+      console.error(error);
+      return { note: '', models: [] };
+    });
+    return html(repairPage.replace('<!-- BANG_GIA -->', () => prices.renderPrices(list)));
   }
   if (path === '/san-pham') {
     const products = await store.list(env);
