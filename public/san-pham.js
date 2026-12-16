@@ -20,3 +20,12 @@ document.querySelectorAll('.photo-count').forEach((count) => {
     count.textContent = `${index}/${photos.children.length}`;
   }, { passive: true });
 });
+
+// Điện thoại: mở hoặc thu gọn phần mô tả dài
+document.querySelectorAll('.more').forEach((button) => {
+  button.addEventListener('click', () => {
+    const open = button.closest('.product').classList.toggle('open');
+    button.setAttribute('aria-expanded', open);
+    button.textContent = open ? 'Thu gọn' : 'Xem thêm';
+  });
+});

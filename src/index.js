@@ -1,9 +1,10 @@
-// Các trang tĩnh (giới thiệu, sửa chữa, quản lý), CSS, JS và ảnh minh hoạ nằm trong thư mục public,
+// Các trang tĩnh (sửa chữa, quản lý), CSS, JS và ảnh minh hoạ nằm trong thư mục public,
 // Cloudflare tự phục vụ. File này xử lý những phần còn lại.
 import notFoundPage from '../views/404.html';
 import productsPage from '../views/san-pham.html';
+import homePage from '../views/trang-chu.html';
 import * as auth from './auth.js';
-import { renderProducts } from './product-list.js';
+import { renderProducts, renderStrip } from './product-list.js';
 import * as stats from './stats.js';
 import * as store from './store.js';
 
@@ -12,7 +13,7 @@ export { Shop } from './shop.js';
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 
 // Đường dẫn của bản website cũ
-const MOVED = { '/thay-pin': '/sua-chua', '/iphone': '/san-pham' };
+const MOVED = { '/index.html': '/', '/thay-pin': '/sua-chua', '/iphone': '/san-pham' };
 
 const html = (body, status = 200) => new Response(body, {
   status,
@@ -70,6 +71,14 @@ async function handle(request, env) {
         'X-Content-Type-Options': 'nosniff',
       },
     });
+  }
+  if (path === '/') {
+    // Kho sản phẩm có trục trặc thì trang giới thiệu vẫn phải mở được, chỉ thiếu dải máy đang bán
+    const products = await store.list(env).catch((error) => {
+      console.error(error);
+      return [];
+    });
+    return html(homePage.replace('<!-- MAY_DANG_BAN -->\n', () => renderStrip(products)));
   }
   if (path === '/san-pham') {
     const products = await store.list(env);
