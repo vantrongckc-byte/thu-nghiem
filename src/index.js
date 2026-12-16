@@ -4,6 +4,7 @@ import notFoundPage from '../views/404.html';
 import productsPage from '../views/san-pham.html';
 import homePage from '../views/trang-chu.html';
 import * as auth from './auth.js';
+import * as chat from './chat.js';
 import { renderProducts, renderStrip } from './product-list.js';
 import * as stats from './stats.js';
 import * as store from './store.js';
@@ -30,6 +31,7 @@ async function readJson(request) {
 async function api(request, env, path) {
   const route = `${request.method} ${path}`;
   if (route === 'POST /hit') return stats.record(request, env);
+  if (route === 'POST /chat') return chat.reply(request, env);
   if (route === 'POST /login') return auth.login(request, env, await readJson(request));
   if (route === 'POST /logout') return auth.logout(request);
   if (!auth.isLoggedIn(request, env)) return fail(401, 'Bạn cần đăng nhập lại.');

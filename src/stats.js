@@ -10,7 +10,14 @@ const CHANNELS = ['zalo', 'facebook', 'call'];
 const BOTS = /bot|crawl|spider|slurp|preview|externalhit|headless|lighthouse|curl|wget|python/i;
 
 // Ngày theo giờ Việt Nam, lùi lại `ago` ngày
-const dayVN = (ago = 0) => new Date(Date.now() + 7 * 3600e3 - ago * 86400e3).toISOString().slice(0, 10);
+export const dayVN = (ago = 0) => new Date(Date.now() + 7 * 3600e3 - ago * 86400e3).toISOString().slice(0, 10);
+
+// Mã ẩn danh của một khách, chỉ dùng được trong ngày
+export function visitorOf(request, env, day, purpose) {
+  const ip = request.headers.get('CF-Connecting-IP') || 'local';
+  const agent = request.headers.get('User-Agent') || '';
+  return crypto.createHmac('sha256', `${purpose}:${env.ADMIN_PASSWORD}`).update(`${day}|${ip}|${agent}`).digest('hex').slice(0, 24);
+}
 
 function sourceOf(agent, from) {
   if (/FBAN|FBAV|Messenger/i.test(agent) || /(^|\.)(facebook\.com|messenger\.com|fb\.me|m\.me)$/.test(from)) return 'facebook';
@@ -32,11 +39,10 @@ export async function record(request, env) {
   if (!page && !channel) return done;
 
   const day = dayVN();
-  const ip = request.headers.get('CF-Connecting-IP') || 'local';
   const from = typeof body.from === 'string' && body.from !== hostname ? body.from : '';
   await shop(env).hit({
     day,
-    visitor: crypto.createHmac('sha256', `dem-khach:${env.ADMIN_PASSWORD}`).update(`${day}|${ip}|${agent}`).digest('hex').slice(0, 24),
+    visitor: visitorOf(request, env, day, 'dem-khach'),
     page,
     channel,
     product: typeof body.product === 'string' ? body.product : '',

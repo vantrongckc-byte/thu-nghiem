@@ -1,4 +1,5 @@
-// Kho dữ liệu của cửa hàng: danh sách sản phẩm, số lần đăng nhập sai và số lượt truy cập.
+// Kho dữ liệu của cửa hàng: danh sách sản phẩm, số lần đăng nhập sai, số lượt truy cập
+// và số câu đã hỏi trợ lý AI trong ngày (không lưu nội dung).
 // Chạy bằng Durable Object (SQLite) của Cloudflare, dữ liệu luôn mới nhất ở mọi nơi.
 import { DurableObject } from 'cloudflare:workers';
 
@@ -14,6 +15,8 @@ export class Shop extends DurableObject {
     this.sql.exec('CREATE TABLE IF NOT EXISTS login_fails (ip TEXT PRIMARY KEY, count INTEGER NOT NULL, until INTEGER NOT NULL)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS stats (day TEXT, kind TEXT, key TEXT, count INTEGER NOT NULL, PRIMARY KEY (day, kind, key)) WITHOUT ROWID');
     this.sql.exec('CREATE TABLE IF NOT EXISTS visitors (day TEXT, visitor TEXT, hits INTEGER NOT NULL, PRIMARY KEY (day, visitor)) WITHOUT ROWID');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS chats (day TEXT, visitor TEXT, count INTEGER NOT NULL, PRIMARY KEY (day, visitor)) WITHOUT ROWID');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS specs (name TEXT PRIMARY KEY, text TEXT NOT NULL, at INTEGER NOT NULL)');
   }
 
   // Máy còn hàng lên trước, trong mỗi nhóm thì máy mới thêm lên trước
@@ -74,6 +77,28 @@ export class Shop extends DurableObject {
       add('click', channel);
       if (product && this.find(product)) add('product', product);
     }
+  }
+
+  // Ghi nhận một câu hỏi cho trợ lý AI. Trả về false nếu khách này hoặc cả website đã hết lượt trong ngày.
+  useChat(day, visitor, maxVisitor, maxTotal) {
+    this.sql.exec('DELETE FROM chats WHERE day < ?', day);
+    const { total } = this.sql.exec('SELECT COALESCE(SUM(count), 0) AS total FROM chats').one();
+    const mine = this.sql.exec('SELECT count FROM chats WHERE day = ? AND visitor = ?', day, visitor).toArray()[0]?.count ?? 0;
+    if (mine >= maxVisitor || total >= maxTotal) return false;
+    this.sql.exec(
+      'INSERT INTO chats (day, visitor, count) VALUES (?, ?, 1) ON CONFLICT (day, visitor) DO UPDATE SET count = count + 1',
+      day, visitor,
+    );
+    return true;
+  }
+
+  readSpecs(name) {
+    return this.sql.exec('SELECT text, at FROM specs WHERE name = ?', name).toArray()[0] ?? null;
+  }
+
+  saveSpecs(name, text) {
+    this.sql.exec('INSERT OR REPLACE INTO specs (name, text, at) VALUES (?, ?, ?)', name, text, Date.now());
+    this.sql.exec('DELETE FROM specs WHERE name NOT IN (SELECT name FROM specs ORDER BY at DESC LIMIT 500)');
   }
 
   totals(since) {

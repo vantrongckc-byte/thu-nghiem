@@ -11,5 +11,7 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Shop"] }],
   // Kho lưu ảnh sản phẩm. Cloudflare tự tạo ở lần đầu đưa lên mạng.
   "kv_namespaces": [{ "binding": "IMAGES" }],
+  // Trợ lý AI trả lời khách (src/chat.js), dùng phần miễn phí mỗi ngày
+  "ai": { "binding": "AI", "remote": true },
   "send_metrics": false
 }

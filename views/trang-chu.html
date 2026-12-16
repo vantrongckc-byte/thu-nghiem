@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happyphone – Sửa chữa và bán iPhone</title>
-  <meta name="description" content="Happyphone của Trọng tại xã Hàm Tân, Lâm Đồng: thay pin, thay màn hình, sửa chữa và bán iPhone. 7 năm kinh doanh iPhone.">
+  <title>Happyphone – Sửa iPhone, bán điện thoại tại Hàm Tân</title>
+  <meta name="description" content="Happyphone của Trọng tại xã Hàm Tân, Lâm Đồng: thay pin, thay màn hình, sửa lỗi iPhone và bán điện thoại. 7 năm kinh doanh iPhone.">
   <link rel="icon" type="image/png" href="/images/icon.png">
   <link rel="apple-touch-icon" href="/images/icon.png">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/tro-ly.css">
   <script>
     // Màn mở đầu chạy khi khách mới ghé hoặc tải lại trang, đi qua lại giữa các trang thì không lặp lại
     try {
@@ -18,6 +19,7 @@
   </script>
   <script src="/cuon-trang.js" defer></script>
   <script src="/dem.js" defer></script>
+  <script src="/tro-ly.js" defer></script>
 </head>
 <body>
   <div class="topbar">
@@ -46,46 +48,39 @@
         <g class="stroke-right"><path transform="rotate(180 40.9 42)" d="M11.5 4.5 29 5.4Q31.8 5.8 31.8 8.4V57.4L44.5 51.4 20.5 66.5V10.5Q20.5 6.8 11.5 4.5Z"/></g>
       </svg>
       <div>
-        <h1><span class="line"><span class="from-left">Trao niềm vui</span></span> <span class="line"><span class="from-right">Nhận niềm tin</span></span></h1>
-        <p>Chào bạn, mình là Trọng, người đứng sau Happyphone. Mình nhận thay pin, thay màn hình, sửa chữa và bán iPhone.</p>
+        <h1><span class="line"><span class="from-left">Sửa iPhone,</span></span> <span class="line"><span class="from-right">bán điện thoại</span></span> <span class="line"><span class="from-left">tại Hàm Tân</span></span></h1>
+        <p>Chào bạn, mình là Trọng, người đứng sau Happyphone. Cần thay pin, thay màn hình, sửa lỗi hay tìm mua máy, bạn cứ nhắn mình.</p>
         <div class="actions contact-actions">
           <a href="https://zalo.me/0933309192" class="btn" target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a>
           <a href="https://m.me/molithorhcm" class="btn btn-outline" target="_blank" rel="noopener" aria-label="Nhắn Facebook">Facebook</a>
-          <a href="/sua-chua" class="btn btn-soft">Dịch vụ sửa chữa</a>
         </div>
+        <ul class="trust">
+          <li><strong>7 năm</strong> kinh doanh iPhone</li>
+          <li><strong>12 tháng</strong> bảo hành pin</li>
+          <li><strong>Báo giá</strong> trước khi sửa</li>
+        </ul>
       </div>
     </div>
 
 <!-- MAY_DANG_BAN -->
-    <section class="soft about">
+    <section class="soft">
       <div class="container">
-        <h2>Về mình</h2>
-        <p class="lit">Mình có 7 năm kinh doanh iPhone tại TP. Hồ Chí Minh. Nay mình về quê an cư lập nghiệp, dùng kinh nghiệm ấy để giúp bà con xử lý các vấn đề về điện thoại ngay gần nhà.</p>
-        <div class="split">
-          <div>
-            <p>Quãng thời gian ở thành phố giúp mình hiểu rõ từng đời máy, những lỗi hay gặp và điều khách hàng cần nhất: máy tốt, giá rõ ràng và có người chịu trách nhiệm về sau.</p>
-            <p>Máy chai pin, vỡ màn hình, gặp lỗi lạ hay bạn đang tìm một chiếc iPhone phù hợp, cứ ghé hoặc nhắn mình. Mình kiểm tra và báo giá trước, bạn đồng ý thì mình mới làm.</p>
-          </div>
-          <img class="round-photo" src="/images/molithor.jpg" width="800" height="800" alt="Chuyên thay pin iPhone dung lượng cao Molithor">
+        <div class="now-head">
+          <h2>Dịch vụ sửa iPhone</h2>
+          <a href="/sua-chua" class="go">Xem chi tiết</a>
         </div>
+        <ul class="repairs">
+          <li><a href="/sua-chua"><h3>Thay pin</h3><p>Pin dung lượng cao Molithor</p><strong>Bảo hành 12 tháng</strong></a></li>
+          <li><a href="/sua-chua"><h3>Thay màn hình</h3><p>Màn vỡ, sọc, chảy mực, liệt cảm ứng</p><strong>Bảo hành cảm ứng 3 tháng</strong></a></li>
+          <li><a href="/sua-chua"><h3>Sửa lỗi</h3><p>Lỗi sạc, loa, mic, camera và lỗi khác</p><strong>Bảo hành 6 tháng</strong></a></li>
+        </ul>
       </div>
     </section>
 
-    <section>
+    <section class="about">
       <div class="container">
-        <h2>Mình đang làm gì</h2>
-        <div class="grid">
-          <div class="card">
-            <h3>Sửa chữa iPhone</h3>
-            <p>Thay pin, thay màn hình và sửa các lỗi trên iPhone. Pin bảo hành 12 tháng, sửa lỗi bảo hành 6 tháng.</p>
-            <div class="actions"><a href="/sua-chua" class="btn btn-outline">Xem dịch vụ sửa chữa</a></div>
-          </div>
-          <div class="card">
-            <h3>Bán iPhone</h3>
-            <p>Mỗi máy đều có ảnh, giá, tình trạng và ghi rõ còn hàng hay đã bán, để bạn xem trước khi ghé.</p>
-            <div class="actions"><a href="/san-pham" class="btn btn-outline">Xem máy đang bán</a></div>
-          </div>
-        </div>
+        <h2>Về mình</h2>
+        <p class="lit">Mình có 7 năm kinh doanh iPhone tại TP. Hồ Chí Minh. Nay mình về quê an cư lập nghiệp, dùng kinh nghiệm ấy để giúp bà con sửa máy, chọn máy ngay gần nhà.</p>
       </div>
     </section>
 
@@ -95,7 +90,7 @@
         <p>Địa chỉ: <strong>Thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng</strong></p>
         <p>Điện thoại / Zalo: <strong><a href="tel:0933309192">09 3330 9192</a></strong></p>
         <p>Giờ làm việc: <strong>9h30 – 20h00</strong></p>
-        <p>Bạn ở TP. Hồ Chí Minh? Nhắn Zalo cho mình, mình sẽ sắp xếp cửa hàng đối tác hỗ trợ bạn.</p>
+        <p>Tại TP. Hồ Chí Minh: <strong>Cửa hàng đối tác ở đường Ba Tháng Hai, phường Diên Hồng</strong>. Bạn nhắn Zalo trước để mình sắp xếp nhé.</p>
         <div class="actions contact-actions">
           <a href="https://zalo.me/0933309192" class="btn" target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a>
           <a href="https://m.me/molithorhcm" class="btn btn-outline" target="_blank" rel="noopener" aria-label="Nhắn Facebook">Facebook</a>

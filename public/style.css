@@ -263,33 +263,6 @@ section h2 {
 }
 
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
-}
-
-.card {
-  display: block;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 24px;
-}
-
-.card h3 {
-  font-size: 20px;
-  margin-bottom: 8px;
-}
-
-.card p {
-  color: var(--muted);
-}
-
-.card .actions {
-  margin-top: 16px;
-}
-
 /* Danh sách dịch vụ */
 .services {
   list-style: none;
@@ -671,6 +644,44 @@ section h2 {
   font-weight: 600;
 }
 
+/* Ba dịch vụ sửa chữa ở trang giới thiệu */
+.repairs {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.repairs a {
+  display: block;
+  height: 100%;
+  color: var(--text);
+  background: var(--bg);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.repairs a:hover {
+  text-decoration: none;
+}
+
+.repairs h3 {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.repairs p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.repairs strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 16px;
+}
+
 /* Chân trang */
 footer {
   background: var(--bg-soft);
@@ -784,19 +795,6 @@ footer {
   .round-photo {
     max-width: 200px;
   }
-  .grid {
-    gap: 12px;
-  }
-  .card {
-    padding: 16px;
-  }
-  .card h3 {
-    font-size: 17px;
-    margin-bottom: 4px;
-  }
-  .card .actions {
-    margin-top: 12px;
-  }
   .services li {
     grid-template-columns: 1fr;
     padding: 12px 0;
@@ -850,6 +848,30 @@ footer {
   }
   .strip p {
     font-size: 13px;
+  }
+  /* Ba dịch vụ gộp thành một bảng gọn, mỗi dòng một dịch vụ */
+  .repairs {
+    grid-template-columns: 1fr;
+    gap: 0;
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 0 16px;
+  }
+  .repairs li + li {
+    border-top: 1px solid var(--border);
+  }
+  .repairs a {
+    border-radius: 0;
+    padding: 12px 0;
+  }
+  .repairs h3 {
+    font-size: 16px;
+    margin-bottom: 0;
+  }
+  .repairs p,
+  .repairs strong {
+    font-size: 13px;
+    margin-top: 0;
   }
   footer {
     padding: 24px 0 20px;
@@ -979,7 +1001,7 @@ footer {
 }
 
 .opening h1 {
-  font-size: 84px;
+  font-size: 76px;
   font-weight: 700;
   line-height: 1.16;
   letter-spacing: -0.035em;
@@ -1001,13 +1023,30 @@ footer {
   margin-top: 20px;
 }
 
+/* Ba lý do để khách yên tâm */
+.trust {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  margin-top: 32px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.trust strong {
+  display: block;
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 600;
+}
+
 .about .lit {
   font-size: 38px;
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: -0.02em;
   text-wrap: pretty;
-  margin-bottom: 56px;
 }
 
 .lit.ready span {
@@ -1019,35 +1058,42 @@ footer {
   opacity: 1;
 }
 
-/* Điện thoại: logo đứng cạnh slogan, lời chào và nút nằm bên dưới */
+/* Điện thoại: logo đã có ở thanh trên cùng nên ẩn bớt, nhường chỗ cho nội dung */
 @media (max-width: 760px) {
   .opening {
-    grid-template-columns: auto 1fr;
-    gap: 14px;
+    display: block;
     padding-top: 24px;
     padding-bottom: 28px;
   }
-  .opening > div {
-    display: contents;
+  .mark {
+    display: none;
   }
   .opening h1 {
-    font-size: clamp(26px, 8.2vw, 56px);
+    font-size: clamp(21px, 7.3vw, 52px);
     margin-bottom: 0;
   }
-  .mark {
-    order: 0;
-    width: clamp(60px, 18.5vw, 126px);
+  .opening .line:nth-child(-n + 2) {
+    display: inline-block;
+    vertical-align: top;
   }
-  .opening p,
-  .opening .actions {
-    grid-column: 1 / -1;
-    margin-top: 0;
+  .opening p {
+    margin-top: 8px;
+  }
+  .trust {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 18px;
+    font-size: 12px;
+  }
+  .trust strong {
+    font-size: 15px;
   }
   .about .lit {
     font-size: 20px;
     line-height: 1.4;
     letter-spacing: -0.01em;
-    margin-bottom: 20px;
   }
 }
 
@@ -1068,7 +1114,7 @@ footer {
     padding-bottom: 56px;
   }
   .opening h1 {
-    font-size: min(84px, 8.4vw);
+    font-size: min(76px, 7.6vw);
   }
   .hero .actions {
     flex-wrap: nowrap;
@@ -1094,7 +1140,6 @@ footer {
   }
   .about .lit {
     font-size: 28px;
-    margin-bottom: 36px;
   }
   .split {
     grid-template-columns: 1fr clamp(240px, 34vw, 320px);
@@ -1169,7 +1214,7 @@ footer {
     transform: none;
   }
 
-  /* Mở đầu: hai nét logo trượt vào khớp nhau, rồi "Trao" vào từ trái, "Nhận" vào từ phải */
+  /* Mở đầu: hai nét logo trượt vào khớp nhau, rồi từng dòng chữ lần lượt vào từ trái, từ phải */
   html:not(.seen) .opening {
     --ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
@@ -1198,11 +1243,15 @@ footer {
     animation-delay: 0.9s;
   }
   html:not(.seen) .opening p,
-  html:not(.seen) .opening .actions {
+  html:not(.seen) .opening .actions,
+  html:not(.seen) .opening .trust {
     animation: rise-in 0.9s var(--ease) 1.45s backwards;
   }
   html:not(.seen) .opening .actions {
     animation-delay: 1.6s;
+  }
+  html:not(.seen) .opening .trust {
+    animation-delay: 1.75s;
   }
 
   /* Phần đầu trang thu nhỏ và mờ dần theo tay cuộn, trên trình duyệt có hỗ trợ */
