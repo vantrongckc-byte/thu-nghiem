@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import { isLoggedIn } from './auth.js';
 import { shop } from './shop.js';
 
-const PAGES = ['/', '/sua-chua', '/san-pham'];
+const PAGES = ['/', '/sua-chua', '/san-pham', '/san-pham/']; // '/san-pham/' gộp trang chi tiết của mọi máy
 const CHANNELS = ['zalo', 'facebook', 'call'];
 const BOTS = /bot|crawl|spider|slurp|preview|externalhit|headless|lighthouse|curl|wget|python/i;
 
@@ -34,7 +34,8 @@ export async function record(request, env) {
   if (Number(request.headers.get('Content-Length')) > 1000 || isLoggedIn(request, env)) return done;
 
   const body = await request.json().catch(() => null);
-  const page = PAGES.includes(body?.page) ? body.page : null;
+  const path = String(body?.page ?? '').replace(/^\/san-pham\/.+/, '/san-pham/');
+  const page = PAGES.includes(path) ? path : null;
   const channel = CHANNELS.includes(body?.channel) ? body.channel : null;
   if (!page && !channel) return done;
 

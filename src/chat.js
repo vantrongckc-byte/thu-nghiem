@@ -1,6 +1,7 @@
 // Trợ lý AI trả lời khách, chạy bằng Workers AI trong phần miễn phí mỗi ngày của Cloudflare.
 // Không lưu nội dung trò chuyện. Phần AI được biết về cửa hàng nằm trong knowledge.js.
 import { instructions } from './knowledge.js';
+import { upgrade } from './organize.js';
 import { pricesFor, read as readPrices } from './prices.js';
 import { shop } from './shop.js';
 import { lookUp } from './specs.js';
@@ -30,10 +31,10 @@ function clean(messages) {
   return list.at(-1)?.role === 'user' ? list : null;
 }
 
-async function ask(env, model, messages) {
+async function ask(env, model, messages, maxTokens) {
   const result = await env.AI.run(model, {
     messages,
-    max_tokens: 500,
+    max_tokens: maxTokens,
     temperature: 0.3,
     chat_template_kwargs: { enable_thinking: false },
   });
@@ -44,11 +45,12 @@ async function ask(env, model, messages) {
   return reply;
 }
 
-async function answer(env, messages) {
-  const main = ask(env, MAIN_MODEL, messages);
+// Hỏi AI chính, chậm quá thì hỏi thêm AI dự phòng và lấy câu tới trước
+export async function answer(env, messages, maxTokens = 500) {
+  const main = ask(env, MAIN_MODEL, messages, maxTokens);
   const backup = Promise.race([wait(BACKUP_AFTER), main.catch(() => {})]).then((done) => {
     if (done) return done;
-    return ask(env, BACKUP_MODEL, messages);
+    return ask(env, BACKUP_MODEL, messages, maxTokens);
   });
   return Promise.race([
     Promise.any([main, backup]),
@@ -73,7 +75,7 @@ export async function reply(request, env) {
   }
   try {
     const [products, specs, prices] = await Promise.all([db.list(), lookUp(env, messages), readPrices(env)]);
-    const system = { role: 'system', content: [instructions(products), pricesFor(messages, prices), specs].filter(Boolean).join('\n\n') };
+    const system = { role: 'system', content: [instructions(products.map(upgrade)), pricesFor(messages, prices), specs].filter(Boolean).join('\n\n') };
     return Response.json({ reply: await answer(env, [system, ...messages]) });
   } catch (error) {
     console.error(error);

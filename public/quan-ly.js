@@ -4,6 +4,7 @@ const MAX_SIDE = 1400; // thu nhỏ ảnh trước khi gửi để tải nhanh, 
 
 let products = [];
 let editing = null; // sản phẩm đang sửa, null là thêm mới
+let sorted = ''; // bài đăng đã chia vào các ô, để không lưu nhầm khi bài mới dán chưa kịp chia
 let photos = []; // [{ url }] ảnh đã lưu, hoặc [{ blob, preview }] ảnh mới chọn
 
 async function api(method, path, body) {
@@ -28,7 +29,7 @@ async function api(method, path, body) {
 }
 
 function show(id) {
-  for (const view of ['login', 'list-view', 'editor']) $(view).hidden = view !== id;
+  for (const view of ['login', 'list-view', 'editor', 'fanpage']) $(view).hidden = view !== id;
   $('logout').hidden = id === 'login';
   window.scrollTo(0, 0);
 }
@@ -76,7 +77,7 @@ $('logout').addEventListener('click', async () => {
 /* ---------- Thống kê ---------- */
 
 const LABELS = {
-  pages: ['Trang được xem', { '/': 'Giới thiệu', '/sua-chua': 'Sửa chữa', '/san-pham': 'Sản phẩm' }],
+  pages: ['Trang được xem', { '/': 'Giới thiệu', '/sua-chua': 'Sửa chữa', '/san-pham': 'Sản phẩm', '/san-pham/': 'Chi tiết từng máy' }],
   clicks: ['Bấm nút liên hệ', { zalo: 'Zalo', facebook: 'Facebook', call: 'Gọi điện' }],
   sources: ['Khách đến từ', { facebook: 'Facebook', zalo: 'Zalo', google: 'Google', direct: 'Vào thẳng', other: 'Trang khác' }],
   devices: ['Thiết bị', { phone: 'Điện thoại', computer: 'Máy tính' }],
@@ -148,6 +149,36 @@ function deleteButton(product) {
   return button;
 }
 
+// Chép link trang của máy để gửi khách qua Zalo, đăng Facebook
+function copyButton(product) {
+  const button = el('button', { type: 'button', className: 'link', textContent: 'Chép link' });
+  button.onclick = async () => {
+    const link = location.origin + product.path;
+    try {
+      await navigator.clipboard.writeText(link);
+      button.textContent = 'Đã chép';
+      setTimeout(() => { button.textContent = 'Chép link'; }, 2000);
+    } catch {
+      prompt('Bạn chép link này nhé:', link);
+    }
+  };
+  return button;
+}
+
+function lackNote(product) {
+  if (product.sold) return [];
+  const lack = IMPORTANT.filter(([field]) => product[field] === null || product[field] === '').map(([, label]) => label);
+  if (!product.images.length) lack.unshift('ảnh');
+  return lack.length ? [el('span', { className: 'lack', textContent: `Chưa có: ${lack.join(', ')}` })] : [];
+}
+
+// Mở màn hình soạn bài (fanpage.js)
+function fanpageButton(product) {
+  if (product.sold && !product.posted) return [];
+  const textContent = product.posted ? `Đã đăng fanpage ${new Date(product.posted.at).toLocaleDateString('vi-VN', { day: 'numeric', month: 'numeric' })}` : 'Đăng lên fanpage';
+  return [el('button', { type: 'button', className: 'link to-fanpage', textContent, onclick: () => openFanpage(product) })];
+}
+
 function row(product) {
   const status = el('div', { className: 'status' }, statusButton(product, false), statusButton(product, true));
   status.setAttribute('role', 'group');
@@ -155,10 +186,13 @@ function row(product) {
   return el('li', {},
     el('img', { src: product.images[0] || '/images/iphone-back.svg', alt: '', className: product.images.length ? '' : 'no-photo' }),
     el('div', { className: 'info' },
-      el('strong', { textContent: product.name }),
-      el('span', { textContent: [product.storage, product.color, formatPrice(product.price)].filter(Boolean).join(' · ') })),
+      el('a', { href: product.path, target: '_blank', title: 'Xem trang của máy này' }, el('strong', { textContent: product.name })),
+      el('span', { textContent: [product.storage, product.color, formatPrice(product.price)].filter(Boolean).join(' · ') }),
+      ...lackNote(product),
+      ...fanpageButton(product)),
     el('div', { className: 'row-actions' },
       status,
+      copyButton(product),
       el('button', { type: 'button', className: 'link', textContent: 'Sửa', onclick: () => openEditor(product) }),
       deleteButton(product)));
 }
@@ -186,20 +220,66 @@ async function change(action) {
 /* ---------- Thêm / sửa ---------- */
 
 function openEditor(product) {
+  $('saved').replaceChildren();
   editing = product;
   photos = product ? product.images.map((url) => ({ url })) : [];
   $('editor').reset();
+  markMissing([]);
   $('editor-error').textContent = '';
   $('editor-title').textContent = product ? 'Sửa thông tin máy' : 'Thêm máy';
+  sorted = '';
+  $('post-hint').textContent = product ? 'Muốn viết lại từ đầu thì dán bài mới vào đây. Chỉ sửa vài chỗ thì sửa thẳng ở bước 3.' : POST_HINT;
   if (product) {
-    for (const field of ['name', 'storage', 'color', 'condition', 'description']) $(field).value = product[field];
-    $('battery').value = product.battery ?? '';
-    $('price').value = product.price === null ? '' : product.price.toLocaleString('vi-VN');
+    fill(product);
     $('sold').checked = product.sold;
   }
   renderPhotos();
   show('editor');
 }
+
+const TEXTS = ['name', 'storage', 'color', 'origin', 'condition', 'warranty', 'features', 'included', 'delivery', 'description'];
+const NUMBERS = ['battery', 'cycles'];
+const POST_HINT = 'Dán nguyên bài bạn đăng Facebook hay Zalo, hệ thống tự chia vào các ô ở bước 3.';
+
+// Những thông tin khách hay hỏi, thiếu thì nhắc
+const IMPORTANT = [['name', 'tên máy'], ['price', 'giá'], ['storage', 'dung lượng'], ['color', 'màu'], ['origin', 'xuất xứ'], ['condition', 'ngoại hình'], ['battery', 'pin'], ['warranty', 'bảo hành']];
+
+function markMissing(fields) {
+  for (const [field] of IMPORTANT) $(field).classList.toggle('missing', fields.includes(field));
+}
+$('editor').addEventListener('input', (event) => event.target.classList.remove('missing'));
+
+// Điền các ô từ `data`, ô nào không có thông tin thì để nguyên
+function fill(data) {
+  for (const field of TEXTS) if (data[field]) $(field).value = data[field];
+  for (const field of NUMBERS) if (data[field] !== null) $(field).value = data[field];
+  if (data.price !== null) $('price').value = data.price.toLocaleString('vi-VN');
+}
+
+async function organize() {
+  const text = $('post').value.trim();
+  if (!text) return $('post').focus();
+  const hint = $('post-hint');
+  $('organize').disabled = $('save').disabled = true;
+  hint.textContent = 'Đang đọc bài, chờ khoảng vài giây...';
+  try {
+    const data = await api('POST', '/organize', { text });
+    // Các ô chữ lấy theo bài mới, tránh lẫn với nội dung của bài dán trước đó
+    for (const field of ['features', 'included', 'delivery', 'description']) $(field).value = '';
+    fill(data);
+    sorted = text;
+    const missing = IMPORTANT.filter(([field]) => !$(field).value);
+    markMissing(missing.map(([field]) => field));
+    hint.textContent = `Đã chia xong. Bạn xem lại từng ô rồi bấm Lưu.${missing.length ? ` Ô màu vàng là bài chưa ghi: ${missing.map(([, label]) => label).join(', ')}.` : ''}`;
+  } catch (error) {
+    hint.textContent = error.status === 401 ? 'Phiên đăng nhập đã hết hạn, bạn đăng nhập lại nhé.' : `Chưa đọc được bài. ${error.message}`;
+  } finally {
+    $('organize').disabled = $('save').disabled = false;
+  }
+}
+
+$('organize').addEventListener('click', organize);
+$('post').addEventListener('paste', () => setTimeout(organize));
 
 function renderPhotos() {
   $('thumbs').replaceChildren(...photos.map((photo, i) => {
@@ -300,6 +380,11 @@ $('price').addEventListener('input', () => {
 $('editor').addEventListener('submit', async (event) => {
   event.preventDefault();
   $('editor-error').textContent = '';
+  if ($('post').value.trim() && $('post').value.trim() !== sorted) {
+    await organize();
+    $('editor-error').textContent = 'Bài bạn dán vừa được chia vào các ô. Bạn xem lại rồi bấm Lưu lần nữa.';
+    return;
+  }
   $('save').disabled = true;
   $('save').textContent = 'Đang lưu...';
   try {
@@ -310,18 +395,16 @@ $('editor').addEventListener('submit', async (event) => {
     $('save').textContent = 'Đang lưu...';
     const digits = $('price').value.replace(/\D/g, '');
     const product = {
-      name: $('name').value,
-      storage: $('storage').value,
-      color: $('color').value,
-      condition: $('condition').value,
-      battery: $('battery').value === '' ? null : Number($('battery').value),
+      ...Object.fromEntries(TEXTS.map((field) => [field, $(field).value])),
+      ...Object.fromEntries(NUMBERS.map((field) => [field, $(field).value === '' ? null : Number($(field).value)])),
       price: digits ? Number(digits) : null,
-      description: $('description').value,
       images: photos.map((photo) => photo.url),
       sold: $('sold').checked,
     };
-    await (editing ? api('PATCH', `/products/${editing.id}`, product) : api('POST', '/products', product));
+    const { id } = await (editing ? api('PATCH', `/products/${editing.id}`, product) : api('POST', '/products', product));
     await loadList();
+    const saved = products.find((p) => p.id === id);
+    if (saved) $('saved').replaceChildren(`Đã lưu ${saved.name}. `, el('a', { href: saved.path, target: '_blank', textContent: 'Xem trang của máy' }), ' ', ...fanpageButton(saved));
   } catch (error) {
     $('editor-error').textContent = error.status === 401
       ? 'Phiên đăng nhập đã hết hạn. Hãy mở trang này ở tab khác để đăng nhập lại, rồi quay lại bấm Lưu.'

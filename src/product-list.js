@@ -1,49 +1,33 @@
-// Tạo HTML danh sách sản phẩm cho trang /san-pham
+// Tạo HTML cho danh sách máy (/san-pham), trang từng máy (/san-pham/ten-may-ma) và dải máy ở trang chủ
 const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (value) => String(value).replace(/[&<>"']/g, (c) => escapes[c]);
 
 const price = (p) => (p.price === null ? 'Liên hệ' : `${p.price.toLocaleString('vi-VN')}đ`);
 
-const chatButtons = (zaloText, facebookText) => `<a class="btn" href="https://zalo.me/0933309192" target="_blank" rel="noopener">${zaloText}</a>
-            <a class="btn btn-outline" href="https://m.me/molithorhcm" target="_blank" rel="noopener">${facebookText}</a>`;
+const chatButtons = `<a class="btn" href="https://zalo.me/0933309192" target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a>
+            <a class="btn btn-outline" href="https://m.me/molithorhcm" target="_blank" rel="noopener" aria-label="Nhắn Facebook">Facebook</a>`;
 
-// Mô tả dài được thu gọn trên điện thoại, bấm "Xem thêm" để đọc hết
-function description(text) {
-  if (!text) return '';
-  const long = text.length > 60 || text.includes('\n');
-  return `<p class="description${long ? ' long' : ''}">${esc(text)}</p>${long ? `
-            <button type="button" class="more" aria-expanded="false">Xem thêm</button>` : ''}`;
+// Đường dẫn riêng của từng máy, có tên máy cho dễ đọc: /san-pham/iphone-air-9808bee84985
+export function productPath(p) {
+  const name = p.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return `/san-pham/${name ? `${name}-` : ''}${p.id}`;
 }
 
-function card(p) {
-  const specs = [p.storage, p.color, p.condition, p.battery !== null && `Pin ${p.battery}%`].filter(Boolean);
-  const photos = p.images.length
-    ? p.images.map((url, i) => `<img src="${esc(url)}" alt="${esc(p.name)} – ảnh ${i + 1}" loading="lazy">`).join('')
-    : '<img class="no-photo" src="/images/iphone-back.svg" alt="Chưa có ảnh">';
-
-  return `
-        <li class="product${p.sold ? ' sold' : ''}" id="may-${esc(p.id)}" data-sold="${p.sold}" data-id="${esc(p.id)}">
-          <div class="photos-wrap">
-            <div class="photos"${p.images.length > 1 ? ` tabindex="0" role="group" aria-label="Ảnh ${esc(p.name)}, vuốt ngang để xem thêm"` : ''}>${photos}</div>
-            <span class="badge">${p.sold ? 'Đã bán' : 'Còn hàng'}</span>
-            ${p.images.length > 1 ? `<span class="photo-count">1/${p.images.length}</span>` : ''}
-          </div>
-          <div class="product-body">
-            <h2>${esc(p.name)}</h2>
-            <p class="specs">${specs.map(esc).join(' · ')}</p>
-            ${description(p.description)}
-            <p class="price">${price(p)}</p>
-            ${p.sold ? '' : chatButtons('<span class="wide">Hỏi mua qua </span>Zalo', '<span class="wide">Nhắn </span>Facebook')}
-          </div>
-        </li>`;
-}
+// Thẻ gọn: ảnh, tên, dung lượng, màu, giá. Bấm vào để mở trang của máy.
+const card = (p, heading) => `<a class="phone${p.sold ? ' sold' : ''}" href="${productPath(p)}">
+            <span class="thumb"><img src="${esc(p.images[0] ?? '/images/iphone-back.svg')}"${p.images.length ? '' : ' class="no-photo"'} alt="" loading="lazy">${p.sold ? '<b class="sold-tag">Đã bán</b>' : ''}</span>
+            <${heading} class="phone-name">${esc(p.name)}</${heading}>
+            <p>${[p.storage, p.color].filter(Boolean).map(esc).join(' · ')}</p>
+            <strong>${price(p)}</strong>
+          </a>`;
 
 export function renderProducts(products) {
   if (!products.length) {
     return `
       <div class="empty">
         <p>Danh sách máy đang được cập nhật. Bạn nhắn Zalo hoặc Facebook để hỏi máy đang có nhé.</p>
-        <div class="actions contact-actions">${chatButtons('Zalo', 'Facebook')}</div>
+        <div class="actions contact-actions">${chatButtons}</div>
       </div>`;
   }
   const sold = products.filter((p) => p.sold).length;
@@ -53,30 +37,97 @@ export function renderProducts(products) {
         <button type="button" data-filter="false" aria-pressed="false">Còn hàng (${products.length - sold})</button>
         <button type="button" data-filter="true" aria-pressed="false">Đã bán (${sold})</button>
       </div>
-      <ul class="products">${products.map(card).join('')}
+      <ul class="products">${products.map((p) => `
+        <li id="may-${esc(p.id)}" data-sold="${p.sold}">${card(p, 'h2')}</li>`).join('')}
       </ul>
       <p class="empty" id="no-match" hidden>Hiện không có máy nào trong mục này.</p>`;
 }
 
-// Dải máy còn hàng ở trang giới thiệu, vuốt ngang để xem. Không còn máy nào thì ẩn cả phần này.
-export function renderStrip(products) {
+// Dải máy còn hàng, vuốt ngang để xem. Không còn máy nào thì ẩn cả phần này.
+export function renderStrip(products, title = 'Máy đang bán', className = 'now') {
   const available = products.filter((p) => !p.sold).slice(0, 8);
   if (!available.length) return '';
-  return `    <section class="now">
+  return `    <section class="${className}">
       <div class="container">
         <div class="now-head">
-          <h2>Máy đang bán</h2>
+          <h2>${title}</h2>
           <a href="/san-pham" class="go">Xem tất cả</a>
         </div>
         <ul class="strip">${available.map((p) => `
-          <li><a href="/san-pham#may-${esc(p.id)}">
-            <span class="thumb"><img src="${esc(p.images[0] ?? '/images/iphone-back.svg')}"${p.images.length ? '' : ' class="no-photo"'} alt=""></span>
-            <h3>${esc(p.name)}</h3>
-            <p>${[p.storage, p.color].filter(Boolean).map(esc).join(' · ')}</p>
-            <strong>${price(p)}</strong>
-          </a></li>`).join('')}
+          <li>${card(p, 'h3')}</li>`).join('')}
         </ul>
       </div>
     </section>
 `;
+}
+
+function gallery(p) {
+  if (!p.images.length) return '<div class="photos"><img class="no-photo" src="/images/iphone-back.svg" alt="Chưa có ảnh"></div>';
+  const many = p.images.length > 1;
+  const photos = p.images.map((url, i) => `<img src="${esc(url)}" alt="${esc(p.name)} – ảnh ${i + 1}"${i ? ' loading="lazy"' : ''}>`).join('');
+  return `<div class="photos-wrap">
+              <div class="photos"${many ? ` tabindex="0" role="group" aria-label="Ảnh ${esc(p.name)}, vuốt ngang để xem thêm"` : ''}>${photos}</div>
+              ${many ? `<span class="photo-count">1/${p.images.length}</span>` : ''}
+            </div>${many ? `
+            <div class="previews">${p.images.map((url, i) => `<button type="button" aria-label="Xem ảnh ${i + 1}" aria-pressed="${i === 0}"><img src="${esc(url)}" alt=""></button>`).join('')}</div>` : ''}`;
+}
+
+// Nội dung trang từng máy, `others` là các máy khác để khách xem tiếp
+function renderProduct(p, others) {
+  const specs = [
+    ['Dung lượng', p.storage],
+    ['Màu', p.color],
+    ['Xuất xứ', p.origin],
+    ['Ngoại hình', p.condition],
+    ['Pin', [p.battery !== null && `${p.battery}%`, p.cycles !== null && `đã sạc ${p.cycles} lần`].filter(Boolean).join(', ')],
+    ['Bảo hành', p.warranty],
+  ].filter(([, value]) => value);
+
+  const bullets = (text, className = '') => `<ul class="${className}">${text.split('\n').filter((line) => line.trim()).map((line) => `<li>${esc(line)}</li>`).join('')}</ul>`;
+  // Bố cục cố định cho mọi máy, mục nào chưa có thông tin thì ẩn
+  const blocks = [
+    p.features && ['Tình trạng máy', bullets(p.features)],
+    p.included && ['Kèm theo máy', bullets(p.included, 'ticks')],
+    !p.sold && ['Nhận máy', `${p.delivery ? bullets(p.delivery) : ''}<p>Xem máy tại thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng, 9h30 – 20h00.</p>`],
+    p.description && ['Thông tin thêm', `<p class="description">${esc(p.description)}</p>`],
+  ].filter(Boolean);
+
+  return `<div class="detail-page">
+      <div class="container">
+        <a href="/san-pham" class="back">Tất cả máy đang bán</a>
+        <article class="detail" data-id="${esc(p.id)}"${p.posted ? ' data-fanpage' : ''}>
+          <div class="detail-photos${p.sold ? ' sold' : ''}">
+            ${gallery(p)}
+          </div>
+          <div class="detail-info">
+            <h1>${esc(p.name)}</h1>
+            <p class="detail-price">${price(p)} <span class="state${p.sold ? ' gone' : ''}">${p.sold ? 'Đã bán' : 'Còn hàng'}</span></p>
+            ${specs.length ? `<dl>${specs.map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>` : ''}
+            ${p.sold ? '<p class="gone-note">Máy này đã bán. Bạn nhắn mình để tìm máy tương tự nhé.</p>' : ''}
+            <div class="actions contact-actions">
+            ${chatButtons}
+            <a class="btn btn-soft" href="tel:0933309192">Gọi ngay</a>
+            </div>
+          </div>
+          ${blocks.length ? `<div class="detail-more">${blocks.map(([title, body]) => `
+            <div><h2>${title}</h2>${body}</div>`).join('')}
+          </div>` : ''}
+        </article>
+      </div>
+    </div>
+${renderStrip(others, 'Máy khác đang bán', 'others')}`;
+}
+
+// Ghép vào khung trang. Phần đầu trang có ảnh và giá để khi gửi link qua Zalo, Facebook sẽ hiện ảnh máy.
+export function fillProductPage(page, p, products, origin) {
+  const title = [p.name, p.storage, p.color].filter(Boolean).join(' ');
+  const summary = p.sold ? 'Máy này đã bán. Xem các máy khác tại Happyphone.' : [`Giá ${price(p)}`, p.condition, p.battery !== null && `pin ${p.battery}%`, p.origin].filter(Boolean).join(', ');
+  const values = {
+    TIEU_DE: esc(title),
+    TOM_TAT: esc(summary),
+    DUONG_DAN: esc(origin + productPath(p)),
+    ANH: esc(origin + (p.images[0] ?? '/images/icon.png')),
+    CHI_TIET_MAY: renderProduct(p, products.filter((other) => other.id !== p.id)),
+  };
+  return page.replace(/<!-- CHI_TIET_MAY -->|\{\{(\w+)\}\}/g, (_, key) => values[key ?? 'CHI_TIET_MAY']);
 }

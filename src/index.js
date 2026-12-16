@@ -1,12 +1,16 @@
 // Trang quản lý, CSS, JS và ảnh minh hoạ nằm trong thư mục public,
 // Cloudflare tự phục vụ. File này xử lý những phần còn lại.
 import notFoundPage from '../views/404.html';
+import productPage from '../views/chi-tiet-may.html';
+import privacyPage from '../views/quyen-rieng-tu.html';
 import productsPage from '../views/san-pham.html';
 import repairPage from '../views/sua-chua.html';
 import homePage from '../views/trang-chu.html';
 import * as auth from './auth.js';
 import * as chat from './chat.js';
-import { renderProducts, renderStrip } from './product-list.js';
+import * as fanpage from './fanpage.js';
+import { organize } from './organize.js';
+import { fillProductPage, productPath, renderProducts, renderStrip } from './product-list.js';
 import * as prices from './prices.js';
 import * as stats from './stats.js';
 import * as store from './store.js';
@@ -39,10 +43,14 @@ async function api(request, env, path) {
   if (!auth.isLoggedIn(request, env)) return fail(401, 'Bạn cần đăng nhập lại.');
 
   if (route === 'GET /stats') return Response.json(await stats.read(env));
-  if (route === 'GET /products') return Response.json(await store.list(env));
+  if (route === 'GET /products') {
+    const [products, posts] = await Promise.all([store.list(env), store.posts(env)]);
+    return Response.json(products.map((p) => ({ ...p, path: productPath(p), posted: posts.get(p.id) ?? null })));
+  }
   if (route === 'POST /products') {
     return Response.json(await store.create(env, await readJson(request)), { status: 201 });
   }
+  if (route === 'POST /organize') return Response.json(await organize(env, (await readJson(request)).text));
   if (route === 'GET /prices') return Response.json(await prices.read(env));
   if (route === 'PUT /prices') return Response.json(await prices.save(env, await readJson(request)));
   if (route === 'POST /images') {
@@ -50,6 +58,17 @@ async function api(request, env, path) {
     const buffer = await request.arrayBuffer();
     if (buffer.byteLength > MAX_IMAGE_BYTES) return fail(413, 'Ảnh quá lớn (tối đa 8 MB).');
     return Response.json({ url: await store.saveImage(env, buffer) }, { status: 201 });
+  }
+
+  if (route === 'GET /fanpage') return Response.json(await fanpage.status(env));
+  if (route === 'POST /fanpage') return Response.json(await fanpage.connect(env, await readJson(request)));
+  if (route === 'POST /fanpage/photos') return Response.json(await fanpage.uploadPhoto(env, request));
+
+  const [, toPost, action] = path.match(/^\/products\/([a-f0-9]+)\/fanpage(\/done)?$/) ?? [];
+  if (toPost && request.method === 'POST') {
+    const product = (await store.list(env)).find((p) => p.id === toPost);
+    if (!product) return fail(404, 'Không tìm thấy sản phẩm này.');
+    return Response.json(action ? await fanpage.markPosted(env, product) : await fanpage.publish(env, product, await readJson(request)));
   }
 
   const id = path.match(/^\/products\/([a-f0-9]+)$/)?.[1];
@@ -97,6 +116,16 @@ async function handle(request, env) {
     const products = await store.list(env);
     return html(productsPage.replace('<!-- DANH_SACH_SAN_PHAM -->', () => renderProducts(products)));
   }
+  if (path.startsWith('/san-pham/')) {
+    const id = path.match(/([a-f0-9]{12})$/)?.[1];
+    // Không đọc được danh sách đã đăng fanpage thì khách vẫn phải xem được máy
+    const [products, posts] = await Promise.all([store.list(env), store.posts(env).catch(() => new Map())]);
+    const product = products.find((p) => p.id === id);
+    // Máy đã bị xoá khỏi trang quản lý: đưa khách về danh sách
+    if (!product) return Response.redirect(new URL('/san-pham', url).href, 302);
+    return html(fillProductPage(productPage, { ...product, posted: posts.has(id) }, products, url.origin));
+  }
+  if (path === '/quyen-rieng-tu') return html(privacyPage);
   if (path.startsWith('/api/')) return api(request, env, path.slice('/api'.length));
   if (MOVED[path]) return Response.redirect(new URL(MOVED[path], url).href, 301);
   return html(notFoundPage, 404);

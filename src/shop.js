@@ -18,6 +18,8 @@ export class Shop extends DurableObject {
     this.sql.exec('CREATE TABLE IF NOT EXISTS chats (day TEXT, visitor TEXT, count INTEGER NOT NULL, PRIMARY KEY (day, visitor)) WITHOUT ROWID');
     this.sql.exec('CREATE TABLE IF NOT EXISTS specs (name TEXT PRIMARY KEY, text TEXT NOT NULL, at INTEGER NOT NULL)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
+    // Bài đăng fanpage của từng máy: `busy` là đang đăng tới lúc nào, `at` rỗng là chưa đăng
+    this.sql.exec("CREATE TABLE IF NOT EXISTS posts (id TEXT PRIMARY KEY, busy INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL DEFAULT '', url TEXT NOT NULL DEFAULT '')");
   }
 
   // Máy còn hàng lên trước, trong mỗi nhóm thì máy mới thêm lên trước
@@ -39,6 +41,7 @@ export class Shop extends DurableObject {
 
   remove(id) {
     this.sql.exec('DELETE FROM products WHERE id = ?', id);
+    this.sql.exec('DELETE FROM posts WHERE id = ?', id);
   }
 
   readSetting(key) {
@@ -47,6 +50,30 @@ export class Shop extends DurableObject {
 
   saveSetting(key, value) {
     this.sql.exec('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', key, value);
+  }
+
+  removeSetting(key) {
+    this.sql.exec('DELETE FROM settings WHERE key = ?', key);
+  }
+
+  posts() {
+    return this.sql.exec("SELECT id, at, url FROM posts WHERE at <> ''").toArray();
+  }
+
+  // Giữ chỗ trước khi đăng. Trả về false nếu máy đã đăng (trừ khi muốn đăng lại) hoặc đang đăng dở.
+  startPosting(id, again, busyMs) {
+    const [row] = this.sql.exec('SELECT busy, at FROM posts WHERE id = ?', id).toArray();
+    if (row && (row.busy > Date.now() || (row.at && !again))) return false;
+    this.sql.exec('INSERT INTO posts (id, busy) VALUES (?1, ?2) ON CONFLICT (id) DO UPDATE SET busy = ?2', id, Date.now() + busyMs);
+    return true;
+  }
+
+  stopPosting(id) {
+    this.sql.exec('UPDATE posts SET busy = 0 WHERE id = ?', id);
+  }
+
+  markPosted(id, { at, url }) {
+    this.sql.exec('INSERT OR REPLACE INTO posts (id, busy, at, url) VALUES (?, 0, ?, ?)', id, at, url);
   }
 
   countFails(ip) {

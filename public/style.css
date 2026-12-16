@@ -197,6 +197,179 @@ nav {
   background-image: url("/images/facebook.svg");
 }
 
+/* Tin nhắn soạn sẵn để dán vào Zalo */
+.zalo-note {
+  width: min(400px, calc(100% - 32px));
+  margin: auto;
+  border: 0;
+  border-radius: 20px;
+  color: var(--text);
+  overflow: hidden auto;
+}
+
+.zalo-note[open] {
+  animation: zalo-in 0.3s cubic-bezier(0.2, 1.3, 0.5, 1);
+}
+
+.zalo-note::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.zalo-top {
+  position: relative;
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+  padding: 20px 48px 16px;
+}
+
+.copied .zalo-top {
+  background: var(--green);
+}
+
+.zalo-top svg {
+  display: none;
+  width: 56px;
+  margin: 0 auto 8px;
+  fill: #fff;
+}
+
+.copied .zalo-top svg {
+  display: block;
+  animation: zalo-pop 0.5s 0.1s cubic-bezier(0.2, 1.6, 0.5, 1) backwards;
+}
+
+.zalo-top path {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.zalo-top h2 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.zalo-top button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-family: inherit;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.zalo-body {
+  padding: 16px 20px 20px;
+}
+
+.zalo-message {
+  background: #e5f1ff;
+  border-radius: 14px 14px 4px 14px;
+  padding: 10px 14px;
+  font-size: 15px;
+  white-space: pre-line;
+  user-select: text;
+}
+
+.zalo-how {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  margin: 16px 0 12px;
+}
+
+.zalo-how b {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* Hình minh hoạ ô chat trong Zalo, chữ "Dán" nhấp nháy để khách biết bấm vào đâu */
+.zalo-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.zalo-demo b {
+  position: relative;
+  background: var(--text);
+  color: #fff;
+  border-radius: 10px;
+  padding: 6px 18px;
+  margin: 0 0 10px 12px;
+  animation: zalo-tap 1.4s ease-in-out infinite;
+}
+
+.zalo-demo b::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: 100%;
+  border: 7px solid transparent;
+  border-top-color: var(--text);
+  border-bottom: 0;
+}
+
+.zalo-demo span {
+  width: 100%;
+  border: 1px solid #c7c7cc;
+  border-radius: 22px;
+  color: var(--muted);
+  padding: 8px 16px;
+}
+
+.zalo-body .btn {
+  display: block;
+  font-size: 18px;
+  padding: 12px 24px;
+}
+
+@keyframes zalo-in {
+  from { opacity: 0; transform: scale(0.85); }
+}
+
+@keyframes zalo-pop {
+  from { transform: scale(0); }
+}
+
+@keyframes zalo-tap {
+  50% { transform: scale(1.14); box-shadow: 0 0 0 8px rgba(27, 122, 53, 0.22); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zalo-note[open],
+  .zalo-top svg,
+  .zalo-demo b {
+    animation: none !important;
+  }
+}
+
+/* Trang Quyền riêng tư */
+.policy > * {
+  max-width: 720px;
+}
+
+.policy h2 {
+  font-size: 19px;
+  margin: 24px 0 6px;
+}
+
+.policy h2:first-child {
+  margin-top: 0;
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -949,16 +1122,39 @@ section h2 {
 .products {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
 }
 
-.product {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  overflow: hidden;
+/* Trang chi tiết từng máy: ảnh bên trái, thông tin bên phải */
+.detail-page {
+  padding: 24px 0 64px;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 44px;
+  margin-bottom: 8px;
+}
+
+.back::before {
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 440px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+  border-radius: 20px;
+  padding: 20px 28px 28px 20px;
 }
 
 .photos-wrap {
@@ -971,6 +1167,7 @@ section h2 {
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   background: var(--bg-soft);
+  border-radius: 14px;
 }
 
 .photos:focus-visible {
@@ -991,85 +1188,254 @@ section h2 {
   padding: 32px;
 }
 
-.badge,
-.photo-count {
+.photo-count,
+.sold-tag {
   position: absolute;
   top: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
   line-height: 1;
-  color: #fff;
-  border-radius: 999px;
   padding: 7px 11px;
 }
 
-.badge {
+.sold-tag {
+  right: auto;
   left: 12px;
-  background: var(--green);
 }
 
-.photo-count {
-  right: 12px;
-  background: rgba(0, 0, 0, 0.6);
-}
-
-.sold .badge {
-  background: #48484a;
-}
-
-.sold .photos img {
+.sold img {
   filter: grayscale(1);
   opacity: 0.55;
 }
 
-.product-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 18px 20px 20px;
+.phone.sold strong {
+  color: var(--muted);
+  text-decoration: line-through;
 }
 
-.product-body h2 {
-  font-size: 19px;
-  line-height: 1.3;
+/* Hàng ảnh nhỏ, bấm để đổi ảnh lớn */
+.previews {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.previews button {
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.previews button[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+
+.previews img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.detail h1 {
+  font-size: 32px;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
-.specs {
+.detail-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 6px 0 16px;
+}
+
+.state {
+  background: #e6f4ea;
+  color: var(--green);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 7px 11px;
+}
+
+.state.gone {
+  background: var(--bg-soft);
+  color: var(--muted);
+}
+
+.detail dl > div {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+  line-height: 1.45;
+  padding: 10px 0;
+}
+
+.detail dl > div:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.detail dt {
+  color: var(--muted);
+}
+
+.detail dd {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Các mục cố định dưới ảnh và thông số: tình trạng, kèm theo, nhận máy */
+.detail-more {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px 36px;
+  border-top: 1px solid var(--border);
+  padding: 24px 0 0;
+}
+
+.detail h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.detail-more ul {
+  list-style: none;
+}
+
+.detail-more li {
+  position: relative;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  padding: 4px 0 4px 24px;
+}
+
+.detail-more li::before {
+  position: absolute;
+  top: 13px;
+  left: 5px;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 3px;
+  content: "";
+}
+
+.detail-more .ticks li::before {
+  top: 8px;
+  height: 11px;
+  background: none;
+  border: solid var(--green);
+  border-width: 0 2px 2px 0;
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+
+.detail-more p {
   color: var(--muted);
   font-size: 15px;
+  line-height: 1.5;
+}
+
+.detail-more ul + p {
+  margin-top: 6px;
 }
 
 .description {
-  font-size: 15px;
-  margin-top: 8px;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
 
-.more {
-  display: none;
+.detail .actions {
+  margin-top: 20px;
 }
 
-.price {
-  font-size: 21px;
-  font-weight: 700;
-  margin-top: auto;
-  padding-top: 12px;
+.gone-note {
+  margin-top: 20px;
 }
 
-.sold .price {
-  color: var(--muted);
-  text-decoration: line-through;
-  font-weight: 600;
+.others {
+  padding-top: 0;
 }
 
-.product-body .btn {
-  margin-top: 14px;
+@media (max-width: 1100px) {
+  .detail .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .detail .btn {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .detail .btn:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .detail {
+    grid-template-columns: 46% minmax(0, 1fr);
+    gap: 28px;
+    padding: 16px 24px 24px 16px;
+  }
 }
 
-.product-body .btn + .btn {
-  margin-top: 8px;
+@media (max-width: 760px) {
+  .detail-page {
+    padding: 4px 0 40px;
+  }
+  .back {
+    margin-bottom: 0;
+  }
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    border-radius: 16px;
+    padding: 12px 12px 18px;
+  }
+  .detail-info {
+    padding: 0 4px;
+  }
+  .detail h1 {
+    font-size: 24px;
+  }
+  .detail-price {
+    font-size: 21px;
+    margin: 4px 0 12px;
+  }
+  .detail dl > div {
+    grid-template-columns: 104px 1fr;
+    font-size: 15px;
+    padding: 8px 0;
+  }
+  .detail .actions,
+  .gone-note {
+    margin-top: 16px;
+  }
+  .detail h2 {
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  .detail-more {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    font-size: 15px;
+    padding: 16px 4px 0;
+  }
+  .gone-note {
+    font-size: 15px;
+  }
 }
 
 .empty {
@@ -1121,23 +1487,24 @@ section h2 {
   scroll-snap-align: start;
 }
 
-.strip a {
+.phone {
   display: block;
   color: var(--text);
 }
 
-.strip a:focus-visible {
+.phone:focus-visible {
   outline-offset: -3px;
 }
 
 .thumb {
+  position: relative;
   display: block;
   border-radius: 16px;
   margin-bottom: 12px;
   overflow: hidden;
 }
 
-.strip img {
+.phone img {
   display: block;
   width: 100%;
   aspect-ratio: 1;
@@ -1145,23 +1512,23 @@ section h2 {
   background: var(--bg-soft);
 }
 
-.strip img.no-photo {
+.phone img.no-photo {
   object-fit: contain;
   padding: 24px;
 }
 
-.strip h3 {
+.phone-name {
   font-size: 17px;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
-.strip p {
+.phone p {
   color: var(--muted);
   font-size: 14px;
 }
 
-.strip strong {
+.phone strong {
   font-weight: 600;
 }
 
@@ -1362,10 +1729,10 @@ footer {
     border-radius: 12px;
     margin-bottom: 8px;
   }
-  .strip h3 {
+  .phone-name {
     font-size: 15px;
   }
-  .strip p {
+  .phone p {
     font-size: 13px;
   }
   .level {
@@ -1575,86 +1942,11 @@ footer {
   }
 }
 
-/* Điện thoại và máy tính bảng: mô tả dài chỉ hiện vài dòng đầu, bấm "Xem thêm" để mở */
-@media (max-width: 1100px) {
-  .product:not(.open) .description.long {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
-  }
-  .more {
-    display: block;
-    align-self: flex-start;
-    font: inherit;
-    font-size: 15px;
-    line-height: 36px;
-    color: var(--accent);
-    background: none;
-    border: 0;
-    cursor: pointer;
-  }
-}
-
 /* Điện thoại: hai máy một hàng */
 @media (max-width: 600px) {
   .products {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-flow: dense;
-    gap: 10px;
-  }
-  .product {
-    border-radius: 12px;
-  }
-  .product.open {
-    grid-column: 1 / -1;
-  }
-  .more {
-    font-size: 13px;
-  }
-  .photos img.no-photo {
-    padding: 16px;
-  }
-  .badge,
-  .photo-count {
-    top: 8px;
-    font-size: 11px;
-    padding: 5px 8px;
-  }
-  .badge {
-    left: 8px;
-  }
-  .photo-count {
-    right: 8px;
-  }
-  .product-body {
-    padding: 10px 12px 12px;
-  }
-  .product-body h2 {
-    font-size: 15px;
-  }
-  .specs,
-  .description {
-    font-size: 13px;
-  }
-  .description {
-    margin-top: 4px;
-  }
-  .price {
-    font-size: 17px;
-    padding-top: 8px;
-  }
-  .product-body .btn {
-    font-size: 14px;
-    padding: 8px;
-    margin-top: 10px;
-  }
-  .product-body .btn::before {
-    margin-left: 0;
-    margin-right: 6px;
-  }
-  .btn .wide {
-    display: none;
+    gap: 12px;
   }
 }
 
@@ -1859,9 +2151,6 @@ footer {
     padding: 10px 18px;
     white-space: nowrap;
   }
-  .product:not(.open) .description.long {
-    -webkit-line-clamp: 4;
-  }
   section {
     padding: 48px 0;
   }
@@ -2063,8 +2352,8 @@ footer {
 .tiles li,
 .warranty > *,
 .repairs a,
-.strip a,
-.product,
+.phone,
+.detail,
 .faq details {
   background: var(--bg);
   box-shadow: var(--shade);
@@ -2074,7 +2363,6 @@ footer {
   box-shadow: inset 0 0 0 2px var(--accent), var(--shade);
 }
 
-.product,
 .faq details {
   border: 0;
 }
@@ -2086,19 +2374,19 @@ footer {
   scroll-padding: 0 20px;
 }
 
-.strip a {
+.phone {
   height: 100%;
   border-radius: 18px;
   overflow: hidden;
   padding-bottom: 16px;
 }
 
-.strip a > :not(.thumb) {
+.phone > :not(.thumb) {
   margin-left: 16px;
   margin-right: 16px;
 }
 
-.strip .thumb {
+.phone .thumb {
   border-radius: 0;
 }
 
@@ -2116,11 +2404,11 @@ footer {
     padding: 8px 16px 24px;
     scroll-padding: 0 16px;
   }
-  .strip a {
+  .phone {
     border-radius: 14px;
     padding-bottom: 12px;
   }
-  .strip a > :not(.thumb) {
+  .phone > :not(.thumb) {
     margin-left: 12px;
     margin-right: 12px;
   }
@@ -2146,7 +2434,8 @@ summary {
 .repairs a,
 .certificates a,
 .batteries li,
-.strip a,
+.phone,
+.previews button,
 .menu a,
 .logo img {
   transition: transform var(--smooth), box-shadow var(--smooth), background-color var(--smooth), border-color var(--smooth), color var(--smooth), opacity var(--smooth);
@@ -2162,8 +2451,7 @@ summary {
   transition: transform var(--smooth);
 }
 
-.faq details:not(.reveal),
-.product:not(.reveal) {
+.faq details:not(.reveal) {
   transition: box-shadow var(--smooth);
 }
 
@@ -2192,7 +2480,7 @@ summary {
   .menu a:hover,
   .repairs a:hover,
   .services a:hover,
-  .strip a:hover,
+  .phone:hover,
   .certificates a:hover {
     text-decoration: none;
   }
@@ -2243,8 +2531,7 @@ summary {
   }
   .certificates a:hover,
   .batteries li:hover,
-  .strip a:hover,
-  .product:hover,
+  .phone:hover,
   .faq details:hover {
     box-shadow: var(--lift);
   }
@@ -2254,6 +2541,7 @@ summary {
 @media (prefers-reduced-motion: no-preference) {
   .btn:not(:disabled):active,
   .filters button:active,
+  .previews button:active,
   .series button:active,
   .versions button:active,
   .services a:active,
@@ -2262,7 +2550,7 @@ summary {
     transition-duration: 0.1s;
   }
   .repairs a:active,
-  .strip a:active,
+  .phone:active,
   .batteries li:active {
     transform: scale(0.98);
     transition-duration: 0.1s;
@@ -2278,7 +2566,7 @@ summary {
   }
   .services a:not([aria-current], :active):hover,
   .certificates a:not(:active):hover,
-  .strip a:not(:active):hover,
+  .phone:not(:active):hover,
   .batteries li:not(:active):hover {
     transform: translateY(-4px);
   }
@@ -2290,7 +2578,7 @@ summary {
     transform: scale(1.02);
   }
   .batteries li:hover img,
-  .strip a:hover img {
+  .phone:hover img {
     transform: scale(1.05);
   }
 }

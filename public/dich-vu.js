@@ -1,12 +1,17 @@
 // Trang sửa chữa: chọn dịch vụ nào thì chỉ hiện phần của dịch vụ đó. Mỗi dịch vụ có đường dẫn riêng, ví dụ /sua-chua#ep-kinh
 (() => {
   const menu = document.querySelector('.services');
+  const again = document.getElementById('dich-vu-khac');
+  const copy = menu.cloneNode(true);
+  copy.setAttribute('aria-label', 'Chọn dịch vụ khác');
+  again.append(copy);
+  again.hidden = false;
   const parts = [...document.querySelectorAll('[data-part]')];
 
   function show(id) {
     const chosen = parts.find((part) => part.id === id) ?? parts.find((part) => part.id === 'thay-pin');
     parts.forEach((part) => { part.hidden = part !== chosen; });
-    menu.querySelectorAll('a').forEach((link) => {
+    document.querySelectorAll('.services a').forEach((link) => {
       if (link.hash === `#${chosen.id}`) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });

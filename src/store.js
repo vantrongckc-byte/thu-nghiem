@@ -1,5 +1,6 @@
 // Kiểm tra và lưu sản phẩm (thông tin trong shop.js, ảnh trong kho KV của Cloudflare)
 import crypto from 'node:crypto';
+import { upgrade } from './organize.js';
 import { shop } from './shop.js';
 
 const MAX_IMAGES = 8;
@@ -32,9 +33,16 @@ function clean(input) {
     name,
     storage: text(input.storage, 20),
     color: text(input.color, 40),
+    origin: text(input.origin, 80),
     condition: text(input.condition, 80),
     battery: wholeNumber(input.battery, 100, 'Tình trạng pin'),
+    cycles: wholeNumber(input.cycles, 10_000, 'Số lần sạc'),
+    warranty: text(input.warranty, 120),
     price: wholeNumber(input.price, 1_000_000_000, 'Giá bán'),
+    // Ba danh sách, mỗi dòng một ý
+    features: text(input.features, 1500),
+    included: text(input.included, 600),
+    delivery: text(input.delivery, 600),
     description: text(input.description, 2000),
     images: [...new Set(images)],
     sold: input.sold === true,
@@ -47,7 +55,10 @@ async function deleteImages(env, urls) {
   await Promise.all(urls.map((url) => env.IMAGES.delete(imageKey(url))));
 }
 
-export const list = (env) => shop(env).list();
+export const list = async (env) => (await shop(env).list()).map(upgrade);
+
+// Các máy đã đăng fanpage, theo mã máy
+export const posts = async (env) => new Map((await shop(env).posts()).map(({ id, ...post }) => [id, post]));
 
 export async function create(env, input) {
   const product = {
@@ -60,7 +71,7 @@ export async function create(env, input) {
 }
 
 export async function update(env, id, changes) {
-  const old = await shop(env).find(id);
+  const old = upgrade(await shop(env).find(id));
   if (!old) return null;
   const product = { id, createdAt: old.createdAt, ...clean({ ...old, ...changes }) };
   await shop(env).save(product);

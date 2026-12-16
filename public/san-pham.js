@@ -1,6 +1,10 @@
+// Link kiểu cũ /san-pham#may-... nay mở thẳng trang của máy đó
+const old = location.hash.startsWith('#may-') && document.getElementById(location.hash.slice(1));
+if (old) location.replace(old.querySelector('a').href);
+
 // Nút lọc Tất cả / Còn hàng / Đã bán
 const buttons = document.querySelectorAll('[data-filter]');
-const items = document.querySelectorAll('.product');
+const items = document.querySelectorAll('.products li');
 
 buttons.forEach((button) => button.addEventListener('click', () => {
   buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
@@ -11,21 +15,3 @@ buttons.forEach((button) => button.addEventListener('click', () => {
   });
   document.getElementById('no-match').hidden = shown > 0;
 }));
-
-// Số thứ tự ảnh đang xem khi vuốt
-document.querySelectorAll('.photo-count').forEach((count) => {
-  const photos = count.parentElement.querySelector('.photos');
-  photos.addEventListener('scroll', () => {
-    const index = Math.round(photos.scrollLeft / photos.clientWidth) + 1;
-    count.textContent = `${index}/${photos.children.length}`;
-  }, { passive: true });
-});
-
-// Điện thoại: mở hoặc thu gọn phần mô tả dài
-document.querySelectorAll('.more').forEach((button) => {
-  button.addEventListener('click', () => {
-    const open = button.closest('.product').classList.toggle('open');
-    button.setAttribute('aria-expanded', open);
-    button.textContent = open ? 'Thu gọn' : 'Xem thêm';
-  });
-});

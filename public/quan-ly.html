@@ -57,63 +57,154 @@
         <button type="button" class="btn" id="add">Thêm máy</button>
       </div>
       <p class="error" id="list-error" role="alert"></p>
+      <p class="saved" id="saved" role="status"></p>
       <ul id="rows" class="rows"></ul>
     </div>
 
     <form id="editor" class="editor" hidden>
       <h1 id="editor-title"></h1>
 
-      <div class="field drop" id="drop">
-        <span class="label" id="photo-label">Ảnh (tối đa 8, ảnh đầu tiên là ảnh chính)</span>
-        <div class="thumbs" id="thumbs" aria-labelledby="photo-label"></div>
-        <label class="btn btn-outline pick">Chọn nhiều ảnh<input type="file" id="files" accept="image/*" multiple aria-describedby="pick-hint"></label>
-        <p class="hint" id="pick-hint"></p>
+      <div class="source">
+        <section class="step">
+          <h2><b>1</b><label for="post">Dán bài đăng</label></h2>
+          <textarea id="post" rows="7" maxlength="4000" aria-describedby="post-hint" placeholder="iPhone 13 Pro Max 256GB Xanh, chính hãng Việt Nam&#10;Máy đẹp 99%, pin 89%&#10;Giá 11.500.000đ&#10;Bao gồm hộp, sạc cáp..."></textarea>
+          <button type="button" class="btn btn-soft" id="organize">Chia vào các ô</button>
+          <p class="hint" id="post-hint" role="status"></p>
+        </section>
+
+        <section class="step" id="drop">
+          <h2 id="photo-label"><b>2</b>Chọn ảnh</h2>
+          <div class="thumbs" id="thumbs" aria-labelledby="photo-label"></div>
+          <label class="btn btn-outline pick">Chọn nhiều ảnh<input type="file" id="files" accept="image/*" multiple aria-describedby="pick-hint"></label>
+          <p class="hint">Tối đa 8 ảnh, ảnh đầu tiên là ảnh chính. <span id="pick-hint"></span></p>
+        </section>
       </div>
 
-      <div class="field">
-        <label for="name">Tên máy</label>
-        <input id="name" required maxlength="120" placeholder="iPhone 13 Pro Max" autocomplete="off">
-      </div>
-      <div class="pair">
-        <div class="field">
-          <label for="storage">Bộ nhớ</label>
-          <select id="storage">
-            <option value="">Không ghi</option>
-            <option>64GB</option><option>128GB</option><option>256GB</option><option>512GB</option><option>1TB</option><option>2TB</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="color">Màu</label>
-          <input id="color" maxlength="40" autocomplete="off">
-        </div>
-      </div>
-      <div class="pair">
-        <div class="field">
-          <label for="condition">Tình trạng máy</label>
-          <input id="condition" maxlength="80" placeholder="Đẹp 99%" autocomplete="off">
-        </div>
-        <div class="field">
-          <label for="battery">Pin còn (%)</label>
-          <input id="battery" type="number" inputmode="numeric" min="0" max="100">
-        </div>
-      </div>
-      <div class="field">
-        <label for="price">Giá bán (đồng)</label>
-        <input id="price" inputmode="numeric" placeholder="Để trống sẽ hiện “Liên hệ”" autocomplete="off">
-      </div>
-      <div class="field">
-        <label for="description">Mô tả thêm</label>
-        <textarea id="description" rows="4" maxlength="2000" placeholder="Phụ kiện đi kèm, bảo hành, lỗi nếu có..."></textarea>
-      </div>
-      <label class="check"><input type="checkbox" id="sold"> Máy này đã bán</label>
+      <section class="step checks">
+        <h2><b>3</b>Xem lại thông tin</h2>
+        <p class="hint">Thứ tự giống trang khách xem. Ô để trống thì trang của máy tự ẩn mục đó.</p>
 
-      <p class="error" id="editor-error" role="alert"></p>
-      <div class="actions">
+        <h3>Tên và giá</h3>
+        <div class="field">
+          <label for="name">Tên máy</label>
+          <input id="name" required maxlength="120" placeholder="iPhone 13 Pro Max" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="price">Giá bán (đồng)</label>
+          <input id="price" inputmode="numeric" placeholder="Để trống sẽ hiện “Liên hệ”" autocomplete="off">
+        </div>
+
+        <h3>Thông số</h3>
+        <div class="pair">
+          <div class="field">
+            <label for="storage">Dung lượng</label>
+            <select id="storage">
+              <option value="">Không ghi</option>
+              <option>64GB</option><option>128GB</option><option>256GB</option><option>512GB</option><option>1TB</option><option>2TB</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="color">Màu</label>
+            <input id="color" maxlength="40" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="origin">Xuất xứ</label>
+            <input id="origin" maxlength="80" placeholder="Chính hãng Việt Nam" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="condition">Ngoại hình</label>
+            <input id="condition" maxlength="80" placeholder="Đẹp 99%" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="battery">Pin còn (%)</label>
+            <input id="battery" type="number" inputmode="numeric" min="0" max="100">
+          </div>
+          <div class="field">
+            <label for="cycles">Số lần sạc</label>
+            <input id="cycles" type="number" inputmode="numeric" min="0" max="10000">
+          </div>
+        </div>
+        <div class="field">
+          <label for="warranty">Bảo hành</label>
+          <input id="warranty" maxlength="120" placeholder="6 tháng" autocomplete="off">
+        </div>
+
+        <h3>Chi tiết <span>mỗi dòng một ý</span></h3>
+        <div class="field">
+          <label for="features">Tình trạng máy</label>
+          <textarea id="features" rows="3" maxlength="1500" placeholder="Máy nguyên bản, chưa sửa&#10;Đầy đủ chức năng"></textarea>
+        </div>
+        <div class="field">
+          <label for="included">Kèm theo máy</label>
+          <textarea id="included" rows="3" maxlength="600" placeholder="Hộp&#10;Sạc cáp"></textarea>
+        </div>
+        <div class="field">
+          <label for="delivery">Nhận máy</label>
+          <textarea id="delivery" rows="2" maxlength="600" placeholder="Giao lên Sài Gòn trong ngày" aria-describedby="delivery-hint"></textarea>
+          <p class="hint" id="delivery-hint">Địa chỉ và giờ mở cửa đã có sẵn trên trang, bạn không cần ghi.</p>
+        </div>
+        <div class="field">
+          <label for="description">Thông tin thêm</label>
+          <textarea id="description" rows="2" maxlength="2000" placeholder="Những ý không thuộc các ô trên"></textarea>
+        </div>
+      </section>
+
+      <div class="save-bar">
+        <p class="error" id="editor-error" role="alert"></p>
+        <label class="check"><input type="checkbox" id="sold"> Máy này đã bán</label>
+        <button type="button" class="btn btn-soft" id="cancel">Huỷ</button>
         <button class="btn" id="save">Lưu</button>
-        <button type="button" class="btn btn-outline" id="cancel">Huỷ</button>
       </div>
     </form>
+
+    <div id="fanpage" class="editor fanpage" hidden>
+      <h1>Đăng lên fanpage <span id="fb-name"></span></h1>
+      <div class="saved" id="fb-done" role="status"></div>
+
+      <form class="step connect" id="fb-connect" hidden>
+        <h2>Nối với Facebook (chỉ làm một lần)</h2>
+        <p>Nhờ Claude hướng dẫn từng bước để lấy mã của fanpage, rồi dán mã vào đây.</p>
+        <label for="fb-token">Mã kết nối</label>
+        <input id="fb-token" type="password" autocomplete="off" required>
+        <p class="error" role="alert"></p>
+        <button class="btn">Nối</button>
+        <p class="hint">Mã này cho phép đăng bài lên fanpage, bạn đừng gửi cho ai.</p>
+      </form>
+
+      <section class="step">
+        <h2><b>1</b>Xem ảnh</h2>
+        <div class="fb-preview" id="fb-preview"></div>
+        <div id="fb-crop" hidden>
+          <label for="fb-shift" id="fb-crop-label"></label>
+          <input id="fb-shift" type="range" min="0" max="100">
+        </div>
+        <div id="fb-choices" hidden>
+          <p class="hint">Chạm để chọn tối đa 4 ảnh. Ảnh số 1 là ảnh lớn.</p>
+          <div class="fb-thumbs" id="fb-thumbs"></div>
+        </div>
+      </section>
+
+      <section class="step">
+        <h2><b>2</b><label for="fb-text">Xem nội dung</label></h2>
+        <textarea id="fb-text" rows="18" maxlength="5000"></textarea>
+        <p class="hint" id="fb-lack"></p>
+        <div class="fb-more">
+          <button type="button" class="link" id="fb-copy">Chép nội dung</button>
+          <button type="button" class="link" id="fb-save">Lưu ảnh có logo</button>
+          <a href="https://www.facebook.com/groups/282269033377329/" target="_blank" rel="noopener">Mở nhóm Tân Nghĩa</a>
+          <button type="button" class="link" id="fb-mark">Máy này đã đăng rồi</button>
+        </div>
+      </section>
+
+      <div class="save-bar">
+        <p class="error" id="fb-error" role="alert"></p>
+        <span class="hint">Bài hiện ra ngay cho mọi người.</span>
+        <button type="button" class="btn btn-soft" id="fb-back">Quay lại</button>
+        <button type="button" class="btn" id="fb-send">Đăng công khai</button>
+      </div>
+    </div>
   </main>
   <script src="/quan-ly.js"></script>
+  <script type="module" src="/fanpage.js"></script>
 </body>
 </html>

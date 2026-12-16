@@ -50,8 +50,10 @@ function stock(products) {
   const available = products.filter((p) => !p.sold);
   if (!available.length) return '# Máy đang bán\nHiện chưa có máy nào đăng bán. Mời khách nhắn Zalo để hỏi máy sắp về.';
   const lines = available.slice(0, 30).map((p) => {
-    const specs = [p.storage, p.color, p.condition, p.battery !== null && `pin ${p.battery}%`].filter(Boolean).join(', ');
-    return `- ${p.name} (${specs}): ${price(p)}. ${p.description.replace(/\s+/g, ' ').slice(0, 400)}`;
+    const specs = [p.storage, p.color, p.origin, p.condition, p.battery !== null && `pin ${p.battery}%`, p.cycles && `sạc ${p.cycles} lần`].filter(Boolean).join(', ');
+    const more = [['Bảo hành', p.warranty], ['Tình trạng', p.features], ['Kèm theo', p.included], ['Nhận máy', p.delivery], ['Ghi chú', p.description]]
+      .filter(([, text]) => text).map(([label, text]) => `${label}: ${text.replace(/\s*\n\s*/g, ', ')}.`).join(' ');
+    return `- ${p.name} (${specs}): ${price(p)}. ${more.slice(0, 500)}`;
   });
   return `# Máy đang bán (danh sách đầy đủ ngay lúc này; khách hỏi máy không có tên ở đây thì nói hiện chưa có máy đó, rồi gợi ý máy gần với nhu cầu)\n${lines.join('\n')}`;
 }

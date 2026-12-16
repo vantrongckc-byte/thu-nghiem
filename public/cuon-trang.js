@@ -1,6 +1,6 @@
 // Nội dung hiện dần và trượt nhẹ lên khi cuộn tới.
 // Không chạy nếu khách bật "Giảm chuyển động" trên máy; khi đó trang hiện đầy đủ như thường.
-const TARGETS = 'section .split > *, section h2, .repairs, .about .container > *, .tiles li, .certificates li, .warranty > *, .steps li, .faq details, .contact > *, .product';
+const TARGETS = 'section .split > *, section h2, .repairs, .about .container > *, .tiles li, .certificates li, .warranty > *, .steps li, .faq details, .contact > *, .products li';
 
 if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   const observer = new IntersectionObserver((entries) => {

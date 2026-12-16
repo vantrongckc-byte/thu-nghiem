@@ -9,7 +9,7 @@ send({ page: location.pathname, from });
 
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a[href^="https://zalo.me"], a[href^="https://m.me"], a[href^="tel:"]');
-  if (!link) return;
+  if (!link || event.defaultPrevented) return;
   const channel = link.href.startsWith('tel:') ? 'call' : link.hostname === 'zalo.me' ? 'zalo' : 'facebook';
-  send({ channel, product: link.closest('.product')?.dataset.id });
+  send({ channel, product: link.closest('[data-id]')?.dataset.id });
 });

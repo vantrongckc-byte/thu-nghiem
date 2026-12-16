@@ -1,0 +1,68 @@
+---
+name: dang-bai-fanpage
+description: Soạn và đăng bài bán máy lên fanpage Happy Phone từ máy vừa thêm trong trang quản lý website. Dùng khi chủ cửa hàng nói đã thêm máy mới, "lên bài", "đăng fanpage", "đăng máy ... lên Facebook", hoặc hỏi máy nào chưa đăng.
+---
+
+# Đăng máy lên fanpage
+
+Có hai cách, đừng làm trùng:
+- **Nút "Đăng lên fanpage" trong trang quản lý** (`/quan-ly`): chủ cửa hàng tự bấm trên điện thoại, không cần Claude hay máy tính. Chỉ đăng fanpage. Phải nối Facebook một lần, xem [noi-facebook.md](noi-facebook.md).
+- **Nhờ Claude** theo các bước dưới đây: đăng được cả fanpage, nhóm và trang cá nhân.
+
+Lời bài đăng của cả hai cách lấy từ `public/bai-dang.js`, muốn đổi mẫu thì sửa ở đó.
+
+Chủ cửa hàng thêm máy bằng trang quản lý. Claude tự soạn bài, cắt ảnh, gắn logo, cho xem thử, rồi đăng sau khi được đồng ý. Trả lời bằng tiếng Việt, ngắn, dễ hiểu.
+
+## 1. Tìm máy
+`node .claude/skills/dang-bai-fanpage/lam-bai.mjs danh-sach`
+Lấy các máy "còn hàng" và "CHƯA ĐĂNG". Máy đăng bằng nút trong trang quản lý cũng được ghi là đã đăng. Nếu chủ cửa hàng nêu tên máy thì lấy đúng máy đó.
+
+## 2. Soạn bài và ảnh
+`node .claude/skills/dang-bai-fanpage/lam-bai.mjs tao <mã máy> <thư mục trong scratchpad>`
+
+Xem ảnh gốc và `xem-thu.png`, rồi chạy lại với tuỳ chọn cho đẹp:
+- `--anh 1,2,5,3`: chọn tối đa 4 ảnh, theo thứ tự. Ảnh đầu là ảnh lớn, nên thấy rõ cả máy. Tránh hai ảnh gần giống nhau.
+- `--lech 50,62,72,65`: phần trăm ngang để máy nằm giữa khung, không bị cắt mất cụm camera.
+- `--goc`: góc đặt logo. Mặc định là dưới bên phải (`br`), đúng ý chủ cửa hàng. Chỉ đổi góc cho ảnh nào logo che mất chi tiết quan trọng của máy, ví dụ `--goc br,br,bl,br` (t/b = trên/dưới, l/r = trái/phải).
+- `--mo "..."`: câu mở đầu, viết riêng cho từng máy, đừng lặp câu của bài trước.
+- `--them "RAM 12GB;Chip ..."`: chỉ thêm điều đọc được rõ trong ảnh của máy.
+
+Cuối bài luôn có một dòng hashtag (lệnh tự thêm): tên cửa hàng, đời máy, hãng, khu vực. Giữ khoảng 5–7 cái.
+
+Giọng viết: thân thiện như các bài cũ ("Shop em có cây... nè cả nhà mình"), xưng "em". Không bịa tình trạng, bảo hành, xuất xứ; không có thì bỏ và nhắc chủ cửa hàng. Máy có lỗi thì phải ghi lỗi. Chỉ cắt và gắn logo, không sửa ảnh làm máy trông đẹp hơn thật.
+
+## 3. Cho xem thử
+Gửi `xem-thu.html` bằng SendUserFile, nói các thông tin còn thiếu và những nơi sẽ đăng (mục 4), hỏi có đăng không. **Luôn chờ chủ cửa hàng đồng ý cho đúng bài đó rồi mới đăng**, vì bài hiện công khai ngay.
+
+## 4. Đăng
+Dùng trình duyệt trong app, đã đăng nhập Facebook. Không bao giờ nhập mật khẩu thay.
+1. Mở https://www.facebook.com/happyphone.com.vn ở cỡ 1500x1200. Nếu có nút "Chuyển" ở cột trái thì bấm để dùng với tư cách fanpage.
+2. `find` "Bạn đang nghĩ gì" rồi bấm bằng ref. Trang hay tự trôi nên đừng bấm theo toạ độ.
+3. Ở trang "Tạo bài viết": nhập nội dung `bai-dang.txt`, nhấn Escape để tắt gợi ý gắn thẻ hoặc gợi ý hashtag.
+4. Tải từng ảnh `1.jpg` đến `4.jpg` lên ô `type="file"` có chữ "Thêm ảnh hoặc video" gần đó (kiểm tra bằng javascript). Sau ảnh đầu, ref của ô này đổi, phải `find` lại. Có ảnh thì thẻ xem trước link tự mất.
+5. **Check in:** bấm "Vị trí" ở trên ô chữ, gõ "Hàm Tân", chọn dòng "Hàm Tân" đầu tiên (trang vị trí 105854549454082). Bản xem trước phải hiện "đang ở Hàm Tân". Bài nào cũng cần bước này.
+6. So bản xem trước của Facebook với bản đã duyệt, kiểm tra đối tượng là Công khai, rồi bấm Đăng. Nếu Facebook gợi ý thêm nút "Gọi ngay" thì chọn "Lúc khác". Không bật quảng cáo.
+7. Mở lại fanpage, xác nhận bài hiện đúng, có "đang ở Hàm Tân".
+
+### Đăng thêm ở nhóm và trang cá nhân
+Khi gửi xem thử, ghi rõ bài sẽ đăng ở đâu. Chủ cửa hàng duyệt nơi nào thì đăng nơi đó, không tự thêm nhóm.
+
+| Nơi | Đăng máy nào | Cách đăng |
+|---|---|---|
+| Nhóm "Hội mua bán Tân Nghĩa \| Tân Hà \| Tân Xuân": facebook.com/groups/282269033377329 | Mọi máy | Đăng thẳng bằng tên Happy Phone, **không chia sẻ** (quy định của nhóm) |
+| Nhóm "Cộng đồng mua bán iPhone, iPad... TP.HCM": facebook.com/groups/happyphone.vn.comm | Chỉ máy Apple có giao lên Sài Gòn | Đăng thẳng bằng tên Happy Phone |
+| Trang cá nhân | Mọi máy | Chuyển sang trang cá nhân, mở bài trên fanpage, "Chia sẻ" → "Chia sẻ ngay", không tự viết thêm lời. Xong phải chuyển lại fanpage |
+
+Trong nhóm: bấm "Bạn viết gì đi..." bằng ref, nhập chữ, tải từng ảnh lên ô file `multiple` nằm trong hộp thoại (ref không đổi), bấm "Check in" trong hộp thoại, chọn "Hàm Tân", rồi Đăng. Không đăng hàng loạt vào các nhóm khác vì dễ bị coi là spam.
+Làm ở một tab riêng (`tabs_create`), vì chủ cửa hàng có thể đang dùng tab Facebook đang mở.
+
+### Sửa bài đã đăng
+Khi chủ cửa hàng nhờ sửa bài: bấm "..." ở góc bài → "Chỉnh sửa bài viết". Bấm chuột đúng cuối dòng chữ rồi mới gõ, và đọc lại ô chữ bằng javascript trước khi lưu. Muốn thay ảnh thì tải đủ ảnh mới lên ô file cạnh "Thêm file khác" trước, rồi bấm "Gỡ ảnh" đầu tiên cho tới khi hết ảnh cũ. Xem bản xem trước rồi bấm Lưu. Khi sửa nội dung một bài có ảnh chưa gắn logo thì thay luôn ảnh có logo. Bài chưa check in thì thêm luôn.
+
+## 5. Ghi lại
+`node .claude/skills/dang-bai-fanpage/lam-bai.mjs da-dang <mã máy> <tên máy>`
+Nhắc chủ cửa hàng: trong trang quản lý, mở "Đăng lên fanpage" của máy đó rồi bấm "Máy này đã đăng rồi" để nút không mời đăng lần nữa.
+
+## Luôn nhớ
+- Nút nhắn Facebook trên website vẫn về trang cá nhân, không đổi sang fanpage.
+- Không nêu tên, số nhà của cửa hàng đối tác ở TP. Hồ Chí Minh.
