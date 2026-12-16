@@ -305,3 +305,31 @@ footer {
     transform: translateY(-4px);
   }
 }
+
+/* Hiệu ứng khi rê chuột, cùng kiểu với các nút trong style.css */
+.chat-open svg,
+.chat-form button,
+.chat-ideas button,
+.chat-close {
+  transition: transform var(--smooth), background-color var(--smooth), color var(--smooth);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chat-open:hover {
+    background-color: #3a3a3d;
+  }
+  .chat-open:hover svg {
+    transform: scale(1.15);
+  }
+  .chat-ideas button:hover {
+    background-color: var(--accent);
+    color: #fff;
+  }
+  .chat-form button:hover {
+    background-color: #1a85f2;
+    transform: scale(1.06);
+  }
+  .chat-close:hover {
+    transform: scale(1.15);
+  }
+}

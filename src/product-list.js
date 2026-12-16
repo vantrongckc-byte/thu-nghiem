@@ -70,7 +70,7 @@ export function renderStrip(products) {
         </div>
         <ul class="strip">${available.map((p) => `
           <li><a href="/san-pham#may-${esc(p.id)}">
-            <img src="${esc(p.images[0] ?? '/images/iphone-back.svg')}"${p.images.length ? '' : ' class="no-photo"'} alt="">
+            <span class="thumb"><img src="${esc(p.images[0] ?? '/images/iphone-back.svg')}"${p.images.length ? '' : ' class="no-photo"'} alt=""></span>
             <h3>${esc(p.name)}</h3>
             <p>${[p.storage, p.color].filter(Boolean).map(esc).join(' · ')}</p>
             <strong>${price(p)}</strong>

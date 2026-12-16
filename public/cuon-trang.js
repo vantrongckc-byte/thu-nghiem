@@ -55,3 +55,6 @@ if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-
     update();
   });
 }
+
+// Safari trên iPhone chỉ cho nút lún xuống khi chạm (:active) nếu trang có nghe sự kiện chạm
+document.addEventListener('touchstart', () => {}, { passive: true });
