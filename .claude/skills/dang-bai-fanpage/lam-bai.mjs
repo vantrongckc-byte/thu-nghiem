@@ -67,16 +67,26 @@ const shot = (html, png, w, h, dir) => {
   rmSync(file);
 };
 
+// Tỉ lệ rộng / cao của ảnh
+function ratioOf(bytes, dir) {
+  const file = join(dir, '_anh');
+  writeFileSync(file, bytes);
+  const [w, h] = execFileSync('sips', ['-g', 'pixelWidth', '-g', 'pixelHeight', file], { encoding: 'utf8' }).match(/: \d+/g).map((n) => Number(n.slice(2)));
+  rmSync(file);
+  return w / h;
+}
+
 async function makePhotos(p, dir, { order, shift, corner }) {
-  // 1 ảnh: ảnh ngang. 2 ảnh: hai ô vuông. Từ 3 ảnh: một ảnh ngang lớn ở trên, các ô vuông ở dưới.
+  // Ảnh đầu chụp ngang: một ảnh ngang lớn ở trên, các ô vuông ở dưới. Ảnh đầu vuông hoặc đứng: mọi ảnh đều vuông để không mất đầu và đuôi máy.
   const chosen = (order ?? p.images.map((_, i) => i + 1)).slice(0, 4).map((n) => p.images[n - 1]).filter(Boolean);
   const logo = `data:image/png;base64,${readFileSync(LOGO).toString('base64')}`;
   const files = [];
   for (const [i, url] of chosen.entries()) {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`Không tải được ảnh ${url}`);
-    const src = `data:${res.headers.get('content-type')};base64,${Buffer.from(await res.arrayBuffer()).toString('base64')}`;
-    const wide = i === 0 && chosen.length !== 2;
+    const bytes = Buffer.from(await res.arrayBuffer());
+    const src = `data:${res.headers.get('content-type')};base64,${bytes.toString('base64')}`;
+    const wide = i === 0 && chosen.length !== 2 && ratioOf(bytes, dir) >= 1.25;
     const [w, h] = wide ? [1620, 1080] : [1080, 1080];
     const [v, side] = corner?.[i] ?? 'br';
     const size = wide ? 300 : 290;
@@ -95,12 +105,13 @@ async function makePhotos(p, dir, { order, shift, corner }) {
 function preview(post, files, dir) {
   const text = escape(post).replace(/(https:\/\/\S+|#\w+)/g, '<a>$1</a>');
   const cells = files.map((f) => `<img src="data:image/jpeg;base64,${readFileSync(f).toString('base64')}">`).join('');
-  const small = files.length === 2 ? 2 : Math.max(1, files.length - 1);
+  const pairs = files.length === 2 || (files.length === 4 && ratioOf(readFileSync(files[0]), dir) === 1);
+  const small = pairs ? 2 : Math.max(1, files.length - 1);
   const html = `<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><title>Xem thử bài fanpage</title><style>
 body{margin:0;background:#f0f2f5;font:15px/1.4 -apple-system,Arial,sans-serif;color:#050505;padding:16px 12px}
 .note{text-align:center;color:#65676b;margin:0 0 12px}article{max-width:560px;margin:auto;background:#fff;border-radius:10px;box-shadow:0 1px 3px #0003;overflow:hidden}
 b{display:block;padding:14px 16px 4px}.t{white-space:pre-line;padding:4px 16px 14px;overflow-wrap:anywhere}a{color:#0064d1}
-.g{display:grid;grid-template-columns:repeat(${small},1fr);gap:3px}.g img{display:block;width:100%}${files.length === 2 ? '' : '.g img:first-child{grid-column:1/-1}'}</style>
+.g{display:grid;grid-template-columns:repeat(${small},1fr);gap:3px}.g img{display:block;width:100%}${pairs ? '' : '.g img:first-child{grid-column:1/-1}'}</style>
 <p class="note">Bản xem thử, chưa đăng lên fanpage</p><article><b>Happy Phone</b><div class="t">${text}</div><div class="g">${cells}</div></article></html>`;
   writeFileSync(join(dir, 'xem-thu.html'), html);
   shot(html, join(dir, 'xem-thu.png'), 620, 1180, dir);

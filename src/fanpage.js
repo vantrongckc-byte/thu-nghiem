@@ -6,6 +6,7 @@ import { InvalidProduct } from './store.js';
 const API = 'https://graph.facebook.com/v27.0';
 const PAGE = '425295884724417'; // fanpage Happy Phone
 const HAM_TAN = '105854549454082'; // địa điểm Hàm Tân trên Facebook, để check in
+const HAPPY = { og_action_type_id: '383634835006146', og_object_id: '528297480516636' }; // "đang cảm thấy hạnh phúc"
 const TOKEN = 'fanpage-token';
 const MAX_PHOTOS = 4;
 const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
@@ -95,12 +96,25 @@ export async function uploadPhoto(env, request) {
   }
 }
 
-async function send(env, token, message, photos, place) {
+async function send(env, token, message, photos, extras) {
   const form = new FormData();
   form.set('message', message);
   photos.forEach((id, i) => form.set(`attached_media[${i}]`, JSON.stringify({ media_fbid: id })));
-  if (place) form.set('place', place);
+  for (const [key, value] of Object.entries(extras)) form.set(key, value);
   return call(env, token, `${PAGE}/feed`, form);
+}
+
+// Facebook không nhận địa điểm hoặc cảm xúc thì vẫn đăng, chỉ thiếu phần đó
+async function sendWithExtras(env, token, message, photos) {
+  const tries = [[true, true], [true, false], [false, true], [false, false]];
+  for (const [checkin, feeling] of tries) {
+    try {
+      const post = await send(env, token, message, photos, { ...(checkin && { place: HAM_TAN }), ...(feeling && HAPPY) });
+      return { post, checkin, feeling };
+    } catch (error) {
+      if (error.code !== 100 || (!checkin && !feeling)) throw error;
+    }
+  }
 }
 
 export async function publish(env, product, input) {
@@ -116,15 +130,9 @@ export async function publish(env, product, input) {
     throw new InvalidProduct('Máy này đã đăng hoặc đang được đăng. Bạn mở fanpage xem trước nhé.');
   }
 
-  let post;
-  let checkin = true;
+  let sent;
   try {
-    post = await send(env, token, message, photos, HAM_TAN).catch((error) => {
-      // Facebook không nhận địa điểm thì vẫn đăng, chỉ thiếu check in
-      if (error.code !== 100) throw error;
-      checkin = false;
-      return send(env, token, message, photos);
-    });
+    sent = await sendWithExtras(env, token, message, photos);
   } catch (error) {
     if (error instanceof FacebookError) {
       await db.stopPosting(product.id);
@@ -133,9 +141,9 @@ export async function publish(env, product, input) {
     console.error(error);
     throw new InvalidProduct('Mạng bị ngắt giữa chừng nên chưa rõ bài đã lên chưa. Bạn mở fanpage xem trước, chưa thấy bài thì chờ 2 phút rồi đăng lại.');
   }
-  const posted = { at: today(), url: `https://www.facebook.com/${post.id}` };
+  const posted = { at: today(), url: `https://www.facebook.com/${sent.post.id}` };
   await db.markPosted(product.id, posted);
-  return { ...posted, checkin };
+  return { ...posted, checkin: sent.checkin, feeling: sent.feeling };
 }
 
 // Máy đã được đăng bằng cách khác: chỉ ghi nhớ, không đăng gì

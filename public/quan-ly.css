@@ -482,7 +482,7 @@ label,
   overflow: hidden;
 }
 
-/* Ảnh đầu chiếm cả hàng, các ảnh sau chia đều hàng dưới */
+/* Ảnh đầu chiếm cả hàng, các ảnh sau chia đều hàng dưới. Riêng .pairs xếp mỗi hàng 2 ảnh. */
 .fb-preview button {
   grid-column: span 2;
   display: block;
@@ -493,13 +493,13 @@ label,
   cursor: pointer;
 }
 
-.fb-preview[data-count="3"] button,
-.fb-preview[data-count="2"] button {
-  grid-column: span 3;
+.fb-preview button:first-child {
+  grid-column: 1 / -1;
 }
 
-.fb-preview:not([data-count="2"]) button:first-child {
-  grid-column: 1 / -1;
+.fb-preview[data-count="3"] button:not(:first-child),
+.fb-preview.pairs button {
+  grid-column: span 3;
 }
 
 .fb-preview canvas {

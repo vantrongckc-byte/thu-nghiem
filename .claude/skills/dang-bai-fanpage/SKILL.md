@@ -21,7 +21,7 @@ Lấy các máy "còn hàng" và "CHƯA ĐĂNG". Máy đăng bằng nút trong t
 `node .claude/skills/dang-bai-fanpage/lam-bai.mjs tao <mã máy> <thư mục trong scratchpad>`
 
 Xem ảnh gốc và `xem-thu.png`, rồi chạy lại với tuỳ chọn cho đẹp:
-- `--anh 1,2,5,3`: chọn tối đa 4 ảnh, theo thứ tự. Ảnh đầu là ảnh lớn, nên thấy rõ cả máy. Tránh hai ảnh gần giống nhau.
+- `--anh 1,2,5,3`: chọn tối đa 4 ảnh, theo thứ tự. Ảnh đầu nên thấy trọn cả máy, không mất đầu hay đuôi: ảnh ngang thành ảnh lớn ở trên, ảnh vuông hoặc đứng thì 4 ảnh xếp 2 hàng 2 cột. Không chọn ảnh lộ số sê-ri hay IMEI. Tránh hai ảnh gần giống nhau.
 - `--lech 50,62,72,65`: phần trăm ngang để máy nằm giữa khung, không bị cắt mất cụm camera.
 - `--goc`: góc đặt logo. Mặc định là dưới bên phải (`br`), đúng ý chủ cửa hàng. Chỉ đổi góc cho ảnh nào logo che mất chi tiết quan trọng của máy, ví dụ `--goc br,br,bl,br` (t/b = trên/dưới, l/r = trái/phải).
 - `--mo "..."`: câu mở đầu, viết riêng cho từng máy, đừng lặp câu của bài trước.
@@ -41,19 +41,20 @@ Dùng trình duyệt trong app, đã đăng nhập Facebook. Không bao giờ nh
 3. Ở trang "Tạo bài viết": nhập nội dung `bai-dang.txt`, nhấn Escape để tắt gợi ý gắn thẻ hoặc gợi ý hashtag.
 4. Tải từng ảnh `1.jpg` đến `4.jpg` lên ô `type="file"` có chữ "Thêm ảnh hoặc video" gần đó (kiểm tra bằng javascript). Sau ảnh đầu, ref của ô này đổi, phải `find` lại. Có ảnh thì thẻ xem trước link tự mất.
 5. **Check in:** bấm "Vị trí" ở trên ô chữ, gõ "Hàm Tân", chọn dòng "Hàm Tân" đầu tiên (trang vị trí 105854549454082). Bản xem trước phải hiện "đang ở Hàm Tân". Bài nào cũng cần bước này.
-6. So bản xem trước của Facebook với bản đã duyệt, kiểm tra đối tượng là Công khai, rồi bấm Đăng. Nếu Facebook gợi ý thêm nút "Gọi ngay" thì chọn "Lúc khác". Không bật quảng cáo.
-7. Mở lại fanpage, xác nhận bài hiện đúng, có "đang ở Hàm Tân".
+6. **Cảm xúc:** bấm "Cảm xúc/hoạt động", chọn "hạnh phúc". Bản xem trước phải hiện "đang cảm thấy hạnh phúc tại Hàm Tân". Bài nào cũng cần bước này, kể cả bài trong nhóm và bài chia sẻ về trang cá nhân.
+7. So bản xem trước của Facebook với bản đã duyệt, kiểm tra đối tượng là Công khai, rồi bấm Đăng. Nếu Facebook gợi ý thêm nút "Gọi ngay" thì chọn "Lúc khác". Không bật quảng cáo.
+8. Mở lại fanpage, xác nhận bài hiện đúng, có "đang cảm thấy hạnh phúc tại Hàm Tân".
 
 ### Đăng thêm ở nhóm và trang cá nhân
-Khi gửi xem thử, ghi rõ bài sẽ đăng ở đâu. Chủ cửa hàng duyệt nơi nào thì đăng nơi đó, không tự thêm nhóm.
+Khi gửi xem thử, ghi rõ bài sẽ đăng ở đâu. Chủ cửa hàng duyệt nơi nào thì đăng nơi đó, không tự thêm nhóm. Riêng cảm xúc và check in là bước cố định ở mọi nơi, kể cả khi chia sẻ về trang cá nhân: tự làm, không hỏi lại.
 
 | Nơi | Đăng máy nào | Cách đăng |
 |---|---|---|
 | Nhóm "Hội mua bán Tân Nghĩa \| Tân Hà \| Tân Xuân": facebook.com/groups/282269033377329 | Mọi máy | Đăng thẳng bằng tên Happy Phone, **không chia sẻ** (quy định của nhóm) |
 | Nhóm "Cộng đồng mua bán iPhone, iPad... TP.HCM": facebook.com/groups/happyphone.vn.comm | Chỉ máy Apple có giao lên Sài Gòn | Đăng thẳng bằng tên Happy Phone |
-| Trang cá nhân | Mọi máy | Chuyển sang trang cá nhân, mở bài trên fanpage, "Chia sẻ" → "Chia sẻ ngay", không tự viết thêm lời. Xong phải chuyển lại fanpage |
+| Trang cá nhân | Mọi máy | Chuyển sang trang cá nhân, mở bài trên fanpage, "Chia sẻ" → "Chia sẻ ngay", không tự viết thêm lời. Bảng chia sẻ không có nút cảm xúc và vị trí, nên chia sẻ xong làm luôn: vào trang cá nhân, "..." ở bài vừa chia sẻ (bấm bằng ref) → "Chỉnh sửa bài viết" → "Cảm xúc/hoạt động" chọn "hạnh phúc" → "Vị trí" chọn "Hàm Tân" đầu tiên → bản xem trước hiện "đang cảm thấy hạnh phúc tại Hàm Tân" → Lưu. Xong phải chuyển lại fanpage |
 
-Trong nhóm: bấm "Bạn viết gì đi..." bằng ref, nhập chữ, tải từng ảnh lên ô file `multiple` nằm trong hộp thoại (ref không đổi), bấm "Check in" trong hộp thoại, chọn "Hàm Tân", rồi Đăng. Không đăng hàng loạt vào các nhóm khác vì dễ bị coi là spam.
+Trong nhóm: bấm "Bạn viết gì đi..." bằng ref, nhập chữ, tải từng ảnh lên ô file `multiple` nằm trong hộp thoại (ref không đổi), bấm "Check in" trong hộp thoại, chọn "Hàm Tân", bấm mặt cười màu cam, chọn "hạnh phúc", rồi Đăng. Không đăng hàng loạt vào các nhóm khác vì dễ bị coi là spam.
 Làm ở một tab riêng (`tabs_create`), vì chủ cửa hàng có thể đang dùng tab Facebook đang mở.
 
 ### Sửa bài đã đăng

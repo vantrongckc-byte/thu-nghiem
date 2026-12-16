@@ -22,8 +22,9 @@ async function loadImage(url) {
 
 /* ---------- Ảnh ---------- */
 
-// Giống cách Facebook xếp ảnh: ảnh đầu nằm ngang cỡ lớn, các ảnh sau vuông. Riêng 2 ảnh thì cả hai đều vuông.
-const isWide = (index) => index === 0 && chosen.length !== 2;
+// Giống cách Facebook xếp ảnh. Ảnh đầu chụp ngang: một ảnh ngang lớn ở trên, các ảnh vuông ở dưới.
+// Ảnh đầu vuông hoặc đứng: mọi ảnh đều vuông để không mất đầu và đuôi máy, 4 ảnh xếp 2 hàng 2 cột.
+const isWide = (index) => index === 0 && chosen.length !== 2 && chosen[0].image.naturalWidth / chosen[0].image.naturalHeight >= 1.25;
 
 function cropOf({ image }, wide) {
   const ratio = wide ? 1.5 : 1;
@@ -63,6 +64,7 @@ async function draw(photo, index) {
 function renderPhotos() {
   if (!chosen.includes(focused)) focused = chosen[0] ?? null;
   $('fb-preview').dataset.count = chosen.length;
+  $('fb-preview').classList.toggle('pairs', chosen.length === 2 || (chosen.length === 4 && !isWide(0)));
   $('fb-preview').replaceChildren(...chosen.map((photo, i) => {
     draw(photo, i);
     const button = el('button', { type: 'button', onclick: () => { focused = photo; renderPhotos(); } }, photo.canvas);
@@ -181,7 +183,8 @@ async function send() {
     const post = await api('POST', `/products/${product.id}/fanpage`, { message: $('fb-text').value, photos: ids, again: Boolean(product.posted) });
     product.posted = post;
     renderList();
-    if (!post.checkin) setError('Bài đã lên nhưng Facebook không nhận check in Hàm Tân. Bạn thêm vị trí trên Facebook nhé.');
+    const lack = [!post.checkin && 'vị trí Hàm Tân', !post.feeling && 'cảm xúc hạnh phúc'].filter(Boolean).join(' và ');
+    if (lack) setError(`Bài đã lên nhưng Facebook không nhận ${lack}. Bạn thêm trên Facebook nhé.`);
     window.scrollTo(0, 0);
   } catch (error) {
     setError(error.status === 401 ? 'Phiên đăng nhập đã hết hạn. Bạn đăng nhập lại rồi đăng nhé.' : error.message);
