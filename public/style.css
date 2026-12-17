@@ -669,6 +669,17 @@ section h2 {
   white-space: nowrap;
 }
 
+.option small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.versions .option {
+  text-align: right;
+}
+
 .ask,
 .after {
   color: var(--muted);

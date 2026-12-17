@@ -43,7 +43,10 @@
   // Tin nhắn đặt lịch: đời máy, dung lượng pin và giá khách đang xem
   function message(name, item) {
     const { molithor } = item.dataset;
-    const prices = [...item.querySelectorAll('[data-service="pin"] .option')].map((option) => option.textContent.trim().replace(/\s+/g, ' '));
+    const prices = [...item.querySelectorAll('[data-service="pin"] .option')].map((option) => {
+      const parts = [...option.children].map((part) => (part.tagName === 'SMALL' ? `(${part.textContent.toLowerCase()})` : part.textContent));
+      return parts.join(' ');
+    });
     const battery = molithor ? `Pin Molithor ${Number(molithor).toLocaleString('vi-VN')} mAh` : 'Pin Molithor';
     return `Chào shop, mình muốn đặt lịch thay pin ${name}.\n${battery}, ${prices.length ? `giá pin ${prices.join(' hoặc ')}` : 'nhờ shop báo giá giúp mình'}.`;
   }

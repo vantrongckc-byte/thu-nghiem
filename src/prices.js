@@ -20,14 +20,14 @@ const text = (value, max) => (typeof value === 'string' ? value.trim().slice(0, 
 /* ---------- Lưu giá ---------- */
 
 // Mỗi dịch vụ có thể có vài mức giá, ví dụ màn hình loại thường và loại cao cấp.
-// Dạng dữ liệu: { note, models: [{ name: 'iPhone 13', pin: [{ label: '', price: 500000 }], ... }] }
+// Dạng dữ liệu: { note, models: [{ name: 'iPhone 13', pin: [{ label: '', price: 500000, note: 'Đã gồm công thay' }], ... }] }
 function cleanOptions(options, where) {
   if (!Array.isArray(options)) return [];
   if (options.length > MAX_OPTIONS) throw new InvalidProduct(`${where}: tối đa ${MAX_OPTIONS} mức giá.`);
   return options.map((option) => {
     const price = Number(option?.price);
     if (!Number.isInteger(price) || price <= 0 || price > 100_000_000) throw new InvalidProduct(`${where}: giá không hợp lệ.`);
-    return { label: text(option.label, 40), price };
+    return { label: text(option.label, 40), price, note: text(option.note, 40) };
   });
 }
 
@@ -51,7 +51,7 @@ export async function read(env) {
 /* ---------- Hiển thị ---------- */
 
 const cell = (options) => (options?.length
-  ? options.map((o) => `<span class="option">${o.label ? `<span>${esc(o.label)}</span> ` : ''}<b>${o.price.toLocaleString('vi-VN')}đ</b></span>`).join('')
+  ? options.map((o) => `<span class="option">${o.label ? `<span>${esc(o.label)}</span> ` : ''}<b>${o.price.toLocaleString('vi-VN')}đ</b>${o.note ? `<small>${esc(o.note)}</small>` : ''}</span>`).join('')
   : '<span class="ask">Nhắn để báo giá</span>');
 
 const mAh = (value) => `${value.toLocaleString('vi-VN')} mAh`;
@@ -127,7 +127,7 @@ export function pricesFor(messages, { note, models }) {
     asked = asked.replace(name, ' ');
     const size = batteries.get(model.name);
     const list = SERVICES.filter((s) => model[s.id]?.length)
-      .map((s) => `${s.priceName ?? s.name}: ${model[s.id].map((o) => `${o.label} ${o.price.toLocaleString('vi-VN')}đ`.trim()).join(', ')}`);
+      .map((s) => `${s.priceName ?? s.name}: ${model[s.id].map((o) => `${o.label} ${o.price.toLocaleString('vi-VN')}đ${o.note ? ` (${o.note.toLowerCase()})` : ''}`.trim()).join(', ')}`);
     found.push(`- ${model.name}: ${list.join('; ')}${note ? ` (${note})` : ''}${size ? `. Pin Molithor ${mAh(size.capacity)}, pin gốc ${mAh(size.original)}, cao hơn ${higher(size)}${size.diagnostic ? ', có hỗ trợ chẩn đoán' : ''}` : ''}`);
     if (found.length === 4) break;
   }
