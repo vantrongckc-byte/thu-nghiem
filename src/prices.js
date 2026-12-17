@@ -6,7 +6,7 @@ import * as screenData from './screens.js';
 
 const SERVICES = [
   { id: 'pin', name: 'Thay pin', priceName: 'Giá pin', about: 'Pin dung lượng cao Molithor', warranty: 'Bảo hành 12 tháng, 1 đổi 1' },
-  { id: 'man-hinh', name: 'Thay màn hình', about: 'Màn sọc, chảy mực, liệt cảm ứng', warranty: 'Bảo hành cảm ứng 3 tháng, không bảo hành hiển thị' },
+  { id: 'man-hinh', name: 'Thay màn hình', about: 'Màn sọc, chảy mực, liệt cảm ứng', warranty: 'Bảo hành cảm ứng 12 tháng, không bảo hành hiển thị' },
   { id: 'ep-kinh', name: 'Ép kính', about: 'Chỉ vỡ mặt kính, hình và cảm ứng còn tốt' },
   { id: 'lung', name: 'Thay lưng', about: 'Mặt lưng nứt, vỡ' },
 ];
@@ -168,7 +168,7 @@ export function renderScreens() {
                 <ul>
                   <li>OLED phôi dẻo, viền mỏng gần như màn zin</li>
                   <li class="screen-smooth"></li>
-                  <li>Bảo hành cảm ứng 3 tháng</li>
+                  <li>Bảo hành cảm ứng 12 tháng</li>
                 </ul>
               </div>
               <div class="quote-chat">

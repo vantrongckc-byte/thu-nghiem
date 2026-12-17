@@ -34,7 +34,7 @@ const SCREENS = [
 export const screens = new Map(SCREENS.map((screen) => [screen.name, screen]));
 export const screenList = SCREENS;
 
-export const WARRANTY = 'Bảo hành cảm ứng 3 tháng, không bảo hành hiển thị';
+export const WARRANTY = 'Bảo hành cảm ứng 12 tháng, không bảo hành hiển thị';
 
 // Dòng ngắn dưới tên máy, ví dụ "Soft OLED · 120Hz"
 export const summary = (s) => `Soft OLED · ${s.hz120 ? '120Hz' : '60Hz'}`;
@@ -46,6 +46,6 @@ export function details(s) {
     ['Công nghệ', 'Soft OLED (OLED phôi dẻo)'],
     ['Tần số quét', s.hz120 ? '120Hz' : '60Hz'],
     s.same && ['Dùng chung cho', s.same],
-    ['Bảo hành', 'Cảm ứng 3 tháng, không bảo hành phần hiển thị (sọc, chảy mực, điểm chết)'],
+    ['Bảo hành', 'Cảm ứng 12 tháng, không bảo hành phần hiển thị (sọc, chảy mực, điểm chết)'],
   ].filter(Boolean);
 }

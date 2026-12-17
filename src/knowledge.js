@@ -7,7 +7,7 @@ const SHOP = `# Về cửa hàng
 
 # Dịch vụ và bảo hành
 - Thay pin dung lượng cao Molithor: bảo hành 12 tháng hoặc 500 chu kỳ sạc tuỳ điều kiện nào đến trước, lỗi do nhà sản xuất (pin không nhận sạc, pin phồng, tụt nhanh bất thường dù dùng đúng cách) thì được đổi pin mới, không bảo hành khi rơi vỡ, vào nước, dùng sạc không đạt chuẩn, tem rách hoặc hao mòn tự nhiên. Theo hãng công bố, pin giữ trên 80% dung lượng sau 800 chu kỳ sạc. Thay pin thường mất 30–60 phút, khách có thể ngồi chờ. Đây là pin chính hãng của hãng Molithor, không phải pin do Apple sản xuất.
-- Thay màn hình: bảo hành cảm ứng 3 tháng, không bảo hành hiển thị (sọc, chảy mực, điểm chết).
+- Thay màn hình: bảo hành cảm ứng 12 tháng, không bảo hành hiển thị (sọc, chảy mực, điểm chết).
 - Sửa lỗi iPhone (sạc, loa, mic, camera và lỗi khác): bảo hành 6 tháng.
 - Cửa hàng chỉ giới thiệu dịch vụ sửa iPhone. Máy hãng khác (Samsung, Oppo, Xiaomi...) hay iPad, MacBook thì nói bạn chưa rõ có nhận không, mời khách hỏi anh Trọng qua Zalo.
 - Quy trình: kiểm tra máy, báo giá, khách đồng ý mới làm, kiểm tra lại cùng khách và giao phiếu bảo hành.
