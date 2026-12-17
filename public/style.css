@@ -202,6 +202,28 @@ nav {
   background-image: url("/images/tiktok.svg");
 }
 
+/* Trang chủ: Zalo là nút chính, Facebook và TikTok thu gọn thành nút tròn chỉ có logo */
+.socials {
+  align-items: center;
+}
+
+.btn-round {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-color: var(--bg-soft);
+  background: var(--bg-soft);
+  font-size: 0;
+}
+
+.btn.btn-round::before {
+  width: 26px;
+  height: 26px;
+  margin: 0;
+}
+
 /* Tin nhắn soạn sẵn để dán vào Zalo */
 .zalo-note {
   width: min(400px, calc(100% - 32px));
@@ -2394,25 +2416,27 @@ footer {
   .contact-actions .btn:nth-child(3) {
     grid-column: 1 / -1;
   }
-  /* Trang chủ: ba nút chia đều một hàng */
-  .opening .contact-actions {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 560px) {
+  .contact-actions.socials {
+    grid-template-columns: 1fr auto auto;
   }
-  .opening .contact-actions .btn {
+  .socials .btn.btn-round {
     grid-column: auto;
-    font-size: clamp(13px, 3.8vw, 15px);
-    padding: 9px 2px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
   }
-  .opening .contact-actions .btn::before {
-    width: 20px;
-    height: 20px;
-    margin-right: 5px;
+  .socials .btn.btn-round::before {
+    width: 24px;
+    height: 24px;
+    margin: 0;
   }
 }
 
 @media (max-width: 340px) {
-  .contact-actions,
-  .opening .contact-actions {
+  .contact-actions {
     grid-template-columns: 1fr;
   }
   .trust {
@@ -2665,6 +2689,11 @@ summary {
     background-color: var(--accent);
     border-color: var(--accent);
     color: #fff;
+  }
+  .btn-round:not(:disabled):hover {
+    background: #e8e8ed;
+    border-color: #e8e8ed;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
   }
   .btn-soft:not(:disabled):hover {
     background-color: #dcdce2;
