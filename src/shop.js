@@ -33,6 +33,8 @@ export class Shop extends DurableObject {
     this.sql.exec('CREATE TABLE IF NOT EXISTS reactions (product TEXT, reactor TEXT, kind TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (product, reactor)) WITHOUT ROWID');
     // Số lần bấm cảm xúc trong ngày của từng khách (mã ẩn danh trong ngày), chống bấm phá
     this.sql.exec('CREATE TABLE IF NOT EXISTS reaction_days (day TEXT, visitor TEXT, count INTEGER NOT NULL, PRIMARY KEY (day, visitor)) WITHOUT ROWID');
+    // Vị trí điện thoại trong từng ảnh máy (src/focus.js): kích thước ảnh và tâm máy theo phần 0…1
+    this.sql.exec('CREATE TABLE IF NOT EXISTS photo_focus (url TEXT PRIMARY KEY, w INTEGER NOT NULL, h INTEGER NOT NULL, x REAL NOT NULL, y REAL NOT NULL)');
     this.sql.exec("CREATE TABLE IF NOT EXISTS posts (id TEXT PRIMARY KEY, busy INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL DEFAULT '', url TEXT NOT NULL DEFAULT '')");
   }
 
@@ -57,6 +59,18 @@ export class Shop extends DurableObject {
     this.sql.exec('DELETE FROM products WHERE id = ?', id);
     this.sql.exec('DELETE FROM posts WHERE id = ?', id);
     this.sql.exec('DELETE FROM reactions WHERE product = ?', id);
+  }
+
+  focus() {
+    return this.sql.exec('SELECT url, w, h, x, y FROM photo_focus').toArray();
+  }
+
+  saveFocus(url, { w, h, x, y }) {
+    this.sql.exec('INSERT OR REPLACE INTO photo_focus (url, w, h, x, y) VALUES (?, ?, ?, ?, ?)', url, w, h, x, y);
+  }
+
+  removeFocus(urls) {
+    for (const url of urls) this.sql.exec('DELETE FROM photo_focus WHERE url = ?', url);
   }
 
   readSetting(key) {

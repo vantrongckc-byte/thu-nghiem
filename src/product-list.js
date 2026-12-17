@@ -1,6 +1,7 @@
 // Tạo HTML cho danh sách máy (/san-pham), trang từng máy (/san-pham/ten-may-ma) và dải máy ở trang chủ
 import { KINDS } from './reactions.js';
 import { guideFor } from './guides.js';
+import { cropPosition } from './focus.js';
 
 const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (value) => String(value).replace(/[&<>"']/g, (c) => escapes[c]);
@@ -30,7 +31,12 @@ export function productPath(p) {
 }
 
 // Ảnh luôn hiện trọn trong khung vuông để không mất một phần máy, phần trống là nền mờ lấy từ chính ảnh đó
-const framed = (url, alt, lazy) => `<span class="photo">${['class="backdrop" alt=""', `alt="${esc(alt)}"`].map((rest) => `<img src="${esc(url)}" ${rest}${lazy ? ' loading="lazy"' : ''}>`).join('')}</span>`;
+// Ảnh máy cắt kín khung (style.css .photo), cắt sao cho điện thoại nằm giữa khung (src/focus.js).
+// `frame`: tỉ lệ ngang/dọc của khung, 1 là khung vuông.
+const framed = (url, alt, lazy, focus, frame = 1) => {
+  const position = cropPosition(focus, frame);
+  return `<span class="photo"><img src="${esc(url)}" alt="${esc(alt)}"${position ? ` style="object-position:${position}"` : ''}${lazy ? ' loading="lazy"' : ''}></span>`;
+};
 
 // Tổng số cảm xúc kèm 2 biểu tượng được thả nhiều nhất, giống dòng cảm xúc dưới bài Facebook
 function reactSummary(counts = {}) {
@@ -51,7 +57,7 @@ const reactionBar = (counts = {}) => `<div class="reactions">
 
 // Thẻ gọn: ảnh, tên, dung lượng, màu, giá. Bấm vào để mở trang của máy.
 const card = (p, heading) => `<a class="phone${p.sold ? ' sold' : ''}" href="${productPath(p)}">
-            <span class="thumb">${p.images.length ? framed(p.images[0], '', true) : '<img class="no-photo" src="/images/iphone-back.svg" alt="">'}${p.sold ? '<b class="sold-tag">Đã bán</b>' : ''}</span>
+            <span class="thumb">${p.images.length ? framed(p.images[0], '', true, p.focus?.[p.images[0]]) : '<img class="no-photo" src="/images/iphone-back.svg" alt="">'}${p.sold ? '<b class="sold-tag">Đã bán</b>' : ''}</span>
             <span class="eyebrow${p.sold ? ' gone' : ''}">${p.sold ? 'Đã bán' : 'Còn hàng'}</span>
             <${heading} class="phone-name">${esc(p.name)}</${heading}>
             <p>${[p.storage, p.color].filter(Boolean).map(esc).join(' · ')}</p>
@@ -101,7 +107,7 @@ export function renderStrip(products, title = 'Máy đang bán', className = 'no
 function gallery(p) {
   if (!p.images.length) return '<div class="photos"><img class="no-photo" src="/images/iphone-back.svg" alt="Chưa có ảnh"></div>';
   const many = p.images.length > 1;
-  const photos = p.images.map((url, i) => framed(url, `${p.name} – ảnh ${i + 1}`, i > 0)).join('');
+  const photos = p.images.map((url, i) => framed(url, `${p.name} – ảnh ${i + 1}`, i > 0, p.focus?.[url])).join('');
   return `<div class="photos-wrap">
               <div class="photos"${many ? ` tabindex="0" role="group" aria-label="Ảnh ${esc(p.name)}, vuốt ngang để xem thêm"` : ''}>${photos}</div>
               ${many ? `<span class="photo-count">1/${p.images.length}</span>
@@ -202,7 +208,7 @@ export function fillModelPage(page, { model, match }, products, origin) {
   const priced = available.filter((p) => p.price !== null);
   const photo = [...available, ...mine].find((p) => p.images.length);
   const from = priced.length ? `<p class="model-price">Máy tại shop từ <b>${price(priced.reduce((a, b) => (b.price < a.price ? b : a)))}</b></p>` : '<p class="model-price">Nhắn Zalo để shop tìm máy cho bạn</p>';
-  const hero = photo ? `<a class="model-photo" href="${productPath(photo)}">${framed(photo.images[0], `${photo.name} tại Happyphone`, false)}</a>` : '';
+  const hero = photo ? `<a class="model-photo" href="${productPath(photo)}">${framed(photo.images[0], `${photo.name} tại Happyphone`, false, photo.focus?.[photo.images[0]], 4 / 3)}</a>` : '';
   const stock = available.length
     ? `<ul class="products">${available.map((p) => `
           <li>${card(p, 'h3')}</li>`).join('')}

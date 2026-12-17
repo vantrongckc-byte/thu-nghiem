@@ -53,6 +53,7 @@ const imageKey = (url) => url.slice('/uploads/'.length);
 
 async function deleteImages(env, urls) {
   await Promise.all(urls.map((url) => env.IMAGES.delete(imageKey(url))));
+  if (urls.length) await shop(env).removeFocus(urls);
 }
 
 export const list = async (env) => (await shop(env).list()).map(upgrade);

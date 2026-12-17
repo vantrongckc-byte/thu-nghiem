@@ -8,6 +8,7 @@ import repairPage from '../views/sua-chua.html';
 import homePage from '../views/trang-chu.html';
 import modelPage from '../views/dong-may.html';
 import { GUIDES, renderGuide } from './guides.js';
+import { attachFocus, saveFocus } from './focus.js';
 import * as auth from './auth.js';
 import * as chat from './chat.js';
 import * as fanpage from './fanpage.js';
@@ -35,8 +36,9 @@ const html = (body, status = 200) => new Response(body, {
 });
 const fail = (status, error) => Response.json({ error }, { status });
 
-// Gắn số cảm xúc vào từng máy để hiện trên thẻ máy và trang máy. Đọc không được thì máy vẫn hiện, chỉ thiếu số cảm xúc.
-async function listWithReactions(env) {
+// Gắn số cảm xúc và vị trí máy trong ảnh (để cắt ảnh cho máy nằm giữa khung) vào từng máy.
+// Đọc không được thì máy vẫn hiện, chỉ thiếu số cảm xúc hoặc ảnh cắt chính giữa.
+async function listWithReactions(env, ctx) {
   const [products, counts] = await Promise.all([
     store.list(env),
     reactions.counts(env).catch((error) => {
@@ -44,7 +46,11 @@ async function listWithReactions(env) {
       return new Map();
     }),
   ]);
-  return products.map((p) => ({ ...p, reactions: counts.get(p.id) ?? {} }));
+  const list = products.map((p) => ({ ...p, reactions: counts.get(p.id) ?? {}, focus: {} }));
+  return attachFocus(env, list, ctx, store.readImage).catch((error) => {
+    console.error(error);
+    return list;
+  });
 }
 
 async function readJson(request) {
@@ -76,7 +82,7 @@ async function api(request, env, path, ctx) {
     return (await leads.mark(env, Number(lead), (await readJson(request)).done)) ? Response.json({ ok: true }) : fail(404, 'Không tìm thấy số này.');
   }
   if (route === 'GET /products') {
-    const [products, posts] = await Promise.all([listWithReactions(env), store.posts(env)]);
+    const [products, posts] = await Promise.all([listWithReactions(env, ctx), store.posts(env)]);
     return Response.json(products.map((p) => ({ ...p, path: productPath(p), posted: posts.get(p.id) ?? null })));
   }
   if (route === 'POST /products') {
@@ -91,7 +97,9 @@ async function api(request, env, path, ctx) {
     const buffer = await request.arrayBuffer();
     if (buffer.byteLength > MAX_IMAGE_BYTES) return fail(413, 'Ảnh quá lớn (tối đa 8 MB).');
     if (route.endsWith('check')) return Response.json({ shows: await privateNumbers(env, buffer) });
-    return Response.json({ url: await store.saveImage(env, buffer) }, { status: 201 });
+    const url = await store.saveImage(env, buffer);
+    ctx.waitUntil(saveFocus(env, url, buffer));
+    return Response.json({ url }, { status: 201 });
   }
 
   if (route === 'GET /fanpage') return Response.json(await fanpage.status(env));
@@ -134,7 +142,7 @@ async function handle(request, env, ctx) {
   if (path === '/') {
     // Kho sản phẩm có trục trặc thì trang giới thiệu vẫn phải mở được, chỉ thiếu dải máy đang bán
     const [products, trust] = await Promise.all([
-      listWithReactions(env).catch((error) => {
+      listWithReactions(env, ctx).catch((error) => {
         console.error(error);
         return [];
       }),
@@ -150,13 +158,13 @@ async function handle(request, env, ctx) {
     return html(repairPage.replace('<!-- BANG_GIA -->', () => prices.renderPrices(list)));
   }
   if (path === '/san-pham') {
-    const products = await listWithReactions(env);
+    const products = await listWithReactions(env, ctx);
     return html(productsPage.replace('<!-- DANH_SACH_SAN_PHAM -->', () => renderProducts(products)));
   }
   if (path.startsWith('/san-pham/')) {
     const id = path.match(/([a-f0-9]{12})$/)?.[1];
     // Không đọc được danh sách đã đăng fanpage thì khách vẫn phải xem được máy
-    const [products, posts] = await Promise.all([listWithReactions(env), store.posts(env).catch(() => new Map())]);
+    const [products, posts] = await Promise.all([listWithReactions(env, ctx), store.posts(env).catch(() => new Map())]);
     const product = products.find((p) => p.id === id);
     // Máy đã bị xoá khỏi trang quản lý: đưa khách về danh sách
     if (!product) return Response.redirect(new URL('/san-pham', url).href, 302);
@@ -164,7 +172,7 @@ async function handle(request, env, ctx) {
   }
   const guide = GUIDES.find((g) => g.path === path);
   if (guide) {
-    const products = await listWithReactions(env).catch((error) => {
+    const products = await listWithReactions(env, ctx).catch((error) => {
       console.error(error);
       return [];
     });
