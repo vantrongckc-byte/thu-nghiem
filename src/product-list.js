@@ -4,8 +4,20 @@ const esc = (value) => String(value).replace(/[&<>"']/g, (c) => escapes[c]);
 
 const price = (p) => (p.price === null ? 'Liên hệ' : `${p.price.toLocaleString('vi-VN')}đ`);
 
-const chatButtons = `<a class="btn" href="https://zalo.me/0933309192" target="_blank" rel="noopener" aria-label="Nhắn Zalo">Zalo</a>
-            <a class="btn btn-outline" href="https://m.me/molithorhcm" target="_blank" rel="noopener" aria-label="Nhắn Facebook">Facebook</a>`;
+// Nút nhắn Zalo và Facebook. Có `message` thì khi bấm, tin nhắn về máy khách đang xem được chép sẵn (public/nhan-tin.js).
+const chatButtons = (message) => {
+  const data = message ? ` data-message="${esc(message)}"` : '';
+  return `<a class="btn" href="https://zalo.me/0933309192" target="_blank" rel="noopener" aria-label="Nhắn Zalo"${data}>Zalo</a>
+            <a class="btn btn-outline" href="https://m.me/molithorhcm" target="_blank" rel="noopener" aria-label="Nhắn Facebook"${data}>Facebook</a>`;
+};
+
+// Tin nhắn soạn sẵn cho khách: máy đang xem, giá và link để shop biết ngay khách hỏi máy nào
+function askAbout(p, link) {
+  const title = [p.name, p.storage, p.color].filter(Boolean).join(' ');
+  return p.sold
+    ? `Chào shop, mình thấy ${title} đã bán. Shop còn máy tương tự không ạ?\n${link}`
+    : `Chào shop, mình quan tâm ${title}${p.price === null ? '. Shop báo giá giúp mình, máy còn không ạ?' : `, giá ${price(p)}. Máy còn không ạ?`}\n${link}`;
+}
 
 // Đường dẫn riêng của từng máy, có tên máy cho dễ đọc: /san-pham/iphone-air-9808bee84985
 export function productPath(p) {
@@ -30,7 +42,7 @@ export function renderProducts(products) {
     return `
       <div class="empty">
         <p>Danh sách máy đang được cập nhật. Bạn nhắn Zalo hoặc Facebook để hỏi máy đang có nhé.</p>
-        <div class="actions contact-actions">${chatButtons}</div>
+        <div class="actions contact-actions">${chatButtons()}</div>
       </div>`;
   }
   const sold = products.filter((p) => p.sold).length;
@@ -76,7 +88,7 @@ function gallery(p) {
 }
 
 // Nội dung trang từng máy, `others` là các máy khác để khách xem tiếp
-function renderProduct(p, others) {
+function renderProduct(p, others, link) {
   const specs = [
     ['Dung lượng', p.storage],
     ['Màu', p.color],
@@ -108,7 +120,7 @@ function renderProduct(p, others) {
             ${specs.length ? `<dl>${specs.map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>` : ''}
             ${p.sold ? '<p class="gone-note">Máy này đã bán. Bạn nhắn mình để tìm máy tương tự nhé.</p>' : ''}
             <div class="actions contact-actions">
-            ${chatButtons}
+            ${chatButtons(askAbout(p, link))}
             <a class="btn btn-soft" href="tel:0933309192">Gọi ngay</a>
             </div>
           </div>
@@ -130,7 +142,7 @@ export function fillProductPage(page, p, products, origin) {
     TOM_TAT: esc(summary),
     DUONG_DAN: esc(origin + productPath(p)),
     ANH: esc(origin + (p.images[0] ?? '/images/icon.png')),
-    CHI_TIET_MAY: renderProduct(p, products.filter((other) => other.id !== p.id)),
+    CHI_TIET_MAY: renderProduct(p, products.filter((other) => other.id !== p.id), origin + productPath(p)),
   };
   return page.replace(/<!-- CHI_TIET_MAY -->|\{\{(\w+)\}\}/g, (_, key) => values[key ?? 'CHI_TIET_MAY']);
 }

@@ -1,5 +1,6 @@
-// Nút Zalo có kèm tin nhắn soạn sẵn (data-message). Zalo không cho website điền chữ vào khung chat,
-// nên tin nhắn được chép sẵn, khách mở Zalo lên chỉ cần dán rồi gửi.
+// Nút Zalo hoặc Facebook có kèm tin nhắn soạn sẵn (data-message) về nhu cầu của khách.
+// Zalo và Messenger không cho website điền chữ vào khung chat, nên tin nhắn được chép sẵn,
+// khách mở ứng dụng lên chỉ cần dán rồi gửi.
 (() => {
   const dialog = document.createElement('dialog');
   dialog.className = 'zalo-note';
@@ -13,7 +14,7 @@
       <p class="zalo-message"></p>
       <p class="zalo-how"></p>
       <div class="zalo-demo" aria-hidden="true"><b></b><span>Tin nhắn</span></div>
-      <a class="btn" target="_blank" rel="noopener">Mở Zalo để dán</a>
+      <a class="btn" target="_blank" rel="noopener"></a>
     </div>`;
   document.body.append(dialog);
   const $ = (selector) => dialog.querySelector(selector);
@@ -21,7 +22,10 @@
   // iPad tự nhận là máy Mac nên phải xem thêm màn hình cảm ứng
   const ipad = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
   const computer = !ipad && !/Android|iPhone|iPad/i.test(navigator.userAgent);
-  $('.zalo-demo b').textContent = computer ? 'Ctrl + V' : 'Dán';
+  // Máy Mac dán bằng phím Command, máy Windows bằng Ctrl
+  const paste = /Mac/.test(navigator.platform || navigator.userAgent) ? '⌘ + V' : 'Ctrl + V';
+  $('.zalo-demo b').textContent = computer ? paste : 'Dán';
+  let app = 'Zalo';
 
   // Cách chép cũ, dành cho trình duyệt nằm trong ứng dụng Facebook
   function oldCopy() {
@@ -42,7 +46,7 @@
     }
     dialog.classList.toggle('copied', done);
     $('h2').textContent = done ? 'Đã chép tin nhắn!' : 'Bạn chép tin nhắn này';
-    $('.zalo-how').innerHTML = `${done ? '' : 'Bấm giữ đoạn trên để chép. '}Vào Zalo, ${computer ? 'bấm vào ô chat rồi nhấn <b>Ctrl + V</b>' : 'bấm giữ ô chat rồi chọn <b>Dán</b>'}`;
+    $('.zalo-how').innerHTML = `${done ? '' : 'Bấm giữ đoạn trên để chép. '}Vào ${app}, ${computer ? `bấm vào ô chat rồi nhấn <b>${paste}</b>` : 'bấm giữ ô chat rồi chọn <b>Dán</b>'}`;
   }
 
   document.addEventListener('click', (event) => {
@@ -50,7 +54,9 @@
     if (!link) return;
     event.preventDefault();
     message.textContent = link.dataset.message;
+    app = /zalo/.test(link.hostname) ? 'Zalo' : 'Messenger';
     $('a').href = link.href;
+    $('a').textContent = `Mở ${app} để dán`;
     dialog.showModal();
     $('a').focus();
     copy();

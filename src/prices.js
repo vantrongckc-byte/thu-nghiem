@@ -99,7 +99,10 @@ export function renderPrices({ note, models }) {
                   <div class="original"><dt>Pin gốc</dt><dd><i></i><b></b></dd></div>
                 </dl>
               </div>
-              <a href="https://zalo.me/0933309192" class="btn" target="_blank" rel="noopener">Nhắn Zalo đặt lịch</a>
+              <div class="quote-chat">
+                <a href="https://zalo.me/0933309192" class="btn" target="_blank" rel="noopener">Nhắn Zalo đặt lịch</a>
+                <a href="https://m.me/molithorhcm" class="btn btn-round" target="_blank" rel="noopener" aria-label="Nhắn Facebook đặt lịch" title="Nhắn Facebook đặt lịch">Facebook</a>
+              </div>
             </div>
             <details class="battery-specs"><summary class="go">Thông số chi tiết</summary><dl></dl></details>
           </div>

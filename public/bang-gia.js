@@ -56,7 +56,8 @@
     $('.quote-name').textContent = name;
 
     const { molithor, original, higher, photo } = item.dataset;
-    $('.quote-info .btn').dataset.message = message(name, item);
+    const text = message(name, item);
+    document.querySelectorAll('.quote-chat a').forEach((link) => { link.dataset.message = text; });
     $('.quote').classList.toggle('no-battery', !molithor);
     if (!molithor) return;
     $('.quote-photo').src = photo;
