@@ -1,5 +1,6 @@
 // Tạo HTML cho danh sách máy (/san-pham), trang từng máy (/san-pham/ten-may-ma) và dải máy ở trang chủ
 import { KINDS } from './reactions.js';
+import { guideFor } from './guides.js';
 
 const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (value) => String(value).replace(/[&<>"']/g, (c) => escapes[c]);
@@ -173,7 +174,7 @@ function renderProduct(p, others, link) {
             ${chatButtons(askAbout(p, link))}
             <a class="btn btn-soft" href="tel:0933309192">Gọi ngay</a>
             </div>
-            ${guideOf(p) ? `<a class="go guide-link" href="${guideOf(p)}">Tìm hiểu thêm về dòng ${esc(p.name)}</a>` : ''}
+            ${guideFor(p.name) ? `<a class="go guide-link" href="${guideFor(p.name).path}">Tìm hiểu thêm về dòng ${guideFor(p.name).model}</a>` : ''}
             <form class="callback">
               <label for="so-goi-lai">Hoặc để lại số, shop gọi lại cho bạn</label>
               <div class="callback-row">
@@ -194,13 +195,9 @@ function renderProduct(p, others, link) {
 ${renderStrip(others, 'Máy khác đang bán', 'others')}`;
 }
 
-// Trang tìm hiểu riêng của từng dòng máy (views/iphone-air.html). Máy nào thuộc dòng đó thì trang máy có link sang.
-const GUIDES = [[/^iphone air\b/i, '/iphone-air']];
-const guideOf = (p) => GUIDES.find(([pattern]) => pattern.test(p.name))?.[1];
-
-// Ghép ảnh, giá thấp nhất và các máy đang bán của một dòng vào trang tìm hiểu dòng máy đó
-export function fillModelPage(page, model, products, origin) {
-  const mine = products.filter((p) => p.name.toLowerCase().startsWith(model.toLowerCase()));
+// Ghép ảnh, giá thấp nhất và các máy đang bán của một dòng vào trang tìm hiểu dòng máy đó (src/guides.js)
+export function fillModelPage(page, { model, match }, products, origin) {
+  const mine = products.filter((p) => match.test(p.name.trim()));
   const available = mine.filter((p) => !p.sold);
   const priced = available.filter((p) => p.price !== null);
   const photo = [...available, ...mine].find((p) => p.images.length);

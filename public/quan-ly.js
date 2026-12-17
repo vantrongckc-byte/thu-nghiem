@@ -80,7 +80,7 @@ $('logout').addEventListener('click', async () => {
 /* ---------- Thống kê ---------- */
 
 const LABELS = {
-  pages: ['Trang được xem', { '/': 'Giới thiệu', '/sua-chua': 'Sửa chữa', '/san-pham': 'Sản phẩm', '/san-pham/': 'Chi tiết từng máy', '/iphone-air': 'Tìm hiểu iPhone Air' }],
+  pages: ['Trang được xem', { '/': 'Giới thiệu', '/sua-chua': 'Sửa chữa', '/san-pham': 'Sản phẩm', '/san-pham/': 'Chi tiết từng máy', '/iphone-air': 'Tìm hiểu iPhone Air', '/oppo-find-x9s': 'Tìm hiểu Oppo Find X9s', '/samsung-galaxy-a16-5g': 'Tìm hiểu Galaxy A16 5G' }],
   clicks: ['Bấm nút liên hệ', { zalo: 'Zalo', facebook: 'Facebook', call: 'Gọi điện' }],
   sources: ['Khách đến từ', { facebook: 'Facebook', zalo: 'Zalo', google: 'Google', direct: 'Vào thẳng', other: 'Trang khác' }],
   devices: ['Thiết bị', { phone: 'Điện thoại', computer: 'Máy tính' }],
@@ -106,7 +106,9 @@ function renderStats() {
   const now = stats[range];
   $('stats-main').replaceChildren(...lines([['Khách', now.visitors], ['Lượt xem', now.views], ['Bấm liên hệ', now.contacts]]));
 
-  const groups = Object.entries(LABELS).map(([key, [title, names]]) => [title, Object.entries(names).map(([id, label]) => [label, now[key][id] ?? 0])]);
+  // Trang tìm hiểu dòng máy mới chưa có tên ở trên thì vẫn hiện, đặt tên theo địa chỉ trang
+  const named = (key, names) => ({ ...names, ...Object.fromEntries(Object.keys(now[key] ?? {}).filter((id) => !(id in names) && key === 'pages').map((id) => [id, `Tìm hiểu ${id.slice(1).replace(/-/g, ' ')}`])) });
+  const groups = Object.entries(LABELS).map(([key, [title, names]]) => [title, Object.entries(named(key, names)).map(([id, label]) => [label, now[key][id] ?? 0])]);
   groups.push(['Máy được hỏi nhiều', now.products.slice(0, 10).map((p) => [p.name, p.count])]);
   $('stats-more').replaceChildren(...groups.map(([title, entries]) => el('div', {},
     el('h3', { textContent: title }),
@@ -121,7 +123,7 @@ document.querySelectorAll('[data-range]').forEach((button) => button.addEventLis
 
 /* ---------- Khách để lại số và lượt bấm liên hệ ---------- */
 
-const PAGE_NAMES = { '/': 'Trang chủ', '/sua-chua': 'Sửa chữa', '/san-pham': 'Danh sách máy', '/san-pham/': 'Trang máy', '/iphone-air': 'Tìm hiểu iPhone Air' };
+const PAGE_NAMES = { '/': 'Trang chủ', '/sua-chua': 'Sửa chữa', '/san-pham': 'Danh sách máy', '/san-pham/': 'Trang máy', '/iphone-air': 'Tìm hiểu iPhone Air', '/oppo-find-x9s': 'Tìm hiểu Oppo Find X9s', '/samsung-galaxy-a16-5g': 'Tìm hiểu Galaxy A16 5G' };
 const CHANNEL_NAMES = { zalo: 'Zalo', facebook: 'Facebook', call: 'Gọi điện' };
 const TITLE = document.title;
 const SHORT = 5; // số dòng đã gọi hiện sẵn

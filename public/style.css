@@ -3415,6 +3415,9 @@ body:has(.model-nav) header {
   font-size: 20px;
   letter-spacing: -0.01em;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .model-links {
@@ -3437,6 +3440,7 @@ body:has(.model-nav) header {
 }
 
 .model-nav .btn {
+  white-space: nowrap;
   min-height: 32px;
   padding: 0 16px;
   font-size: 14px;
@@ -3517,6 +3521,7 @@ body:has(.model-nav) header {
 
 .air-tiles b {
   display: block;
+  overflow-wrap: anywhere;
   font-size: 44px;
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -3598,7 +3603,7 @@ body:has(.model-nav) header {
 
 .thin-bars li {
   display: grid;
-  grid-template-columns: 110px minmax(0, 1fr) 76px;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
   gap: 12px;
   align-items: center;
   font-size: 15px;
@@ -3607,7 +3612,7 @@ body:has(.model-nav) header {
 .thin-bars i {
   display: block;
   height: 14px;
-  width: calc(var(--depth) / 8.75 * 100%);
+  width: calc(var(--share) * 100%);
   border-radius: 7px;
   background: #c7c7cc;
 }
@@ -3622,6 +3627,7 @@ body:has(.model-nav) header {
 
 .thin-bars b {
   text-align: right;
+  white-space: nowrap;
   font-weight: 600;
 }
 
@@ -3720,7 +3726,10 @@ body:has(.model-nav) header {
     padding: 18px;
   }
   .air-tiles b {
-    font-size: 30px;
+    font-size: 26px;
+  }
+  .model-nav strong {
+    font-size: 17px;
   }
   .air-tiles span {
     font-size: 14px;
@@ -3729,7 +3738,7 @@ body:has(.model-nav) header {
     padding: 20px;
   }
   .thin-bars li {
-    grid-template-columns: 92px minmax(0, 1fr) 64px;
+    grid-template-columns: 100px minmax(0, 1fr) auto;
     font-size: 14px;
   }
   .model-facts li {

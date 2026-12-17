@@ -6,7 +6,8 @@ import privacyPage from '../views/quyen-rieng-tu.html';
 import productsPage from '../views/san-pham.html';
 import repairPage from '../views/sua-chua.html';
 import homePage from '../views/trang-chu.html';
-import airPage from '../views/iphone-air.html';
+import modelPage from '../views/dong-may.html';
+import { GUIDES, renderGuide } from './guides.js';
 import * as auth from './auth.js';
 import * as chat from './chat.js';
 import * as fanpage from './fanpage.js';
@@ -161,12 +162,13 @@ async function handle(request, env, ctx) {
     if (!product) return Response.redirect(new URL('/san-pham', url).href, 302);
     return html(fillProductPage(productPage, { ...product, posted: posts.has(id) }, products, url.origin));
   }
-  if (path === '/iphone-air') {
+  const guide = GUIDES.find((g) => g.path === path);
+  if (guide) {
     const products = await listWithReactions(env).catch((error) => {
       console.error(error);
       return [];
     });
-    return html(fillModelPage(airPage, 'iPhone Air', products, url.origin));
+    return html(fillModelPage(renderGuide(modelPage, guide), guide, products, url.origin));
   }
   if (path === '/quyen-rieng-tu') return html(privacyPage);
   if (path.startsWith('/api/')) return api(request, env, path.slice('/api'.length), ctx);
