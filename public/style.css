@@ -1474,6 +1474,24 @@ section h2 {
   color: #fff;
 }
 
+/* Hàng chọn dòng máy nằm riêng một dòng phía trên, nút to hơn hàng lọc tình trạng */
+.filters.kinds {
+  display: flex;
+  width: fit-content;
+  margin-bottom: 12px;
+}
+
+.filters.kinds button {
+  font-size: 17px;
+  font-weight: 600;
+  padding: 10px 22px;
+}
+
+.filters.kinds button[aria-pressed="true"] {
+  background: var(--accent, var(--text));
+  border-color: var(--accent, var(--text));
+}
+
 .products {
   list-style: none;
   display: grid;
@@ -1885,24 +1903,20 @@ section h2 {
   padding: 24px;
 }
 
-/* Dải máy ở trang chủ: ảnh xếp chồng, ảnh sau mờ dần hiện lên rồi phóng nhẹ (public/slide-anh.js) */
+/* Dải máy ở trang chủ: ảnh xếp chồng, ảnh sau mờ dần hiện đè lên ảnh trước (public/slide-anh.js).
+   Chỉ đổi độ mờ, không phóng to thu nhỏ, để mắt không bị giật. */
 .photo.slides img {
-  transition: opacity 1.2s ease, transform 6s ease-out;
+  transition: opacity 1.8s cubic-bezier(0.45, 0, 0.55, 1);
+  will-change: opacity;
 }
 
 .photo.slides img.next {
   opacity: 0;
 }
 
-.photo.slides img.on {
-  opacity: 1;
-  transform: scale(1.04);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .photo.slides img {
     transition: none;
-    transform: none;
   }
 }
 
@@ -2328,6 +2342,11 @@ footer {
     font-size: 13px;
     padding: 6px 12px;
     min-height: 40px;
+  }
+  .filters.kinds button {
+    font-size: 15px;
+    padding: 8px 16px;
+    white-space: nowrap;
   }
 }
 

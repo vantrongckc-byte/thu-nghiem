@@ -75,6 +75,9 @@ const card = (p, heading, slides = false) => `<a class="phone${p.sold ? ' sold' 
             <span class="price-line"><strong>${price(p)}</strong>${reactSummary(p.reactions)}</span>
           </a>`;
 
+// Dòng máy cho mục lọc iPhone / Android ở trang Sản phẩm
+const kindOf = (p) => (/\biphone\b/i.test(p.name) ? 'iphone' : 'android');
+
 export function renderProducts(products) {
   if (!products.length) {
     return `
@@ -84,14 +87,20 @@ export function renderProducts(products) {
       </div>`;
   }
   const sold = products.filter((p) => p.sold).length;
+  const iphones = products.filter((p) => kindOf(p) === 'iphone').length;
   return `
-      <div class="filters" role="group" aria-label="Lọc sản phẩm">
+      <div class="filters kinds" role="group" aria-label="Chọn dòng máy">
+        <button type="button" data-kind="all" aria-pressed="true">Tất cả máy</button>
+        <button type="button" data-kind="iphone" aria-pressed="false">iPhone (${iphones})</button>
+        <button type="button" data-kind="android" aria-pressed="false">Android (${products.length - iphones})</button>
+      </div>
+      <div class="filters" role="group" aria-label="Lọc theo tình trạng">
         <button type="button" data-filter="all" aria-pressed="true">Tất cả (${products.length})</button>
         <button type="button" data-filter="false" aria-pressed="false">Còn hàng (${products.length - sold})</button>
         <button type="button" data-filter="true" aria-pressed="false">Đã bán (${sold})</button>
       </div>
       <ul class="products">${products.map((p) => `
-        <li id="may-${esc(p.id)}" data-sold="${p.sold}">${card(p, 'h2')}</li>`).join('')}
+        <li id="may-${esc(p.id)}" data-sold="${p.sold}" data-kind="${kindOf(p)}">${card(p, 'h2')}</li>`).join('')}
       </ul>
       <p class="empty" id="no-match" hidden>Hiện không có máy nào trong mục này.</p>`;
 }

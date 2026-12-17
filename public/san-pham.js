@@ -2,19 +2,37 @@
 const old = location.hash.startsWith('#may-') && document.getElementById(location.hash.slice(1));
 if (old) location.replace(old.querySelector('a').href);
 
-// Nút lọc Tất cả / Còn hàng / Đã bán
-const buttons = document.querySelectorAll('[data-filter]');
+// Hai hàng nút lọc: dòng máy (Tất cả máy / iPhone / Android) và tình trạng (Tất cả / Còn hàng / Đã bán).
+// Mở /san-pham#iphone hoặc #android thì chọn sẵn dòng máy đó.
 const items = document.querySelectorAll('.products li');
+const chosen = { kind: 'all', filter: 'all' };
 
-buttons.forEach((button) => button.addEventListener('click', () => {
-  buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+function show() {
   let shown = 0;
   items.forEach((item) => {
-    item.hidden = button.dataset.filter !== 'all' && item.dataset.sold !== button.dataset.filter;
+    item.hidden = (chosen.kind !== 'all' && item.dataset.kind !== chosen.kind)
+      || (chosen.filter !== 'all' && item.dataset.sold !== chosen.filter);
     if (!item.hidden) shown += 1;
   });
   document.getElementById('no-match').hidden = shown > 0;
-}));
+}
+
+for (const key of ['kind', 'filter']) {
+  const buttons = document.querySelectorAll(`button[data-${key}]`);
+  const pick = (button) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+    chosen[key] = button.dataset[key];
+    show();
+  };
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    pick(button);
+    if (key === 'kind') history.replaceState(history.state, '', button.dataset.kind === 'all' ? location.pathname : `#${button.dataset.kind}`);
+  }));
+  if (key === 'kind') {
+    const start = [...buttons].find((b) => `#${b.dataset.kind}` === location.hash);
+    if (start) pick(start);
+  }
+}
 
 // Xem nhanh: bấm vào máy thì mở khung nổi có ảnh, giá, thông số và nút nhắn tin, không phải rời danh sách.
 // Nội dung lấy từ chính trang của máy. Địa chỉ trên thanh trình duyệt đổi theo máy, nút Quay lại của điện thoại
@@ -25,7 +43,9 @@ buttons.forEach((button) => button.addEventListener('click', () => {
   dialog.innerHTML = '<button type="button" class="quick-close" aria-label="Đóng"></button><div class="quick-body"></div>';
   document.body.append(dialog);
   const body = dialog.querySelector('.quick-body');
-  const list = location.href;
+  // Không tính phần #iphone / #android, đổi dòng máy không phải là rời danh sách
+  const here = () => location.pathname + location.search;
+  const list = here();
 
   async function open(link) {
     const res = await fetch(link.href);
@@ -69,6 +89,6 @@ buttons.forEach((button) => button.addEventListener('click', () => {
   });
   window.addEventListener('popstate', () => {
     if (dialog.open) dialog.close();
-    if (location.href !== list && !history.state?.quick) location.reload();
+    if (here() !== list && !history.state?.quick) location.reload();
   });
 })();
