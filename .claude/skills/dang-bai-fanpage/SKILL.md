@@ -79,6 +79,13 @@ Khi chủ cửa hàng nhờ sửa bài: bấm "..." ở góc bài → "Chỉnh s
 `node .claude/skills/dang-bai-fanpage/lam-bai.mjs da-dang <mã máy> <tên máy>`
 Nhắc chủ cửa hàng: trong trang quản lý, mở "Đăng lên fanpage" của máy đó rồi bấm "Máy này đã đăng rồi" để nút không mời đăng lần nữa.
 
+## 6. Trang tìm hiểu dòng máy
+Mỗi dòng máy shop bán đều có trang tìm hiểu riêng (như `/iphone-air`), kiểu trang giới thiệu của hãng. Máy mới thuộc dòng chưa có trang thì tự làm luôn, không cần hỏi:
+1. Xem `GUIDES` trong `src/guides.js`. Tên máy khớp `match` của một mục là đã có trang, bỏ qua bước này.
+2. Tra thông số đúng đời máy trên trang thông số của hãng và Wikipedia (bản thường và bản Pro, bản 4G và 5G là các máy khác nhau). Thông số nào chưa có nguồn thì không ghi. Thông tin riêng của từng máy (bảo hành, phụ kiện kèm, tình trạng) không đưa vào trang dòng máy.
+3. Thêm một mục vào `GUIDES`, theo cách viết của các mục sẵn có: 6 ô nổi bật, thiết kế kèm thanh so sánh (ưu tiên so với máy shop đang bán), 2 phần như camera và hiệu năng, "Cần biết trước khi mua" ghi thật các điểm yếu, hỏi đáp. `match` phải chặt để bản Pro không khớp nhầm bản thường. Thêm tên trang vào `LABELS.pages` và `PAGE_NAMES` trong `public/quan-ly.js`.
+4. Thử trên máy tính và cỡ điện thoại, rồi commit và đưa lên web như các bản sửa khác. Báo chủ cửa hàng link trang mới.
+
 ## Luôn nhớ
 - Nút nhắn Facebook trên website vẫn về trang cá nhân, không đổi sang fanpage.
 - Không nêu tên, số nhà của cửa hàng đối tác ở TP. Hồ Chí Minh.
