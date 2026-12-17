@@ -82,6 +82,7 @@ async function api(request, env, path, ctx) {
   }
   if (route === 'POST /organize') return Response.json(await organize(env, (await readJson(request)).text));
   if (route === 'GET /prices') return Response.json(await prices.read(env));
+  if (route === 'GET /bao-gia') return Response.json(await prices.quote(env));
   if (route === 'PUT /prices') return Response.json(await prices.save(env, await readJson(request)));
   if (route === 'POST /images' || route === 'POST /images/check') {
     if (Number(request.headers.get('Content-Length')) > MAX_IMAGE_BYTES) return fail(413, 'Ảnh quá lớn (tối đa 8 MB).');

@@ -883,3 +883,92 @@ label,
 .rows .info .reacted {
   font-size: 14px;
 }
+
+/* Báo giá thay pin cho khách (public/bao-gia.js) */
+.quote-series {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.quote-series button {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg-soft);
+  border: 0;
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 0 16px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.quote-series button[aria-pressed="true"] {
+  background: var(--text);
+  color: #fff;
+}
+
+.quote-models button {
+  min-height: 38px;
+  font-size: 14px;
+}
+
+.quote-models button[aria-pressed="true"] {
+  background: var(--accent);
+}
+
+.quote-result {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 18px;
+}
+
+.quote-result img {
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: var(--shade);
+}
+
+.quote-actions {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.quote-actions .btn {
+  min-width: 220px;
+}
+
+.quote-done {
+  color: var(--green);
+  font-weight: 600;
+  font-size: 15px;
+  margin-top: 10px;
+  grid-column: 2;
+}
+
+.quote-done:empty {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .quote-result {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .quote-actions,
+  .quote-actions .btn {
+    width: 100%;
+  }
+  .quote-actions {
+    justify-items: stretch;
+    text-align: center;
+  }
+  .quote-done {
+    grid-column: auto;
+  }
+}

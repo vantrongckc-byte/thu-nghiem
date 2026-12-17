@@ -50,6 +50,7 @@ async function loadList() {
     show('list-view');
     loadStats();
     loadLeads();
+    window.quoteMaker?.load();
     checkPush().catch((error) => pushState(`Chưa kiểm tra được thông báo. ${error.message}`));
   } catch (error) {
     if (error.status === 401) return show('login');

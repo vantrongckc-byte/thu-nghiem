@@ -123,6 +123,21 @@ export function renderPrices({ note, models }) {
         </details>`;
 }
 
+/* ---------- Ảnh báo giá gửi khách (public/bao-gia.js) ---------- */
+
+// Giá thay pin từng đời máy kèm dung lượng pin, để trang quản lý vẽ ảnh báo giá gửi qua Zalo
+export async function quote(env) {
+  const { note, models } = await read(env);
+  return {
+    note: note ?? '',
+    warranty: SERVICES.find((s) => s.id === 'pin').warranty,
+    models: models.map((m) => {
+      const battery = batteries.get(m.name);
+      return { name: m.name, options: m.pin ?? [], capacity: battery?.capacity ?? null, original: battery?.original ?? null };
+    }),
+  };
+}
+
 /* ---------- Cho trợ lý AI ---------- */
 
 // Chỉ đưa giá của đời máy khách nhắc tới, để không tốn phần miễn phí mỗi ngày

@@ -60,6 +60,25 @@
         </details>
       </section>
 
+      <section class="stats quote-maker" aria-labelledby="quote-title">
+        <div class="stats-head">
+          <h2 id="quote-title">Báo giá thay pin cho khách</h2>
+        </div>
+        <p class="hint">Chọn dòng máy khách hỏi, rồi gửi ảnh hoặc tin nhắn qua Zalo.</p>
+        <div class="quote-series" id="quote-series" role="group" aria-label="Dòng máy"></div>
+        <div class="quote-series quote-models" id="quote-models" role="group" aria-label="Máy trong dòng" hidden></div>
+        <p class="error" id="quote-error" role="alert"></p>
+        <div class="quote-result" id="quote-result" hidden>
+          <img id="quote-image" alt="Ảnh báo giá">
+          <div class="quote-actions">
+            <button type="button" class="btn" id="quote-share">Gửi ảnh</button>
+            <button type="button" class="btn btn-soft" id="quote-text">Chép tin nhắn chữ</button>
+            <a class="link" id="quote-save" download>Tải ảnh về máy</a>
+          </div>
+          <p class="quote-done" id="quote-done" role="status"></p>
+        </div>
+      </section>
+
       <section class="stats" aria-labelledby="stats-title">
         <div class="stats-head">
           <h2 id="stats-title">Khách ghé website</h2>
@@ -230,6 +249,7 @@
       </div>
     </div>
   </main>
+  <script src="/bao-gia.js"></script>
   <script src="/quan-ly.js"></script>
   <script type="module" src="/fanpage.js"></script>
 </body>
