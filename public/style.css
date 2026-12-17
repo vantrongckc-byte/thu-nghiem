@@ -795,6 +795,55 @@ section h2 {
   }
 }
 
+/* Lời khen thật của khách, mỗi lời có link tới chỗ khách viết */
+.reviews {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.reviews li {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  border-radius: 18px;
+  background: var(--bg-soft);
+  padding: 24px;
+}
+
+.reviews blockquote {
+  font-size: 19px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.reviews p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.reviews strong {
+  display: block;
+  color: var(--text);
+  font-size: 15px;
+}
+
+@media (max-width: 900px) {
+  .reviews {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .reviews li {
+    padding: 18px;
+  }
+  .reviews blockquote {
+    font-size: 17px;
+  }
+}
+
 /* So dung lượng pin Molithor với pin gốc của máy */
 .capacity {
   border-top: 1px solid var(--border);
