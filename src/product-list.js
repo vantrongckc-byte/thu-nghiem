@@ -55,9 +55,20 @@ const reactionBar = (counts = {}) => `<div class="reactions">
               <p class="reaction-note" role="status"></p>
             </div>`;
 
-// Thẻ gọn: ảnh, tên, dung lượng, màu, giá. Bấm vào để mở trang của máy.
-const card = (p, heading) => `<a class="phone${p.sold ? ' sold' : ''}" href="${productPath(p)}">
-            <span class="thumb">${p.images.length ? framed(p.images[0], '', true, p.focus?.[p.images[0]]) : '<img class="no-photo" src="/images/iphone-back.svg" alt="">'}${p.sold ? '<b class="sold-tag">Đã bán</b>' : ''}</span>
+// Nhiều ảnh xếp chồng trong một khung, public/slide-anh.js cho chúng lần lượt hiện ra (mờ dần sang ảnh sau)
+const MAX_SLIDES = 5;
+const slideshow = (p) => `<span class="photo slides">${p.images.slice(0, MAX_SLIDES).map((url, i) => {
+  const position = cropPosition(p.focus?.[url]);
+  return `<img src="${esc(url)}" alt=""${position ? ` style="object-position:${position}"` : ''}${i ? ' class="next"' : ''} loading="lazy">`;
+}).join('')}</span>`;
+
+// Thẻ gọn: ảnh, tên, dung lượng, màu, giá. Bấm vào để mở trang của máy. `slides`: ảnh tự chuyển (dải máy ở trang chủ).
+const photoOf = (p, slides) => {
+  if (!p.images.length) return '<img class="no-photo" src="/images/iphone-back.svg" alt="">';
+  return slides && p.images.length > 1 ? slideshow(p) : framed(p.images[0], '', true, p.focus?.[p.images[0]]);
+};
+const card = (p, heading, slides = false) => `<a class="phone${p.sold ? ' sold' : ''}" href="${productPath(p)}">
+            <span class="thumb">${photoOf(p, slides)}${p.sold ? '<b class="sold-tag">Đã bán</b>' : ''}</span>
             <span class="eyebrow${p.sold ? ' gone' : ''}">${p.sold ? 'Đã bán' : 'Còn hàng'}</span>
             <${heading} class="phone-name">${esc(p.name)}</${heading}>
             <p>${[p.storage, p.color].filter(Boolean).map(esc).join(' · ')}</p>
@@ -86,7 +97,7 @@ export function renderProducts(products) {
 }
 
 // Dải máy còn hàng, vuốt ngang để xem. Không còn máy nào thì ẩn cả phần này.
-export function renderStrip(products, title = 'Máy đang bán', className = 'now') {
+export function renderStrip(products, title = 'Máy đang bán', className = 'now', slides = false) {
   const available = products.filter((p) => !p.sold).slice(0, 8);
   if (!available.length) return '';
   return `    <section class="${className}">
@@ -96,7 +107,7 @@ export function renderStrip(products, title = 'Máy đang bán', className = 'no
           <a href="/san-pham" class="go">Xem tất cả</a>
         </div>
         <ul class="strip">${available.map((p) => `
-          <li>${card(p, 'h3')}</li>`).join('')}
+          <li>${card(p, 'h3', slides)}</li>`).join('')}
         </ul>
       </div>
     </section>

@@ -1,8 +1,11 @@
 // Tìm vị trí điện thoại trong ảnh máy để khi cắt ảnh vào khung, máy nằm giữa khung.
-// Dùng mô hình nhận diện đồ vật của Workers AI. Mỗi ảnh chỉ tìm một lần, kết quả lưu trong kho (bảng photo_focus).
+// Dùng mô hình nhận diện đồ vật của Workers AI. Mỗi ảnh chỉ tìm một lần, kết quả lưu trong kho (bảng photo_center).
 import { shop } from './shop.js';
 
 const MODEL = '@cf/facebook/detr-resnet-50';
+// Mô hình kéo giãn mọi ảnh về khung 1333 × 800 rồi mới dò, nên tọa độ trả về theo khung này dù ảnh dọc hay ngang
+const MODEL_W = 1333;
+const MODEL_H = 800;
 const PER_VISIT = 4; // ảnh cũ chưa tìm thì mỗi lượt xem trang tìm thêm vài ảnh, không làm chậm trang
 
 // Đọc kích thước ảnh từ phần đầu file JPG hoặc PNG
@@ -39,7 +42,7 @@ export async function findFocus(env, buffer) {
   if (!phone) return { ...size, x: 0.5, y: 0.4 };
   const { xmin, xmax, ymin, ymax } = phone.box;
   const clamp = (v) => Math.min(1, Math.max(0, v));
-  return { ...size, x: clamp((xmin + xmax) / 2 / size.w), y: clamp((ymin + ymax) / 2 / size.h) };
+  return { ...size, x: clamp((xmin + xmax) / 2 / MODEL_W), y: clamp((ymin + ymax) / 2 / MODEL_H) };
 }
 
 export async function saveFocus(env, url, buffer) {

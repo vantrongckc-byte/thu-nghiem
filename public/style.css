@@ -1885,6 +1885,27 @@ section h2 {
   padding: 24px;
 }
 
+/* Dải máy ở trang chủ: ảnh xếp chồng, ảnh sau mờ dần hiện lên rồi phóng nhẹ (public/slide-anh.js) */
+.photo.slides img {
+  transition: opacity 1.2s ease, transform 6s ease-out;
+}
+
+.photo.slides img.next {
+  opacity: 0;
+}
+
+.photo.slides img.on {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo.slides img {
+    transition: none;
+    transform: none;
+  }
+}
+
 .phone-name {
   font-size: 17px;
   line-height: 1.3;

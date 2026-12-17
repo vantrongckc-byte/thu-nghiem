@@ -148,7 +148,7 @@ async function handle(request, env, ctx) {
       }),
       renderTrust(env),
     ]);
-    return html(homePage.replace('<!-- CON_SO -->', () => trust).replace('<!-- MAY_DANG_BAN -->\n', () => renderStrip(products)));
+    return html(homePage.replace('<!-- CON_SO -->', () => trust).replace('<!-- MAY_DANG_BAN -->\n', () => renderStrip(products, undefined, undefined, true)));
   }
   if (path === '/sua-chua') {
     const list = await prices.read(env).catch((error) => {
