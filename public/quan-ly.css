@@ -422,13 +422,23 @@ label,
   display: block;
   width: 100%;
   aspect-ratio: 1;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 10px;
   background: var(--bg-soft);
 }
 
 .thumbs figcaption {
   font-size: 14px;
+}
+
+.thumbs .private {
+  background: #fff8e8;
+  border-radius: 8px;
+  color: #7a5600;
+  font-size: 14px;
+  line-height: 1.35;
+  margin-top: 6px;
+  padding: 6px 8px;
 }
 
 .thumbs .link {

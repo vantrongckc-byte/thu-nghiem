@@ -294,8 +294,15 @@ function renderPhotos() {
         type: 'button', className: 'link danger', textContent: 'Bỏ ảnh',
         onclick: () => { photos.splice(i, 1); renderPhotos(); },
       }));
-    return el('figure', {}, el('img', { src: photo.url || photo.preview, alt: `Ảnh ${i + 1}` }), caption);
+    const warning = photo.shows?.length ? el('p', { className: 'private', textContent: `Lộ ${photo.shows.join(', ')}` }) : '';
+    return el('figure', {}, el('img', { src: photo.url || photo.preview, alt: `Ảnh ${i + 1}` }), warning, caption);
   }));
+}
+
+// Nhờ AI xem ảnh có lộ số IMEI, số sê-ri, số điện thoại không. AI không trả lời được thì bỏ qua, không chặn việc lưu.
+async function checkPrivate(photo) {
+  photo.shows = (await api('POST', '/images/check', photo.blob).catch(() => ({ shows: [] }))).shows;
+  if (photo.shows.length && photos.includes(photo)) renderPhotos();
 }
 
 async function shrink(file) {
@@ -362,8 +369,10 @@ async function addPhotos(files) {
       break;
     }
     try {
-      photos.push(await shrink(file));
+      const photo = await shrink(file);
+      photos.push(photo);
       renderPhotos();
+      photo.checking = checkPrivate(photo);
     } catch (error) {
       $('editor-error').textContent = error.message;
     }
@@ -386,6 +395,16 @@ $('editor').addEventListener('submit', async (event) => {
     return;
   }
   $('save').disabled = true;
+  $('save').textContent = 'Đang xem ảnh...';
+  await Promise.all(photos.map((photo) => photo.checking));
+  const exposed = photos.filter((photo) => photo.shows?.length && !photo.kept);
+  if (exposed.length) {
+    exposed.forEach((photo) => { photo.kept = true; });
+    $('editor-error').textContent = `Ảnh ${exposed.map((photo) => photos.indexOf(photo) + 1).join(', ')} đang lộ ${[...new Set(exposed.flatMap((photo) => photo.shows))].join(', ')}. Bạn bấm "Bỏ ảnh" ở ảnh đó. Muốn giữ thì bấm Lưu lần nữa.`;
+    $('save').disabled = false;
+    $('save').textContent = 'Lưu';
+    return;
+  }
   $('save').textContent = 'Đang lưu...';
   try {
     for (const [i, photo] of photos.entries()) {

@@ -32,6 +32,13 @@ Cuối bài luôn có một dòng hashtag (lệnh tự thêm): tên cửa hàng,
 
 Giọng viết: thân thiện như các bài cũ ("Shop em có cây... nè cả nhà mình"), xưng "em". Không bịa tình trạng, bảo hành, xuất xứ; không có thì bỏ và nhắc chủ cửa hàng. Máy có lỗi thì phải ghi lỗi. Chỉ cắt và gắn logo, không sửa ảnh làm máy trông đẹp hơn thật.
 
+### Tự rà trước khi gửi xem thử
+Chủ cửa hàng không muốn phải đi sửa lỗi sau mỗi lần đăng. Tự tìm và sửa hết, đừng đợi nhắc:
+- Mở từng ảnh `1.jpg`–`4.jpg`: thấy trọn máy, logo không che chi tiết quan trọng, có ảnh mặt sau và ảnh màn hình sáng nếu máy có.
+- Mọi ảnh trên trang của máy, kể cả ảnh không đăng: không lộ số IMEI, số sê-ri, số điện thoại. Có thì báo và xin gỡ.
+- Lời bài: không có dòng thừa lúc chép bài (ví dụ "Mẫu đăng nhanh"), không lặp số điện thoại, giá và tình trạng đúng với trang của máy.
+- Máy chủ cửa hàng tự đăng bằng nút: mở bài trên fanpage xem lại theo đúng các ý trên.
+
 ## 3. Cho xem thử
 Gửi `xem-thu.html` bằng SendUserFile, nói các thông tin còn thiếu và những nơi sẽ đăng (mục 4), hỏi có đăng không. **Luôn chờ chủ cửa hàng đồng ý cho đúng bài đó rồi mới đăng**, vì bài hiện công khai ngay.
 

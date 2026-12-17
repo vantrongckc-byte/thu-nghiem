@@ -13,7 +13,11 @@ export const fold = (text) => text.normalize('NFC').replace(/[^\0-\x7f]/g, (c) =
   return plain === 'đ' || plain === 'Đ' ? 'd' : plain;
 }).toLowerCase();
 
-const tidyLine = (line) => line
+// Dòng không phải thông tin máy: tiêu đề lẫn vào lúc chép bài ("Mẫu đăng nhanh", "Bài 2:") và cách liên hệ, vì trang đã có sẵn nút bấm
+const isNoise = (plain) => /^(?:mau|bai)(?: (?:dang|viet|tin|bai|so|nhanh|ngan|gon|ban hang|\d+))+\s*:?$/.test(plain)
+  || /(?<!\d)(?:0|\+?84)(?:[\s.-]?\d){9}(?!\d)|^(?:lien he|lh|inbox|ib|zalo|hotline|sdt|call)\b/.test(plain);
+
+const tidyLine = (line) => line.replace(/[\u200b-\u200d\u2060\ufeff]/g, '')
   .replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}️‍⃣]/gu, ' ')
   .replace(/^[\s•·●○◦■□★☆✓✔✗*+~>=–—-]+/, '').replace(/\s+/g, ' ').replace(/[\s.,;:|–—-]+$/, '').trim();
 // Viết hoa chữ đầu. Dòng viết TOÀN CHỮ HOA thì hạ xuống chữ thường cho dễ đọc, trừ các mã như VN/A, ID.
@@ -78,8 +82,8 @@ export function readPost(text) {
 
     if (price) {
       found.price ??= price;
-    } else if (/(?<!\d)0\d{2}[\s.]?\d{3}[\s.]?\d{3,4}(?!\d)|^(?:lien he|lh|inbox|ib|zalo|hotline|sdt)\b/.test(plain)) {
-      // Cách liên hệ đã có sẵn nút bấm trên trang
+    } else if (isNoise(plain)) {
+      // Bỏ qua
     } else if (value && !/\d{3}.*\d{3}/.test(plain)) {
       const rest = line.slice(value[0].length);
       const storage = plain.match(STORAGE);
@@ -185,7 +189,7 @@ export async function organize(env, post) {
   const real = (value) => typeof value === 'string' && value.trim() && realNumbers(value) && overlap(value, source) >= 0.5;
   const line = (key) => (real(ai[key]) ? capital(tidyLine(ai[key])) : rules[key]);
   const count = (key) => rules[key] ?? (Number.isInteger(ai[key]) && numbers.has(String(ai[key])) ? ai[key] : null);
-  const items = (key) => [...new Set((Array.isArray(ai[key]) ? ai[key] : []).filter(real).map((item) => capital(tidyLine(item))))];
+  const items = (key) => [...new Set((Array.isArray(ai[key]) ? ai[key] : []).filter(real).map((item) => capital(tidyLine(item))).filter((item) => !isNoise(fold(item))))];
 
   const name = typeof ai.name === 'string' && realNumbers(ai.name) ? tidyLine(ai.name) : '';
   const result = {

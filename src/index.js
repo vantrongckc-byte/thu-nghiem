@@ -11,6 +11,7 @@ import * as chat from './chat.js';
 import * as fanpage from './fanpage.js';
 import { organize } from './organize.js';
 import { fillProductPage, productPath, renderProducts, renderStrip } from './product-list.js';
+import { privateNumbers } from './photo-check.js';
 import * as prices from './prices.js';
 import * as stats from './stats.js';
 import * as store from './store.js';
@@ -53,10 +54,11 @@ async function api(request, env, path) {
   if (route === 'POST /organize') return Response.json(await organize(env, (await readJson(request)).text));
   if (route === 'GET /prices') return Response.json(await prices.read(env));
   if (route === 'PUT /prices') return Response.json(await prices.save(env, await readJson(request)));
-  if (route === 'POST /images') {
+  if (route === 'POST /images' || route === 'POST /images/check') {
     if (Number(request.headers.get('Content-Length')) > MAX_IMAGE_BYTES) return fail(413, 'Ảnh quá lớn (tối đa 8 MB).');
     const buffer = await request.arrayBuffer();
     if (buffer.byteLength > MAX_IMAGE_BYTES) return fail(413, 'Ảnh quá lớn (tối đa 8 MB).');
+    if (route.endsWith('check')) return Response.json({ shows: await privateNumbers(env, buffer) });
     return Response.json({ url: await store.saveImage(env, buffer) }, { status: 201 });
   }
 
