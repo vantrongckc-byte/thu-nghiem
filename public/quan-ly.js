@@ -241,7 +241,11 @@ $('push-on').addEventListener('click', async () => {
     $('push-text').textContent = 'Đã bật! Bấm “Gửi thử” để xem thông báo trông thế nào.';
   } catch (error) {
     if (error.status === 401) return show('login');
-    $('push-text').textContent = `Chưa bật được thông báo. ${error.message}`;
+    // Android báo "push service error" khi máy không nối được dịch vụ thông báo của Google
+    // (hay gặp ở Xiaomi, Oppo: dùng trình duyệt riêng của hãng, hoặc Chrome bị chặn chạy nền)
+    $('push-text').textContent = error.name === 'AbortError' || /push service/i.test(error.message)
+      ? 'Máy chưa nối được dịch vụ thông báo của Google. Bạn mở trang này bằng Chrome (không dùng trình duyệt của hãng), vào Cài đặt > Ứng dụng > Chrome bật “Tự khởi động” và để Pin ở “Không giới hạn”, cập nhật Dịch vụ Google Play, rồi bấm bật lại.'
+      : `Chưa bật được thông báo. ${error.message}`;
   } finally {
     $('push-on').disabled = false;
   }
