@@ -3510,6 +3510,11 @@ body:has(.model-nav) header {
   transform: scale(1.25);
 }
 
+/* Ảnh ngang thì cắt kín khung (public/dong-may.js gắn class này) */
+.model-photo .photo.fill img:not(.backdrop) {
+  object-fit: cover;
+}
+
 .model-page h2 {
   font-size: 40px;
   letter-spacing: -0.015em;
