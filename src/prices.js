@@ -89,7 +89,7 @@ export function renderPrices({ note, models }) {
             <div class="quote-pick">
               <h3 class="level"><span>2</span><b>Chọn phiên bản</b></h3>
               <div class="versions" role="group" aria-label="Chọn phiên bản"></div>
-              <p class="quote-note">Bảo hành 12 tháng, 1 đổi 1. ${esc(note ?? '')}</p>
+              <p class="quote-note">Giá đã gồm công thay và bảo hành 12 tháng, 1 đổi 1. ${esc(note ?? '')}</p>
             </div>
             <div class="quote-info" aria-live="polite">
               <div class="capacity">

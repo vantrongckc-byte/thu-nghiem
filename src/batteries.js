@@ -1,7 +1,7 @@
 // Pin Molithor cho từng đời iPhone, lấy từ trang sản phẩm trên molithor.vn ngày 16/12/2026.
 // capacity: dung lượng danh định, upTo: dung lượng thực tế cao nhất hãng ghi, original: pin gốc của máy (mAh).
 // energy, originalEnergy: năng lượng (Wh). voltage, limit: điện áp và giới hạn sạc (V).
-// price: có installed là giá cửa hàng, đã gồm công thay (chủ shop báo ngày 17/12/2026); không có là giá pin hãng đang bán, chưa gồm công.
+// price: giá thay pin tại cửa hàng, đã gồm công thay và bảo hành 12 tháng (chủ shop chốt ngày 17/12/2026).
 // Mục nào trang của hãng không ghi thì bỏ trống.
 // Pin gốc của dòng iPhone 16 lấy từ Wikipedia vì trang của hãng chưa ghi.
 const BATTERIES = [
@@ -13,15 +13,15 @@ const BATTERIES = [
   { name: 'iPhone 15 Pro', code: 'MLT-IP 15PRO-S', capacity: 3540, upTo: 3687, original: 3274, energy: 13.74, originalEnergy: 12.7, voltage: 3.879, limit: 4.48, cell: 'GS15', certified: true, diagnostic: true, price: 900_000 },
   { name: 'iPhone 15 Plus', code: 'MLT-IP 15PLUS-S', capacity: 4920, original: 4383, energy: 19.03, originalEnergy: 16.95, voltage: 3.867, limit: 4.48, cell: 'GS15', certified: true, diagnostic: true, price: 900_000 },
   { name: 'iPhone 15', code: 'MLT-IP 15-S', capacity: 3850, upTo: 3930, original: 3349, energy: 14.93, originalEnergy: 12.98, voltage: 3.876, limit: 4.48, cell: 'GS15', diagnostic: true, price: 800_000 },
-  { name: 'iPhone 14 Pro Max', code: 'MLT-IP 14PRO MAX-S', capacity: 4890, upTo: 5102, original: 4323, energy: 18.88, originalEnergy: 16.68, voltage: 3.86, limit: 4.47, cell: 'GS07', certified: true, diagnostic: true, price: 950_000, installed: true },
-  { name: 'iPhone 14 Pro', code: 'MLT-IP 14PRO-S', capacity: 3490, upTo: 3570, original: 3200, energy: 13.51, originalEnergy: 12.38, voltage: 3.87, limit: 4.47, cell: 'GS07', certified: true, diagnostic: true, price: 850_000, installed: true },
-  { name: 'iPhone 14 Plus', code: 'MLT-IP 14PLUS-S', capacity: 4770, upTo: 4910, original: 4325, energy: 18.42, originalEnergy: 16.68, voltage: 3.86, limit: 4.47, cell: 'GS07', certified: true, diagnostic: true, price: 850_000, installed: true },
-  { name: 'iPhone 14', code: 'MLT-IP 14-S', capacity: 3850, upTo: 3876, original: 3279, energy: 14.9, originalEnergy: 12.68, voltage: 3.87, limit: 4.47, cell: 'GS07', certified: true, diagnostic: true, price: 750_000, installed: true },
+  { name: 'iPhone 14 Pro Max', code: 'MLT-IP 14PRO MAX-S', capacity: 4890, upTo: 5102, original: 4323, energy: 18.88, originalEnergy: 16.68, voltage: 3.86, limit: 4.47, cell: 'GS07', certified: true, diagnostic: true, price: 950_000 },
+  { name: 'iPhone 14 Pro', code: 'MLT-IP 14PRO-S', capacity: 3490, upTo: 3570, original: 3200, energy: 13.51, originalEnergy: 12.38, voltage: 3.87, limit: 4.47, cell: 'GS07', certified: true, diagnostic: true, price: 850_000 },
+  { name: 'iPhone 14 Plus', code: 'MLT-IP 14PLUS-S', capacity: 4770, upTo: 4910, original: 4325, energy: 18.42, originalEnergy: 16.68, voltage: 3.86, limit: 4.47, cell: 'GS07', certified: true, diagnostic: true, price: 850_000 },
+  { name: 'iPhone 14', code: 'MLT-IP 14-S', capacity: 3850, upTo: 3876, original: 3279, energy: 14.9, originalEnergy: 12.68, voltage: 3.87, limit: 4.47, cell: 'GS07', certified: true, diagnostic: true, price: 750_000 },
   { name: 'iPhone 13 Pro Max', code: 'MLT-IP 13PRO MAX-S', capacity: 4930, upTo: 5123, original: 4352, energy: 18.99, originalEnergy: 16.75, voltage: 3.85, limit: 4.47, cell: 'GS07', certified: true, diagnostic: true, price: 850_000 },
   { name: 'iPhone 13 Pro', code: 'MLT-IP 13PRO-S', capacity: 3410, original: 3095, energy: 13.2, originalEnergy: 11.97, voltage: 3.87, limit: 4.47, cell: 'GS07', certified: true, diagnostic: true, price: 750_000 },
-  { name: 'iPhone 13', code: 'MLT-IP 13-S', capacity: 3740, original: 3227, energy: 14.37, originalEnergy: 12.41, voltage: 3.84, limit: 4.47, cell: 'GS07', certified: true, diagnostic: true, price: 700_000, installed: true },
-  { name: 'iPhone 13 mini', code: 'MLT 13MINI-S', capacity: 2520, original: 2438, energy: 9.78, originalEnergy: 9.34, voltage: 3.88, limit: 4.47, cell: 'GS07', certified: true, diagnostic: true, price: 550_000, installed: true },
-  { name: 'iPhone 12 Pro Max', code: 'MLT-IP 12PRO MAX-S', capacity: 4640, upTo: 4756, original: 3687, energy: 17.78, originalEnergy: 14.13, voltage: 3.83, limit: 4.45, cell: 'GS07', certified: true, diagnostic: true, price: 750_000, installed: true },
+  { name: 'iPhone 13', code: 'MLT-IP 13-S', capacity: 3740, original: 3227, energy: 14.37, originalEnergy: 12.41, voltage: 3.84, limit: 4.47, cell: 'GS07', certified: true, diagnostic: true, price: 700_000 },
+  { name: 'iPhone 13 mini', code: 'MLT 13MINI-S', capacity: 2520, original: 2438, energy: 9.78, originalEnergy: 9.34, voltage: 3.88, limit: 4.47, cell: 'GS07', certified: true, diagnostic: true, price: 550_000 },
+  { name: 'iPhone 12 Pro Max', code: 'MLT-IP 12PRO MAX-S', capacity: 4640, upTo: 4756, original: 3687, energy: 17.78, originalEnergy: 14.13, voltage: 3.83, limit: 4.45, cell: 'GS07', certified: true, diagnostic: true, price: 750_000 },
   { name: 'iPhone 12 Pro', code: 'MLT-IP 12/12PRO-S', capacity: 3320, upTo: 3415, original: 2815, energy: 12.62, originalEnergy: 10.78, voltage: 3.8, limit: 4.45, diagnostic: true, price: 650_000 },
   { name: 'iPhone 12', code: 'MLT-IP 12/12PRO-S', capacity: 3320, upTo: 3415, original: 2815, energy: 12.62, originalEnergy: 10.78, voltage: 3.8, limit: 4.45, diagnostic: true, price: 650_000 },
   { name: 'iPhone 11 Pro Max', code: 'MLT-IP 11PRO MAX-S', capacity: 4860, upTo: 5033, original: 3969, energy: 18.47, originalEnergy: 15.04, voltage: 3.8, limit: 4.35, cell: 'GS07', certified: true, price: 700_000 },
@@ -72,8 +72,5 @@ export function details(b) {
 // Dùng khi trong kho chưa có bảng giá nào được nhập
 export const startingPrices = {
   note: '',
-  models: BATTERIES.map(({ name, price, installed }) => ({
-    name,
-    pin: [{ label: '', price, note: installed ? 'Đã gồm công thay' : 'Chưa gồm công thay' }],
-  })),
+  models: BATTERIES.map(({ name, price }) => ({ name, pin: [{ label: '', price, note: 'Đã gồm công thay' }] })),
 };

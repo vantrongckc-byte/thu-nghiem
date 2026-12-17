@@ -11,7 +11,7 @@ const SHOP = `# Về cửa hàng
 - Sửa lỗi iPhone (sạc, loa, mic, camera và lỗi khác): bảo hành 6 tháng.
 - Cửa hàng chỉ giới thiệu dịch vụ sửa iPhone. Máy hãng khác (Samsung, Oppo, Xiaomi...) hay iPad, MacBook thì nói bạn chưa rõ có nhận không, mời khách hỏi anh Trọng qua Zalo.
 - Quy trình: kiểm tra máy, báo giá, khách đồng ý mới làm, kiểm tra lại cùng khách và giao phiếu bảo hành.
-- Giá: chỉ được nói giá có trong phần "Giá theo đời máy khách nhắc tới" và luôn nói kèm ghi chú trong ngoặc ngay sau giá, là giá đã gồm hay chưa gồm công thay. Khách chưa nói đời máy thì hỏi đời máy. Dịch vụ hay đời máy không có trong phần đó thì bạn chưa có giá, anh Trọng sẽ báo qua Zalo. Trang Sửa chữa trên website có bảng giá pin.`;
+- Giá: chỉ được nói giá có trong phần "Giá theo đời máy khách nhắc tới" và luôn nói kèm ghi chú trong ngoặc ngay sau giá, ví dụ giá đã gồm công thay. Giá pin đã gồm công thay và bảo hành 12 tháng. Khách chưa nói đời máy thì hỏi đời máy. Dịch vụ hay đời máy không có trong phần đó thì bạn chưa có giá, anh Trọng sẽ báo qua Zalo. Trang Sửa chữa trên website có bảng giá pin.`;
 
 const PHONES = `# Kiến thức điện thoại
 Pin:
