@@ -173,6 +173,7 @@ function renderProduct(p, others, link) {
             ${chatButtons(askAbout(p, link))}
             <a class="btn btn-soft" href="tel:0933309192">Gọi ngay</a>
             </div>
+            ${guideOf(p) ? `<a class="go guide-link" href="${guideOf(p)}">Tìm hiểu thêm về dòng ${esc(p.name)}</a>` : ''}
             <form class="callback">
               <label for="so-goi-lai">Hoặc để lại số, shop gọi lại cho bạn</label>
               <div class="callback-row">
@@ -191,6 +192,31 @@ function renderProduct(p, others, link) {
       </div>
     </div>
 ${renderStrip(others, 'Máy khác đang bán', 'others')}`;
+}
+
+// Trang tìm hiểu riêng của từng dòng máy (views/iphone-air.html). Máy nào thuộc dòng đó thì trang máy có link sang.
+const GUIDES = [[/^iphone air\b/i, '/iphone-air']];
+const guideOf = (p) => GUIDES.find(([pattern]) => pattern.test(p.name))?.[1];
+
+// Ghép ảnh, giá thấp nhất và các máy đang bán của một dòng vào trang tìm hiểu dòng máy đó
+export function fillModelPage(page, model, products, origin) {
+  const mine = products.filter((p) => p.name.toLowerCase().startsWith(model.toLowerCase()));
+  const available = mine.filter((p) => !p.sold);
+  const priced = available.filter((p) => p.price !== null);
+  const photo = [...available, ...mine].find((p) => p.images.length);
+  const from = priced.length ? `<p class="model-price">Máy tại shop từ <b>${price(priced.reduce((a, b) => (b.price < a.price ? b : a)))}</b></p>` : '<p class="model-price">Nhắn Zalo để shop tìm máy cho bạn</p>';
+  const hero = photo ? `<a class="model-photo" href="${productPath(photo)}">${framed(photo.images[0], `${photo.name} tại Happyphone`, false)}</a>` : '';
+  const stock = available.length
+    ? `<ul class="products">${available.map((p) => `
+          <li>${card(p, 'h3')}</li>`).join('')}
+        </ul>`
+    : `<div class="empty"><p>Hiện shop chưa có sẵn ${esc(model)}. Bạn nhắn Zalo hoặc Facebook để shop tìm máy cho bạn nhé.</p>
+          <div class="actions contact-actions">${chatButtons(`Chào shop, mình đang tìm ${model}. Shop tìm giúp mình máy nhé.`)}</div></div>`;
+  return page
+    .replace('<!-- GIA_TU -->', () => from)
+    .replace('<!-- ANH_MAY -->', () => hero)
+    .replace('<!-- MAY_DANG_BAN -->', () => stock)
+    .replace('{{ANH_CHIA_SE}}', () => esc(origin + (photo?.images[0] ?? '/images/icon.png')));
 }
 
 // Ghép vào khung trang. Phần đầu trang có ảnh và giá để khi gửi link qua Zalo, Facebook sẽ hiện ảnh máy.

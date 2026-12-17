@@ -80,7 +80,7 @@ $('logout').addEventListener('click', async () => {
 /* ---------- Thống kê ---------- */
 
 const LABELS = {
-  pages: ['Trang được xem', { '/': 'Giới thiệu', '/sua-chua': 'Sửa chữa', '/san-pham': 'Sản phẩm', '/san-pham/': 'Chi tiết từng máy' }],
+  pages: ['Trang được xem', { '/': 'Giới thiệu', '/sua-chua': 'Sửa chữa', '/san-pham': 'Sản phẩm', '/san-pham/': 'Chi tiết từng máy', '/iphone-air': 'Tìm hiểu iPhone Air' }],
   clicks: ['Bấm nút liên hệ', { zalo: 'Zalo', facebook: 'Facebook', call: 'Gọi điện' }],
   sources: ['Khách đến từ', { facebook: 'Facebook', zalo: 'Zalo', google: 'Google', direct: 'Vào thẳng', other: 'Trang khác' }],
   devices: ['Thiết bị', { phone: 'Điện thoại', computer: 'Máy tính' }],
@@ -121,7 +121,7 @@ document.querySelectorAll('[data-range]').forEach((button) => button.addEventLis
 
 /* ---------- Khách để lại số và lượt bấm liên hệ ---------- */
 
-const PAGE_NAMES = { '/': 'Trang chủ', '/sua-chua': 'Sửa chữa', '/san-pham': 'Danh sách máy', '/san-pham/': 'Trang máy' };
+const PAGE_NAMES = { '/': 'Trang chủ', '/sua-chua': 'Sửa chữa', '/san-pham': 'Danh sách máy', '/san-pham/': 'Trang máy', '/iphone-air': 'Tìm hiểu iPhone Air' };
 const CHANNEL_NAMES = { zalo: 'Zalo', facebook: 'Facebook', call: 'Gọi điện' };
 const TITLE = document.title;
 const SHORT = 5; // số dòng đã gọi hiện sẵn

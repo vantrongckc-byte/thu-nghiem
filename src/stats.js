@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import { isLoggedIn } from './auth.js';
 import { shop } from './shop.js';
 
-const PAGES = ['/', '/sua-chua', '/san-pham', '/san-pham/']; // '/san-pham/' gộp trang chi tiết của mọi máy
+const PAGES = ['/', '/sua-chua', '/san-pham', '/san-pham/', '/iphone-air']; // '/san-pham/' gộp trang chi tiết của mọi máy
 const CHANNELS = ['zalo', 'facebook', 'call'];
 export const BOTS = /bot|crawl|spider|slurp|preview|externalhit|headless|lighthouse|curl|wget|python/i;
 

@@ -6,6 +6,7 @@ import privacyPage from '../views/quyen-rieng-tu.html';
 import productsPage from '../views/san-pham.html';
 import repairPage from '../views/sua-chua.html';
 import homePage from '../views/trang-chu.html';
+import airPage from '../views/iphone-air.html';
 import * as auth from './auth.js';
 import * as chat from './chat.js';
 import * as fanpage from './fanpage.js';
@@ -13,7 +14,7 @@ import * as leads from './leads.js';
 import * as push from './push.js';
 import * as reactions from './reactions.js';
 import { organize } from './organize.js';
-import { fillProductPage, productPath, renderProducts, renderStrip } from './product-list.js';
+import { fillModelPage, fillProductPage, productPath, renderProducts, renderStrip } from './product-list.js';
 import { privateNumbers } from './photo-check.js';
 import * as prices from './prices.js';
 import * as stats from './stats.js';
@@ -159,6 +160,13 @@ async function handle(request, env, ctx) {
     // Máy đã bị xoá khỏi trang quản lý: đưa khách về danh sách
     if (!product) return Response.redirect(new URL('/san-pham', url).href, 302);
     return html(fillProductPage(productPage, { ...product, posted: posts.has(id) }, products, url.origin));
+  }
+  if (path === '/iphone-air') {
+    const products = await listWithReactions(env).catch((error) => {
+      console.error(error);
+      return [];
+    });
+    return html(fillModelPage(airPage, 'iPhone Air', products, url.origin));
   }
   if (path === '/quyen-rieng-tu') return html(privacyPage);
   if (path.startsWith('/api/')) return api(request, env, path.slice('/api'.length), ctx);
