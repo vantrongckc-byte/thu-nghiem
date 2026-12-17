@@ -695,45 +695,81 @@ section h2 {
   margin-top: 14px;
 }
 
-/* Khung mời xem kênh TikTok, bấm chỗ nào cũng mở */
+/* Video TikTok: chữ và nút bên trái, video dọc bên phải. Điện thoại thì xếp chữ, video, nút. */
 .videos {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 16px;
-  border-radius: 18px;
+  grid-template-columns: 1fr 270px;
+  grid-template-rows: 1fr auto auto 1fr;
+  gap: 0 48px;
+  border-radius: 26px;
   background: var(--bg-soft);
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.4;
-  padding: 20px 26px 20px 20px;
-  transition: box-shadow 0.3s;
+  padding: 26px 26px 26px 48px;
 }
 
-.videos strong {
-  display: block;
-  color: var(--text);
-  font-size: 21px;
-  font-weight: 600;
-  line-height: 1.3;
+.videos-text {
+  grid-row: 2;
+}
+
+.videos h2 {
+  max-width: 480px;
+  margin-bottom: 10px;
+}
+
+.videos p {
+  max-width: 440px;
+  color: var(--muted);
+}
+
+.videos .btn {
+  grid-row: 3;
+  justify-self: start;
+  margin-top: 24px;
+}
+
+.videos-frame {
+  grid-area: 1 / 2 / -1 / 2;
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 9 / 16;
+  border-radius: 18px;
+  background: #000;
+  overflow: hidden;
+}
+
+.videos-frame a {
+  color: #fff;
+}
+
+.videos-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 @media (max-width: 760px) {
   .videos {
-    gap: 12px;
-    font-size: 14px;
-    padding: 16px;
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    gap: 16px;
+    border-radius: 18px;
+    padding: 18px 16px 16px;
   }
-  .videos img {
-    width: 48px;
-    height: 48px;
+  .videos > * {
+    grid-area: auto;
   }
-  .videos strong {
-    font-size: 17px;
+  .videos h2 {
+    margin-bottom: 6px;
+  }
+  .videos-frame {
+    width: min(100%, 270px);
+    justify-self: center;
   }
   .videos .btn {
-    grid-column: 1 / -1;
-    text-align: center;
+    justify-self: stretch;
+    margin-top: 0;
   }
 }
 
@@ -2668,7 +2704,6 @@ summary {
     color: var(--accent);
   }
   .certificates a:hover,
-  .videos:hover,
   .batteries li:hover,
   .phone:hover,
   .faq details:hover {
