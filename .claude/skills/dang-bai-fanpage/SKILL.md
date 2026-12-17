@@ -20,9 +20,10 @@ Lấy các máy "còn hàng" và "CHƯA ĐĂNG". Máy đăng bằng nút trong t
 ## 2. Soạn bài và ảnh
 `node .claude/skills/dang-bai-fanpage/lam-bai.mjs tao <mã máy> <thư mục trong scratchpad>`
 
-Xem ảnh gốc và `xem-thu.png`, rồi chạy lại với tuỳ chọn cho đẹp:
+Xem từng ảnh gốc và từng ảnh `1.jpg`–`4.jpg` (`xem-thu.png` không đủ dài để thấy hết ảnh), rồi chạy lại với tuỳ chọn cho đẹp:
 - `--anh 1,2,5,3`: chọn tối đa 4 ảnh, theo thứ tự. Ảnh đầu nên thấy trọn cả máy, không mất đầu hay đuôi: ảnh ngang thành ảnh lớn ở trên, ảnh vuông hoặc đứng thì 4 ảnh xếp 2 hàng 2 cột. Không chọn ảnh lộ số sê-ri hay IMEI. Tránh hai ảnh gần giống nhau.
-- `--lech 50,62,72,65`: phần trăm ngang để máy nằm giữa khung, không bị cắt mất cụm camera.
+- **Ảnh luôn giữ trọn, không cắt**: phần trống là nền mờ lấy từ chính ảnh đó. Chủ cửa hàng đã hai lần phàn nàn ảnh bị cắt mất máy, nên đây là mặc định.
+- `--lech -,62,-,65`: chỉ dùng khi muốn cắt sát một ảnh mà máy vẫn còn đủ đỉnh, đuôi và hai cạnh. Số là phần trăm giữ lại (0 = trái hoặc trên, 100 = phải hoặc dưới), dấu `-` là giữ trọn ảnh. Cắt xong phải mở từng ảnh `1.jpg`–`4.jpg` ra nhìn, thấy máy chạm mép thì trả về `-`.
 - `--goc`: góc đặt logo. Mặc định là dưới bên phải (`br`), đúng ý chủ cửa hàng. Chỉ đổi góc cho ảnh nào logo che mất chi tiết quan trọng của máy, ví dụ `--goc br,br,bl,br` (t/b = trên/dưới, l/r = trái/phải).
 - `--mo "..."`: câu mở đầu, viết riêng cho từng máy, đừng lặp câu của bài trước.
 - `--them "RAM 12GB;Chip ..."`: chỉ thêm điều đọc được rõ trong ảnh của máy.

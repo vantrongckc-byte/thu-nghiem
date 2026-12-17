@@ -525,9 +525,8 @@ label,
   display: none;
 }
 
-#fb-crop label {
-  margin: 0;
-  white-space: nowrap;
+#fb-shift[hidden] {
+  display: none;
 }
 
 .admin #fb-shift {

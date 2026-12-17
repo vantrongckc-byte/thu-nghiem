@@ -1185,16 +1185,37 @@ section h2 {
   outline-offset: -3px;
 }
 
-.photos img {
+/* Ảnh máy hiện trọn trong khung vuông, phần trống là nền mờ lấy từ chính ảnh đó */
+.photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.photo .backdrop {
+  object-fit: cover;
+  filter: blur(18px);
+  transform: scale(1.2);
+}
+
+.photos > * {
   flex: 0 0 100%;
   width: 100%;
   min-width: 0;
   aspect-ratio: 1;
-  object-fit: cover;
   scroll-snap-align: start;
 }
 
-.photos img.no-photo {
+.photos .no-photo {
   object-fit: contain;
   padding: 32px;
 }
@@ -1218,7 +1239,8 @@ section h2 {
   left: 12px;
 }
 
-.sold img {
+.sold .photo,
+.sold img:not(.photo img) {
   filter: grayscale(1);
   opacity: 0.55;
 }
@@ -1515,17 +1537,25 @@ section h2 {
   overflow: hidden;
 }
 
-.phone img {
+.phone .no-photo {
   display: block;
   width: 100%;
   aspect-ratio: 1;
-  object-fit: cover;
   background: var(--bg-soft);
-}
-
-.phone img.no-photo {
   object-fit: contain;
   padding: 24px;
+}
+
+/* Trong thẻ nhỏ, ảnh quá rộng hoặc quá dài (hơn 4:3) được bớt nhẹ hai đầu nền để máy không bị bé */
+.phone .photo img:not(.backdrop) {
+  width: auto;
+  height: auto;
+  min-width: 75%;
+  min-height: 75%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+  object-fit: cover;
 }
 
 .phone-name {
@@ -2457,7 +2487,7 @@ summary {
 .repairs svg,
 .certificates img,
 .batteries img,
-.thumb img,
+.thumb > :first-child,
 .menu a::after {
   transition: transform var(--smooth);
 }
@@ -2589,7 +2619,7 @@ summary {
     transform: scale(1.02);
   }
   .batteries li:hover img,
-  .phone:hover img {
+  .phone:hover .thumb > :first-child {
     transform: scale(1.05);
   }
 }

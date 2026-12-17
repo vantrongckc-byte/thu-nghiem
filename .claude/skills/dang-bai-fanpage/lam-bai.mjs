@@ -1,6 +1,6 @@
 // Soạn bài fanpage từ một máy đang bán trên website: lời bài đăng, ảnh đã cắt và gắn logo, trang xem thử.
 //   node lam-bai.mjs danh-sach
-//   node lam-bai.mjs tao <mã máy> <thư mục ra> [--mo "câu mở đầu"] [--them "RAM 12GB;Chip ..."] [--anh 1,2,5,3] [--lech 41,62,72,65] [--goc br,br,bl,tr]
+//   node lam-bai.mjs tao <mã máy> <thư mục ra> [--mo "câu mở đầu"] [--them "RAM 12GB;Chip ..."] [--anh 1,2,5,3] [--lech -,62,-,65] [--goc br,br,bl,tr]
 //   node lam-bai.mjs da-dang <mã máy> <tên máy>
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -89,11 +89,14 @@ async function makePhotos(p, dir, { order, shift, corner }) {
     const wide = i === 0 && chosen.length !== 2 && ratioOf(bytes, dir) >= 1.25;
     const [w, h] = wide ? [1620, 1080] : [1080, 1080];
     const [v, side] = corner?.[i] ?? 'br';
+    const crop = shift?.[i] && shift[i] !== '-' ? Number(shift[i]) : null; // không ghi thì giữ trọn ảnh trên nền mờ
     const size = wide ? 300 : 290;
     const png = join(dir, `${i + 1}.png`);
-    shot(`<!DOCTYPE html><style>*{margin:0}body{width:${w}px;height:${h}px;overflow:hidden;background:url(${src}) ${shift?.[i] ?? 50}% 50%/cover}
+    shot(`<!DOCTYPE html><style>*{margin:0}body{width:${w}px;height:${h}px;overflow:hidden;background:#888}
+      i{position:absolute;inset:0;background:url(${src}) 50% 50%/cover;${crop === null ? 'inset:-80px;filter:blur(40px)' : `background-position:${crop}% ${crop}%`}}
+      ${crop === null ? `u{position:absolute;inset:0;background:url(${src}) 50% 50%/contain no-repeat}` : 'u{display:none}'}
       div{position:absolute;${v === 'b' ? 'bottom' : 'top'}:40px;${side === 'r' ? 'right' : 'left'}:40px;background:#fffffff0;border-radius:18px;padding:18px 24px;box-shadow:0 6px 22px #0004}
-      img{display:block;width:${size}px}</style><div><img src="${logo}"></div>`, png, w, h, dir);
+      img{display:block;width:${size}px}</style><i></i><u></u><div><img src="${logo}"></div>`, png, w, h, dir);
     const jpg = join(dir, `${i + 1}.jpg`);
     execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '90', png, '--out', jpg], { stdio: 'ignore' });
     rmSync(png);
@@ -135,7 +138,7 @@ if (command === 'danh-sach') {
   mkdirSync(dir, { recursive: true });
   const post = writePost(toProduct(p), p.url, { opening: option('mo'), extra: (option('them') ?? '').split(';').map((x) => x.trim()).filter(Boolean) });
   writeFileSync(join(dir, 'bai-dang.txt'), post);
-  const files = await makePhotos(p, dir, { order: option('anh')?.split(',').map(Number), shift: option('lech')?.split(',').map(Number), corner: option('goc')?.split(',') });
+  const files = await makePhotos(p, dir, { order: option('anh')?.split(',').map(Number), shift: option('lech')?.split(','), corner: option('goc')?.split(',') });
   preview(post, files, dir);
   rmSync(join(dir, '_chrome'), { recursive: true, force: true });
   const lack = ['Dung lượng', 'Màu', 'Xuất xứ', 'Ngoại hình', 'Pin', 'Bảo hành'].filter((k) => !p.specs[k]);

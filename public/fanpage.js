@@ -6,7 +6,7 @@ const MAX_PHOTOS = 4;
 const view = $('fanpage');
 
 let product = null;
-let photos = []; // [{ image, shift, canvas }] mọi ảnh của máy, `shift` là phần ảnh được giữ lại, từ 0 đến 100
+let photos = []; // [{ image, zoom, shift, canvas }] mọi ảnh của máy. `zoom`: cắt sát thay vì giữ trọn ảnh, `shift`: phần được giữ lại khi cắt, từ 0 đến 100
 let chosen = []; // các ảnh sẽ đăng, theo thứ tự
 let focused = null; // ảnh đang canh
 let connected = false;
@@ -32,16 +32,41 @@ function cropOf({ image }, wide) {
   return w / h > ratio ? { w: h * ratio, h, free: w - h * ratio, axis: 'x' } : { w, h: w / ratio, free: h - w / ratio, axis: 'y' };
 }
 
+// Nền mờ lấy từ chính tấm ảnh: thu thật nhỏ rồi phóng dần lên. Không dùng context.filter vì iPhone chưa hỗ trợ.
+function drawBackdrop(context, image, crop) {
+  const { width, height } = context.canvas;
+  let from = document.createElement('canvas');
+  from.width = 12;
+  from.height = Math.round(12 * height / width);
+  from.getContext('2d').drawImage(image, crop.axis === 'x' ? crop.free / 2 : 0, crop.axis === 'y' ? crop.free / 2 : 0, crop.w, crop.h, 0, 0, from.width, from.height);
+  while (from.width * 2 < width) {
+    const to = document.createElement('canvas');
+    to.width = from.width * 2;
+    to.height = from.height * 2;
+    to.getContext('2d').drawImage(from, 0, 0, to.width, to.height);
+    from = to;
+  }
+  context.drawImage(from, 0, 0, width, height);
+}
+
 async function draw(photo, index) {
   const wide = isWide(index);
-  const { canvas, image, shift } = photo;
+  const { canvas, image, zoom, shift } = photo;
   const mark = await logo;
   canvas.width = wide ? 1620 : 1080;
   canvas.height = 1080;
   const context = canvas.getContext('2d');
   const crop = cropOf(photo, wide);
-  const start = crop.free * shift / 100;
-  context.drawImage(image, crop.axis === 'x' ? start : 0, crop.axis === 'y' ? start : 0, crop.w, crop.h, 0, 0, canvas.width, canvas.height);
+  if (zoom) {
+    const start = crop.free * shift / 100;
+    context.drawImage(image, crop.axis === 'x' ? start : 0, crop.axis === 'y' ? start : 0, crop.w, crop.h, 0, 0, canvas.width, canvas.height);
+  } else {
+    // Mặc định giữ trọn ảnh để không bao giờ mất một phần máy
+    drawBackdrop(context, image, crop);
+    const scale = Math.min(canvas.width / image.naturalWidth, canvas.height / image.naturalHeight);
+    const [w, h] = [image.naturalWidth * scale, image.naturalHeight * scale];
+    context.drawImage(image, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+  }
 
   // Logo trong khung trắng ở góc dưới bên phải
   const width = 300;
@@ -75,7 +100,9 @@ function renderPhotos() {
 
   const index = chosen.indexOf(focused);
   $('fb-crop').hidden = !focused || cropOf(focused, isWide(index)).free < 2;
-  $('fb-crop-label').textContent = `Canh ảnh ${index + 1}`;
+  $('fb-zoom').textContent = focused?.zoom ? `Giữ trọn ảnh ${index + 1}` : `Cắt sát ảnh ${index + 1}`;
+  $('fb-shift').hidden = !focused?.zoom;
+  $('fb-shift').setAttribute('aria-label', `Canh ảnh ${index + 1}`);
   if (focused) $('fb-shift').value = focused.shift;
 
   $('fb-choices').hidden = photos.length < 2;
@@ -95,6 +122,11 @@ function toggle(photo) {
   else return setError(`Tối đa ${MAX_PHOTOS} ảnh. Bạn chạm vào một ảnh đã chọn để bỏ ra trước.`);
   renderPhotos();
 }
+
+$('fb-zoom').addEventListener('click', () => {
+  focused.zoom = !focused.zoom;
+  renderPhotos();
+});
 
 $('fb-shift').addEventListener('input', () => {
   focused.shift = Number($('fb-shift').value);
@@ -140,7 +172,7 @@ async function open(item) {
     const [status, ...images] = await Promise.all([api('GET', '/fanpage'), ...item.images.map(loadImage)]);
     if (product !== item) return;
     connected = status.connected;
-    photos = images.map((image) => ({ image, shift: 50, canvas: document.createElement('canvas') }));
+    photos = images.map((image) => ({ image, zoom: false, shift: 50, canvas: document.createElement('canvas') }));
     chosen = photos.slice(0, MAX_PHOTOS);
     renderPhotos();
     renderState();

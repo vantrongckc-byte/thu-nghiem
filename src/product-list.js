@@ -14,9 +14,12 @@ export function productPath(p) {
   return `/san-pham/${name ? `${name}-` : ''}${p.id}`;
 }
 
+// Ảnh luôn hiện trọn trong khung vuông để không mất một phần máy, phần trống là nền mờ lấy từ chính ảnh đó
+const framed = (url, alt, lazy) => `<span class="photo">${['class="backdrop" alt=""', `alt="${esc(alt)}"`].map((rest) => `<img src="${esc(url)}" ${rest}${lazy ? ' loading="lazy"' : ''}>`).join('')}</span>`;
+
 // Thẻ gọn: ảnh, tên, dung lượng, màu, giá. Bấm vào để mở trang của máy.
 const card = (p, heading) => `<a class="phone${p.sold ? ' sold' : ''}" href="${productPath(p)}">
-            <span class="thumb"><img src="${esc(p.images[0] ?? '/images/iphone-back.svg')}"${p.images.length ? '' : ' class="no-photo"'} alt="" loading="lazy">${p.sold ? '<b class="sold-tag">Đã bán</b>' : ''}</span>
+            <span class="thumb">${p.images.length ? framed(p.images[0], '', true) : '<img class="no-photo" src="/images/iphone-back.svg" alt="">'}${p.sold ? '<b class="sold-tag">Đã bán</b>' : ''}</span>
             <${heading} class="phone-name">${esc(p.name)}</${heading}>
             <p>${[p.storage, p.color].filter(Boolean).map(esc).join(' · ')}</p>
             <strong>${price(p)}</strong>
@@ -64,7 +67,7 @@ export function renderStrip(products, title = 'Máy đang bán', className = 'no
 function gallery(p) {
   if (!p.images.length) return '<div class="photos"><img class="no-photo" src="/images/iphone-back.svg" alt="Chưa có ảnh"></div>';
   const many = p.images.length > 1;
-  const photos = p.images.map((url, i) => `<img src="${esc(url)}" alt="${esc(p.name)} – ảnh ${i + 1}"${i ? ' loading="lazy"' : ''}>`).join('');
+  const photos = p.images.map((url, i) => framed(url, `${p.name} – ảnh ${i + 1}`, i > 0)).join('');
   return `<div class="photos-wrap">
               <div class="photos"${many ? ` tabindex="0" role="group" aria-label="Ảnh ${esc(p.name)}, vuốt ngang để xem thêm"` : ''}>${photos}</div>
               ${many ? `<span class="photo-count">1/${p.images.length}</span>` : ''}
