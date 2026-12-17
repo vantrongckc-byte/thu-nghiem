@@ -879,3 +879,7 @@ label,
     padding: 0 11px;
   }
 }
+
+.rows .info .reacted {
+  font-size: 14px;
+}

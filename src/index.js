@@ -11,6 +11,7 @@ import * as chat from './chat.js';
 import * as fanpage from './fanpage.js';
 import * as leads from './leads.js';
 import * as push from './push.js';
+import * as reactions from './reactions.js';
 import { organize } from './organize.js';
 import { fillProductPage, productPath, renderProducts, renderStrip } from './product-list.js';
 import { privateNumbers } from './photo-check.js';
@@ -32,6 +33,18 @@ const html = (body, status = 200) => new Response(body, {
 });
 const fail = (status, error) => Response.json({ error }, { status });
 
+// Gắn số cảm xúc vào từng máy để hiện trên thẻ máy và trang máy. Đọc không được thì máy vẫn hiện, chỉ thiếu số cảm xúc.
+async function listWithReactions(env) {
+  const [products, counts] = await Promise.all([
+    store.list(env),
+    reactions.counts(env).catch((error) => {
+      console.error(error);
+      return new Map();
+    }),
+  ]);
+  return products.map((p) => ({ ...p, reactions: counts.get(p.id) ?? {} }));
+}
+
 async function readJson(request) {
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== 'object') throw new store.InvalidProduct('Dữ liệu gửi lên không hợp lệ.');
@@ -43,6 +56,7 @@ async function api(request, env, path, ctx) {
   if (route === 'POST /hit') return stats.record(request, env);
   if (route === 'POST /chat') return chat.reply(request, env);
   if (route === 'POST /goi-lai') return leads.add(request, env, ctx);
+  if (route === 'POST /cam-xuc') return reactions.react(request, env);
   if (route === 'POST /login') return auth.login(request, env, await readJson(request));
   if (route === 'POST /logout') return auth.logout(request);
   if (!auth.isLoggedIn(request, env)) return fail(401, 'Bạn cần đăng nhập lại.');
@@ -60,7 +74,7 @@ async function api(request, env, path, ctx) {
     return (await leads.mark(env, Number(lead), (await readJson(request)).done)) ? Response.json({ ok: true }) : fail(404, 'Không tìm thấy số này.');
   }
   if (route === 'GET /products') {
-    const [products, posts] = await Promise.all([store.list(env), store.posts(env)]);
+    const [products, posts] = await Promise.all([listWithReactions(env), store.posts(env)]);
     return Response.json(products.map((p) => ({ ...p, path: productPath(p), posted: posts.get(p.id) ?? null })));
   }
   if (route === 'POST /products') {
@@ -117,7 +131,7 @@ async function handle(request, env, ctx) {
   if (path === '/') {
     // Kho sản phẩm có trục trặc thì trang giới thiệu vẫn phải mở được, chỉ thiếu dải máy đang bán
     const [products, trust] = await Promise.all([
-      store.list(env).catch((error) => {
+      listWithReactions(env).catch((error) => {
         console.error(error);
         return [];
       }),
@@ -133,13 +147,13 @@ async function handle(request, env, ctx) {
     return html(repairPage.replace('<!-- BANG_GIA -->', () => prices.renderPrices(list)));
   }
   if (path === '/san-pham') {
-    const products = await store.list(env);
+    const products = await listWithReactions(env);
     return html(productsPage.replace('<!-- DANH_SACH_SAN_PHAM -->', () => renderProducts(products)));
   }
   if (path.startsWith('/san-pham/')) {
     const id = path.match(/([a-f0-9]{12})$/)?.[1];
     // Không đọc được danh sách đã đăng fanpage thì khách vẫn phải xem được máy
-    const [products, posts] = await Promise.all([store.list(env), store.posts(env).catch(() => new Map())]);
+    const [products, posts] = await Promise.all([listWithReactions(env), store.posts(env).catch(() => new Map())]);
     const product = products.find((p) => p.id === id);
     // Máy đã bị xoá khỏi trang quản lý: đưa khách về danh sách
     if (!product) return Response.redirect(new URL('/san-pham', url).href, 302);

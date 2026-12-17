@@ -1,4 +1,6 @@
 // Tạo HTML cho danh sách máy (/san-pham), trang từng máy (/san-pham/ten-may-ma) và dải máy ở trang chủ
+import { KINDS } from './reactions.js';
+
 const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (value) => String(value).replace(/[&<>"']/g, (c) => escapes[c]);
 
@@ -29,12 +31,29 @@ export function productPath(p) {
 // Ảnh luôn hiện trọn trong khung vuông để không mất một phần máy, phần trống là nền mờ lấy từ chính ảnh đó
 const framed = (url, alt, lazy) => `<span class="photo">${['class="backdrop" alt=""', `alt="${esc(alt)}"`].map((rest) => `<img src="${esc(url)}" ${rest}${lazy ? ' loading="lazy"' : ''}>`).join('')}</span>`;
 
+// Tổng số cảm xúc kèm 2 biểu tượng được thả nhiều nhất, giống dòng cảm xúc dưới bài Facebook
+function reactSummary(counts = {}) {
+  const top = KINDS.filter(([key]) => counts[key] > 0).sort((a, b) => counts[b[0]] - counts[a[0]]);
+  const total = top.reduce((sum, [key]) => sum + counts[key], 0);
+  if (!total) return '';
+  return `<span class="reacts" aria-label="${total} cảm xúc"><span aria-hidden="true">${top.slice(0, 2).map(([, icon]) => icon).join('')}</span> ${total}</span>`;
+}
+
+// Hàng nút cảm xúc ở trang máy (public/cam-xuc.js). Khách bấm để thả, bấm lại để bỏ.
+const reactionBar = (counts = {}) => `<div class="reactions">
+              <p id="cam-xuc-hoi">Bạn thấy máy này thế nào?</p>
+              <div class="reaction-list" role="group" aria-labelledby="cam-xuc-hoi">${KINDS.map(([key, icon, name]) => `
+                <button type="button" data-kind="${key}" aria-pressed="false" title="${name}" aria-label="${name}"><span aria-hidden="true">${icon}</span><b>${counts[key] || ''}</b></button>`).join('')}
+              </div>
+              <p class="reaction-note" role="status"></p>
+            </div>`;
+
 // Thẻ gọn: ảnh, tên, dung lượng, màu, giá. Bấm vào để mở trang của máy.
 const card = (p, heading) => `<a class="phone${p.sold ? ' sold' : ''}" href="${productPath(p)}">
             <span class="thumb">${p.images.length ? framed(p.images[0], '', true) : '<img class="no-photo" src="/images/iphone-back.svg" alt="">'}${p.sold ? '<b class="sold-tag">Đã bán</b>' : ''}</span>
             <${heading} class="phone-name">${esc(p.name)}</${heading}>
             <p>${[p.storage, p.color].filter(Boolean).map(esc).join(' · ')}</p>
-            <strong>${price(p)}</strong>
+            <span class="price-line"><strong>${price(p)}</strong>${reactSummary(p.reactions)}</span>
           </a>`;
 
 export function renderProducts(products) {
@@ -113,6 +132,7 @@ function renderProduct(p, others, link) {
         <article class="detail" data-id="${esc(p.id)}"${p.posted ? ' data-fanpage' : ''}>
           <div class="detail-photos${p.sold ? ' sold' : ''}">
             ${gallery(p)}
+            ${reactionBar(p.reactions)}
           </div>
           <div class="detail-info">
             <h1>${esc(p.name)}</h1>

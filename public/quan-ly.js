@@ -341,6 +341,15 @@ function fanpageButton(product) {
   return [el('button', { type: 'button', className: 'link to-fanpage', textContent, onclick: () => openFanpage(product) })];
 }
 
+// Cảm xúc khách thả cho máy (src/reactions.js), cái nhiều nhất lên trước
+const REACTIONS = { thich: '👍', yeu: '❤️', thuong: '🥰', haha: '😆', wow: '😮' };
+function reactionNote(product) {
+  const list = Object.entries(product.reactions ?? {}).filter(([kind, n]) => REACTIONS[kind] && n > 0).sort((a, b) => b[1] - a[1]);
+  if (!list.length) return [];
+  const total = list.reduce((sum, [, n]) => sum + n, 0);
+  return [el('span', { className: 'reacted', textContent: `${list.map(([kind, n]) => `${REACTIONS[kind]} ${n}`).join('  ')} · ${total} cảm xúc` })];
+}
+
 function row(product) {
   const status = el('div', { className: 'status' }, statusButton(product, false), statusButton(product, true));
   status.setAttribute('role', 'group');
@@ -351,6 +360,7 @@ function row(product) {
       el('a', { href: product.path, target: '_blank', title: 'Xem trang của máy này' }, el('strong', { textContent: product.name })),
       el('span', { textContent: [product.storage, product.color, formatPrice(product.price)].filter(Boolean).join(' · ') }),
       ...lackNote(product),
+      ...reactionNote(product),
       ...fanpageButton(product)),
     el('div', { className: 'row-actions' },
       status,

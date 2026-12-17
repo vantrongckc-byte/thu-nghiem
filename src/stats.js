@@ -7,7 +7,7 @@ import { shop } from './shop.js';
 
 const PAGES = ['/', '/sua-chua', '/san-pham', '/san-pham/']; // '/san-pham/' gộp trang chi tiết của mọi máy
 const CHANNELS = ['zalo', 'facebook', 'call'];
-const BOTS = /bot|crawl|spider|slurp|preview|externalhit|headless|lighthouse|curl|wget|python/i;
+export const BOTS = /bot|crawl|spider|slurp|preview|externalhit|headless|lighthouse|curl|wget|python/i;
 
 // Ngày theo giờ Việt Nam, lùi lại `ago` ngày
 export const dayVN = (ago = 0) => new Date(Date.now() + 7 * 3600e3 - ago * 86400e3).toISOString().slice(0, 10);

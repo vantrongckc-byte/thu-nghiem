@@ -1,5 +1,6 @@
 // Kho dữ liệu của cửa hàng: danh sách sản phẩm, bảng giá sửa chữa, số lần đăng nhập sai, số lượt truy cập,
-// số câu đã hỏi trợ lý AI trong ngày (không lưu nội dung), số điện thoại khách để lại và nhật ký bấm nút liên hệ.
+// số câu đã hỏi trợ lý AI trong ngày (không lưu nội dung), số điện thoại khách để lại, nhật ký bấm nút liên hệ
+// và cảm xúc khách thả cho từng máy.
 // Chạy bằng Durable Object (SQLite) của Cloudflare, dữ liệu luôn mới nhất ở mọi nơi.
 import { DurableObject } from 'cloudflare:workers';
 
@@ -28,6 +29,10 @@ export class Shop extends DurableObject {
     this.sql.exec('CREATE TABLE IF NOT EXISTS clicks (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, channel TEXT NOT NULL, page TEXT NOT NULL, what TEXT NOT NULL, product TEXT NOT NULL)');
     // Máy của chủ cửa hàng đã bật thông báo (src/push.js)
     this.sql.exec('CREATE TABLE IF NOT EXISTS push_devices (endpoint TEXT PRIMARY KEY, data TEXT NOT NULL, at TEXT NOT NULL)');
+    // Cảm xúc khách thả cho từng máy. `reactor` là mã ngẫu nhiên trình duyệt của khách tự tạo, không phải thông tin cá nhân.
+    this.sql.exec('CREATE TABLE IF NOT EXISTS reactions (product TEXT, reactor TEXT, kind TEXT NOT NULL, at TEXT NOT NULL, PRIMARY KEY (product, reactor)) WITHOUT ROWID');
+    // Số lần bấm cảm xúc trong ngày của từng khách (mã ẩn danh trong ngày), chống bấm phá
+    this.sql.exec('CREATE TABLE IF NOT EXISTS reaction_days (day TEXT, visitor TEXT, count INTEGER NOT NULL, PRIMARY KEY (day, visitor)) WITHOUT ROWID');
     this.sql.exec("CREATE TABLE IF NOT EXISTS posts (id TEXT PRIMARY KEY, busy INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL DEFAULT '', url TEXT NOT NULL DEFAULT '')");
   }
 
@@ -51,6 +56,7 @@ export class Shop extends DurableObject {
   remove(id) {
     this.sql.exec('DELETE FROM products WHERE id = ?', id);
     this.sql.exec('DELETE FROM posts WHERE id = ?', id);
+    this.sql.exec('DELETE FROM reactions WHERE product = ?', id);
   }
 
   readSetting(key) {
@@ -185,6 +191,31 @@ export class Shop extends DurableObject {
 
   clicks() {
     return this.sql.exec('SELECT at, channel, page, what, product FROM clicks ORDER BY id DESC LIMIT 100').toArray();
+  }
+
+  // Thả, đổi hoặc bỏ (kind rỗng) cảm xúc cho một máy. Trả về số cảm xúc mới của máy đó,
+  // null nếu không có máy này, false nếu khách này hoặc cả website đã bấm quá nhiều trong ngày.
+  react({ day, visitor, product, reactor, kind }, maxVisitor, maxTotal) {
+    if (!this.find(product)) return null;
+    this.sql.exec('DELETE FROM reaction_days WHERE day < ?', day);
+    const { total } = this.sql.exec('SELECT COALESCE(SUM(count), 0) AS total FROM reaction_days').one();
+    const mine = this.sql.exec('SELECT count FROM reaction_days WHERE day = ? AND visitor = ?', day, visitor).toArray()[0]?.count ?? 0;
+    if (mine >= maxVisitor || total >= maxTotal) return false;
+    this.sql.exec(
+      'INSERT INTO reaction_days (day, visitor, count) VALUES (?, ?, 1) ON CONFLICT (day, visitor) DO UPDATE SET count = count + 1',
+      day, visitor,
+    );
+    if (kind) {
+      this.sql.exec('INSERT OR REPLACE INTO reactions (product, reactor, kind, at) VALUES (?, ?, ?, ?)', product, reactor, kind, new Date().toISOString());
+    } else {
+      this.sql.exec('DELETE FROM reactions WHERE product = ? AND reactor = ?', product, reactor);
+    }
+    return Object.fromEntries(this.sql.exec('SELECT kind, COUNT(*) AS n FROM reactions WHERE product = ? GROUP BY kind', product).toArray().map((r) => [r.kind, r.n]));
+  }
+
+  // Số cảm xúc của mọi máy: [{ product, kind, n }]
+  reactions() {
+    return this.sql.exec('SELECT product, kind, COUNT(*) AS n FROM reactions GROUP BY product, kind').toArray();
   }
 
   readSpecs(name) {

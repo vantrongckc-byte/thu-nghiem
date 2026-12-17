@@ -224,6 +224,101 @@ nav {
   margin: 0;
 }
 
+/* Nút cảm xúc ở trang máy (public/cam-xuc.js) */
+.reactions {
+  margin-top: 14px;
+}
+
+.reactions > p:first-child {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.reaction-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reaction-list button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 52px;
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 0 12px;
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.15s;
+}
+
+.reaction-list button span {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.reaction-list b:empty {
+  display: none;
+}
+
+.reaction-list button:hover {
+  background: var(--bg-soft);
+}
+
+.reaction-list button:active {
+  transform: scale(1.12);
+}
+
+.reaction-list button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: #e8f1fc;
+  color: var(--accent);
+}
+
+.reaction-note {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.reaction-note:empty {
+  display: none;
+}
+
+/* Tổng cảm xúc trên thẻ máy */
+.price-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reacts {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .reaction-list {
+    gap: 6px;
+  }
+  .reaction-list button {
+    flex: 1;
+    min-width: 0;
+    padding: 0 6px;
+  }
+}
+
 /* Ô để lại số, shop gọi lại (public/goi-lai.js) */
 .callback {
   margin-top: 20px;
@@ -444,6 +539,9 @@ nav {
   .zalo-top svg,
   .zalo-demo b {
     animation: none !important;
+  }
+  .reaction-list button:active {
+    transform: none;
   }
 }
 
