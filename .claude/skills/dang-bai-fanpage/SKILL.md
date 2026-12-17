@@ -84,10 +84,7 @@ Mỗi dòng máy shop bán đều có trang tìm hiểu riêng (như `/iphone-ai
 1. Xem `GUIDES` trong `src/guides.js`. Tên máy khớp `match` của một mục là đã có trang, bỏ qua bước này.
 2. Tra thông số đúng đời máy trên trang thông số của hãng và Wikipedia (bản thường và bản Pro, bản 4G và 5G là các máy khác nhau). Thông số nào chưa có nguồn thì không ghi. Thông tin riêng của từng máy (bảo hành, phụ kiện kèm, tình trạng) không đưa vào trang dòng máy.
 3. Thêm một mục vào `GUIDES`, theo cách viết của các mục sẵn có: 6 ô nổi bật, thiết kế kèm thanh so sánh (ưu tiên so với máy shop đang bán), 2 phần như camera và hiệu năng, "Cần biết trước khi mua" ghi thật các điểm yếu, hỏi đáp. `match` phải chặt để bản Pro không khớp nhầm bản thường. Thêm tên trang vào `LABELS.pages` và `PAGE_NAMES` trong `public/quan-ly.js`.
-4. Ảnh đầu trang: chọn ảnh máy của shop thấy rõ máy, rồi tách nền và giữ bàn tay (chủ cửa hàng đã chốt cách này):
-   `swiftc -O .claude/skills/dang-bai-fanpage/tach-nen.swift -o <thư mục tạm>/tach-nen` một lần, rồi `<thư mục tạm>/tach-nen <ảnh gốc> public/images/dong-may/<tên trang>.jpg`.
-   Xem kết quả: mép tay không lem, màu máy giống ảnh gốc. Lem thì thử ảnh khác của máy đó. Ghi `photo: [đường dẫn, rộng, cao]` vào mục trong `GUIDES`. Không tách nền ảnh trong trang từng máy, các ảnh đó giữ nguyên.
-5. Thử trên máy tính và cỡ điện thoại, rồi commit và đưa lên web như các bản sửa khác. Báo chủ cửa hàng link trang mới.
+4. Thử trên máy tính và cỡ điện thoại, rồi commit và đưa lên web như các bản sửa khác. Báo chủ cửa hàng link trang mới.
 
 ## Luôn nhớ
 - Nút nhắn Facebook trên website vẫn về trang cá nhân, không đổi sang fanpage.

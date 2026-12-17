@@ -196,16 +196,13 @@ ${renderStrip(others, 'Máy khác đang bán', 'others')}`;
 }
 
 // Ghép ảnh, giá thấp nhất và các máy đang bán của một dòng vào trang tìm hiểu dòng máy đó (src/guides.js)
-export function fillModelPage(page, { model, match, photo: cutout }, products, origin) {
+export function fillModelPage(page, { model, match }, products, origin) {
   const mine = products.filter((p) => match.test(p.name.trim()));
   const available = mine.filter((p) => !p.sold);
   const priced = available.filter((p) => p.price !== null);
   const photo = [...available, ...mine].find((p) => p.images.length);
   const from = priced.length ? `<p class="model-price">Máy tại shop từ <b>${price(priced.reduce((a, b) => (b.price < a.price ? b : a)))}</b></p>` : '<p class="model-price">Nhắn Zalo để shop tìm máy cho bạn</p>';
-  // Có ảnh tách nền thì đặt máy trên nền trắng như trang của hãng, không thì dùng ảnh máy đang bán
-  const hero = cutout
-    ? `<img class="model-cutout" src="${cutout[0]}" width="${cutout[1]}" height="${cutout[2]}" alt="${esc(model)} tại Happyphone">`
-    : photo ? `<a class="model-photo" href="${productPath(photo)}">${framed(photo.images[0], `${photo.name} tại Happyphone`, false)}</a>` : '';
+  const hero = photo ? `<a class="model-photo" href="${productPath(photo)}">${framed(photo.images[0], `${photo.name} tại Happyphone`, false)}</a>` : '';
   const stock = available.length
     ? `<ul class="products">${available.map((p) => `
           <li>${card(p, 'h3')}</li>`).join('')}
