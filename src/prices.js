@@ -74,13 +74,13 @@ function card(model, services) {
 export function renderPrices({ note, models }) {
   if (!models.length) {
     return `
-        <h2>Giá thay pin Molithor</h2>
+        <h2 class="brand-title"><img src="/images/molithor-logo.webp" width="120" height="120" alt="">Giá thay pin Molithor</h2>
         <p>Bạn nhắn Zalo đời máy đang dùng để mình báo giá nhé.</p>`;
   }
   // Phần này dành cho thay pin, dịch vụ khác có phần riêng trong trang
   const services = SERVICES.filter((s) => s.id === 'pin');
   return `
-        <h2>Giá thay pin Molithor</h2>
+        <h2 class="brand-title"><img src="/images/molithor-logo.webp" width="120" height="120" alt="">Giá thay pin Molithor</h2>
         <div class="picker" data-first="${FIRST_SHOWN}" hidden>
           <h3 class="level"><span>1</span>Chọn dòng máy</h3>
           <div class="series" role="group" aria-label="Chọn dòng iPhone"></div>

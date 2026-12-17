@@ -15,6 +15,7 @@ window.quoteMaker = (() => {
   let chosen = { group: '', model: '' };
   let picture = null; // { blob, name, text }
   let logo = null;
+  let brand = null; // logo pin Molithor (public/images/molithor-logo.webp, lấy từ molithor.vn)
 
   const money = (n) => `${n.toLocaleString('vi-VN')}đ`;
   const percent = (m) => `${((m.capacity / m.original - 1) * 100).toLocaleString('vi-VN', { maximumFractionDigits: 1 })}%`;
@@ -116,20 +117,24 @@ window.quoteMaker = (() => {
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, W, canvas.height);
     if (logo) ctx.drawImage(logo, PAD, 64, 360, (360 * logo.naturalHeight) / logo.naturalWidth);
+    if (brand) ctx.drawImage(brand, W - PAD - 132, 40, 132, 132);
 
     ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = COLORS.muted;
-    ctx.font = `500 28px ${FONT}`;
-    ctx.textAlign = 'right';
-    ctx.fillText(`Ngày ${new Date().toLocaleDateString('vi-VN')}`, W - PAD, 104);
-    ctx.textAlign = 'left';
 
     ctx.fillStyle = COLORS.text;
     ctx.font = `700 68px ${FONT}`;
     ctx.fillText('Giá thay pin Molithor', PAD, 214);
     ctx.fillStyle = COLORS.accent;
-    fit(ctx, title, 700, 42, W - PAD * 2);
+    ctx.font = `500 28px ${FONT}`;
+    const date = `Ngày ${new Date().toLocaleDateString('vi-VN')}`;
+    const dateW = ctx.measureText(date).width;
+    fit(ctx, title, 700, 42, W - PAD * 2 - dateW - 24);
     ctx.fillText(title, PAD, 272);
+    ctx.fillStyle = COLORS.muted;
+    ctx.font = `500 28px ${FONT}`;
+    ctx.textAlign = 'right';
+    ctx.fillText(date, W - PAD, 272);
+    ctx.textAlign = 'left';
 
     let y = top;
     for (const m of models) {
@@ -275,6 +280,14 @@ window.quoteMaker = (() => {
   $('quote-share').addEventListener('click', sendImage);
   $('quote-text').addEventListener('click', copyText);
 
+  // Ảnh không tải được thì vẫn vẽ báo giá, chỉ thiếu logo
+  const loadImage = (src) => new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+
   async function load() {
     try {
       const res = await fetch('/api/bao-gia');
@@ -285,12 +298,8 @@ window.quoteMaker = (() => {
       await Promise.all([
         document.fonts?.load(`700 40px ${FONT}`, 'Giá thay pin ắ'),
         document.fonts?.load(`500 40px ${FONT}`, 'Giá thay pin ắ'),
-        new Promise((resolve) => {
-          const img = new Image();
-          img.onload = () => resolve((logo = img));
-          img.onerror = () => resolve(null);
-          img.src = '/images/logo.png';
-        }),
+        loadImage('/images/logo.png').then((img) => { logo = img; }),
+        loadImage('/images/molithor-logo.webp').then((img) => { brand = img; }),
       ]);
       $('quote-error').textContent = '';
       renderChips();
