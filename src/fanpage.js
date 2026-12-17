@@ -11,9 +11,6 @@ const TOKEN = 'fanpage-token';
 const MAX_PHOTOS = 4;
 const MAX_PHOTO_BYTES = 4 * 1024 * 1024;
 const BUSY_MS = 2 * 60 * 1000;
-const FOLLOWERS = 'fanpage-followers';
-const REFRESH_MS = 6 * 60 * 60 * 1000;
-export const LAST_SEEN = 901; // số người theo dõi xem trên fanpage ngày 17/12/2026, dùng khi chưa hỏi được Facebook
 
 const today = () => new Date().toISOString();
 
@@ -55,23 +52,6 @@ async function explain(env, error) {
 
 export async function status(env) {
   return { connected: Boolean(await shop(env).readSetting(TOKEN)) };
-}
-
-// Số người theo dõi fanpage. Trả lời ngay bằng số đã lưu, cứ vài giờ thì hỏi lại Facebook sau khi trang đã gửi cho khách.
-export async function followers(env, later) {
-  const db = shop(env);
-  const saved = JSON.parse(await db.readSetting(FOLLOWERS) ?? 'null') ?? { count: LAST_SEEN, at: 0 };
-  if (Date.now() - saved.at > REFRESH_MS) {
-    later((async () => {
-      const save = (count) => db.saveSetting(FOLLOWERS, JSON.stringify({ count, at: Date.now() }));
-      await save(saved.count); // ghi giờ trước để các khách vào cùng lúc không hỏi Facebook nhiều lần
-      const token = await db.readSetting(TOKEN);
-      if (!token) return;
-      const { followers_count: count } = await call(env, token, `${PAGE}?fields=followers_count`);
-      if (Number.isInteger(count) && count > 0) await save(count);
-    })().catch((error) => console.error('Chưa lấy được số người theo dõi:', error.message)));
-  }
-  return saved.count;
 }
 
 // Nhận mã người dùng đã gia hạn, đổi thành mã của riêng fanpage. Mã này không có ngày hết hạn.

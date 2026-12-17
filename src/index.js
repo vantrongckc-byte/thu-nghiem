@@ -85,7 +85,7 @@ async function api(request, env, path) {
   return fail(404, 'Không có chức năng này.');
 }
 
-async function handle(request, env, later) {
+async function handle(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
 
@@ -107,7 +107,7 @@ async function handle(request, env, later) {
         console.error(error);
         return [];
       }),
-      renderTrust(env, later),
+      renderTrust(env),
     ]);
     return html(homePage.replace('<!-- CON_SO -->', () => trust).replace('<!-- MAY_DANG_BAN -->\n', () => renderStrip(products)));
   }
@@ -138,9 +138,9 @@ async function handle(request, env, later) {
 }
 
 export default {
-  async fetch(request, env, context) {
+  async fetch(request, env) {
     try {
-      return await handle(request, env, (task) => context.waitUntil(task));
+      return await handle(request, env);
     } catch (error) {
       if (error instanceof store.InvalidProduct) return fail(400, error.message);
       console.error(error);
