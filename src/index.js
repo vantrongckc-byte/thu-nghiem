@@ -15,6 +15,7 @@ import { privateNumbers } from './photo-check.js';
 import * as prices from './prices.js';
 import * as stats from './stats.js';
 import * as store from './store.js';
+import { renderTrust } from './trust.js';
 
 export { Shop } from './shop.js';
 
@@ -84,7 +85,7 @@ async function api(request, env, path) {
   return fail(404, 'Không có chức năng này.');
 }
 
-async function handle(request, env) {
+async function handle(request, env, later) {
   const url = new URL(request.url);
   const path = url.pathname;
 
@@ -101,11 +102,14 @@ async function handle(request, env) {
   }
   if (path === '/') {
     // Kho sản phẩm có trục trặc thì trang giới thiệu vẫn phải mở được, chỉ thiếu dải máy đang bán
-    const products = await store.list(env).catch((error) => {
-      console.error(error);
-      return [];
-    });
-    return html(homePage.replace('<!-- MAY_DANG_BAN -->\n', () => renderStrip(products)));
+    const [products, trust] = await Promise.all([
+      store.list(env).catch((error) => {
+        console.error(error);
+        return [];
+      }),
+      renderTrust(env, later),
+    ]);
+    return html(homePage.replace('<!-- CON_SO -->', () => trust).replace('<!-- MAY_DANG_BAN -->\n', () => renderStrip(products)));
   }
   if (path === '/sua-chua') {
     const list = await prices.read(env).catch((error) => {
@@ -134,9 +138,9 @@ async function handle(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, context) {
     try {
-      return await handle(request, env);
+      return await handle(request, env, (task) => context.waitUntil(task));
     } catch (error) {
       if (error instanceof store.InvalidProduct) return fail(400, error.message);
       console.error(error);

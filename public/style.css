@@ -1994,8 +1994,9 @@ footer {
 /* Màn mở đầu trang giới thiệu. Ảnh cao đúng bằng phần chữ: mép trên ngang đầu chữ tiêu đề, mép dưới ngang đáy nút. */
 .opening {
   --title: 76px;
+  --photo: 440px;
   display: grid;
-  grid-template-columns: 1fr 440px;
+  grid-template-columns: 1fr var(--photo);
   gap: 32px 40px;
   padding-top: 72px;
   padding-bottom: 72px;
@@ -2047,25 +2048,40 @@ footer {
   margin-top: 20px;
 }
 
-/* Ba lý do để khách yên tâm */
+/* Bốn con số để khách yên tâm. Hai cột đầu nằm dưới phần chữ, cột thứ ba thẳng với mép trái ảnh.
+   Cỡ chữ và khoảng cách theo tỉ lệ vàng: 15, 24, 39 và 16, 26. */
 .trust {
   order: 2;
   grid-column: 1 / -1;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr repeat(2, calc(var(--photo) / 2));
   border-top: 1px solid var(--border);
-  padding-top: 24px;
+  padding-top: 26px;
   color: var(--muted);
   font-size: 15px;
   line-height: 1.4;
 }
 
+.trust a {
+  display: block;
+  color: inherit;
+}
+
 .trust strong {
   display: block;
   color: var(--text);
-  font-size: 19px;
+  font-size: 39px;
   font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+  transition: color 0.3s;
+}
+
+.trust small {
+  font-size: 24px;
+  letter-spacing: -0.02em;
 }
 
 .about .container {
@@ -2139,16 +2155,18 @@ footer {
   }
   .trust {
     display: grid;
-    grid-template-columns: repeat(3, auto);
-    justify-content: space-between;
-    gap: 12px;
-    border-top: 0;
-    padding-top: 0;
-    margin-top: 18px;
-    font-size: 12px;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 10px;
+    padding-top: 16px;
+    margin-top: 16px;
+    font-size: 13px;
   }
   .trust strong {
-    font-size: 15px;
+    font-size: 26px;
+    margin-bottom: 2px;
+  }
+  .trust small {
+    font-size: 16px;
   }
   .about .container {
     grid-template-columns: 1fr;
@@ -2180,8 +2198,18 @@ footer {
   }
   .opening {
     --title: min(76px, 7.2vw);
-    grid-template-columns: minmax(0, 1fr) clamp(280px, 56vw - 140px, 440px);
+    --photo: clamp(280px, 56vw - 140px, 440px);
+    grid-template-columns: minmax(0, 1fr) var(--photo);
     gap: 28px;
+  }
+  .trust {
+    font-size: 13px;
+  }
+  .trust strong {
+    font-size: 32px;
+  }
+  .trust small {
+    font-size: 20px;
   }
   .hero .actions {
     flex-wrap: nowrap;
@@ -2553,6 +2581,9 @@ summary {
   }
   .go:hover::after {
     --slide: 4px;
+  }
+  .trust a:hover strong {
+    color: var(--accent);
   }
 
   .filters button:not([aria-pressed="true"]):hover {

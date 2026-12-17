@@ -137,6 +137,11 @@ export class Shop extends DurableObject {
     this.sql.exec('DELETE FROM specs WHERE name NOT IN (SELECT name FROM specs ORDER BY at DESC LIMIT 500)');
   }
 
+  // Tổng lượt xem website từ ngày bắt đầu đếm
+  views() {
+    return this.sql.exec("SELECT COALESCE(SUM(count), 0) AS total FROM stats WHERE kind = 'page'").one().total;
+  }
+
   totals(since) {
     return this.sql.exec('SELECT kind, key, SUM(count) AS total FROM stats WHERE day >= ? GROUP BY kind, key', since).toArray();
   }
