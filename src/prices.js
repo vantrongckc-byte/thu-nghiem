@@ -160,7 +160,7 @@ export function renderScreens() {
             <div class="quote-pick">
               <h3 class="level"><span>2</span><b>Chọn phiên bản</b></h3>
               <div class="versions" role="group" aria-label="Chọn phiên bản"></div>
-              <p class="quote-note">Giá đã gồm công thay. ${screenData.WARRANTY}.</p>
+              <p class="quote-note">Giá trọn gói đã gồm công thay, không phát sinh thêm. ${screenData.WARRANTY}.</p>
             </div>
             <div class="quote-info" aria-live="polite">
               <div class="screen-facts">
@@ -168,7 +168,8 @@ export function renderScreens() {
                 <ul>
                   <li>OLED phôi dẻo, viền mỏng gần như màn zin</li>
                   <li class="screen-smooth"></li>
-                  <li>Bảo hành cảm ứng 12 tháng</li>
+                  <li>Bảo hành cảm ứng 12 tháng, lỗi 1 đổi 1</li>
+                  <li>Thay khoảng 30 phút, kiểm tra máy miễn phí</li>
                 </ul>
               </div>
               <div class="quote-chat">

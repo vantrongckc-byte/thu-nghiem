@@ -1341,6 +1341,27 @@ section h2 {
   }
 }
 
+/* 4 cam kết dưới khung so sánh màn hình, dùng kiểu số lớn như phần Vì sao chọn pin Molithor */
+.numbers.screen-promises {
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 40px;
+}
+
+.screen-promises b {
+  font-size: 32px;
+}
+
+@media (max-width: 760px) {
+  .numbers.screen-promises {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 18px;
+    margin-top: 28px;
+  }
+  .screen-promises b {
+    font-size: 26px;
+  }
+}
+
 /* Danh sách đầy đủ của bảng màn hình không có ảnh: chừa khoảng trên cho thẻ */
 .batteries.screens li {
   padding-top: 14px;
