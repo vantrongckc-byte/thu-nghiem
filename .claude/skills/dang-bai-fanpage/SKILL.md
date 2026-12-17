@@ -30,7 +30,14 @@ Xem từng ảnh gốc và từng ảnh `1.jpg`–`4.jpg` (`xem-thu.png` không 
 
 Cuối bài luôn có một dòng hashtag (lệnh tự thêm): tên cửa hàng, đời máy, hãng, khu vực. Giữ khoảng 5–7 cái.
 
-Giọng viết: thân thiện như các bài cũ ("Shop em có cây... nè cả nhà mình"), xưng "em". Không bịa tình trạng, bảo hành, xuất xứ; không có thì bỏ và nhắc chủ cửa hàng. Máy có lỗi thì phải ghi lỗi. Chỉ cắt và gắn logo, không sửa ảnh làm máy trông đẹp hơn thật.
+Kiểu bài (chủ cửa hàng chọn ngày 17/12/2026, học từ fanpage TrueSmart): câu mở đầu nói với người mua, thông tin chính viết thành vài câu ngắn, chỉ quà tặng, bảo hành, giá có biểu tượng, cuối bài mời bình luận hoặc nhắn Zalo và ghi giờ mở cửa. Mẫu nằm trong `public/bai-dang.js`.
+- `--mo`: luôn viết câu riêng cho máy, nói điều người mua được hưởng, ngắn như "Đen. Kín đáo. Đủ sang." hay "Mỏng nhẹ nhất trong các đời iPhone, cầm cả ngày không mỏi tay". Chỉ nói điều đúng với đời máy hoặc đọc được trên trang của máy.
+- Vẫn ghi giá rõ, không giấu giá như TrueSmart.
+- Chưa ghi "mở máy kiểm tra trước khi nhận", "1 đổi 1 trong X ngày", "trả góp" khi chủ cửa hàng chưa xác nhận các chính sách này.
+
+Giọng viết thân thiện, xưng "em". Không bịa tình trạng, bảo hành, xuất xứ; không có thì bỏ và nhắc chủ cửa hàng. Máy có lỗi thì phải ghi lỗi. Chỉ cắt và gắn logo, không sửa ảnh làm máy trông đẹp hơn thật.
+
+Ảnh đẹp nhất khi chủ cửa hàng chụp cả 4 ảnh cùng một lúc, cùng chỗ, ánh sáng tự nhiên, cầm máy trên tay, nền phía sau đơn giản: mặt lưng, màn hình đang sáng, cạnh bên, máy kèm hộp. Ảnh của máy khác ánh sáng hoặc lộn xộn thì nhắc chủ cửa hàng chụp lại theo cách này.
 
 ### Tự rà trước khi gửi xem thử
 Chủ cửa hàng không muốn phải đi sửa lỗi sau mỗi lần đăng. Tự tìm và sửa hết, đừng đợi nhắc:
