@@ -50,6 +50,7 @@ async function loadList() {
     show('list-view');
     loadStats();
     loadLeads();
+    checkPush().catch((error) => pushState(`Chưa kiểm tra được thông báo. ${error.message}`));
   } catch (error) {
     if (error.status === 401) return show('login');
     show('list-view');
@@ -189,6 +190,85 @@ async function loadLeads() {
 }
 
 $('leads-reload').addEventListener('click', loadLeads);
+// Quay lại trang (vd. mở từ màn hình chính) thì xem ngay có khách mới không
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && !$('list-view').hidden) loadLeads();
+});
+
+/* ---------- Thông báo về điện thoại khi có khách để lại số (public/sw-quan-ly.js, src/push.js) ---------- */
+
+const iphone = /iPhone|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const fromB64url = (text) => {
+  const plain = text.replace(/-/g, '+').replace(/_/g, '/');
+  return Uint8Array.from(atob(plain + '='.repeat((4 - (plain.length % 4)) % 4)), (c) => c.charCodeAt(0));
+};
+
+function pushState(text, buttons = []) {
+  $('push').hidden = false;
+  $('push-text').textContent = text;
+  for (const id of ['push-on', 'push-test', 'push-off']) $(id).hidden = !buttons.includes(id);
+}
+
+async function pushRegistration() {
+  return navigator.serviceWorker.register('/sw-quan-ly.js', { scope: '/quan-ly' });
+}
+
+async function checkPush() {
+  if (!canPush) {
+    return pushState(iphone && !standalone
+      ? 'Muốn iPhone báo khi có khách: mở trang này bằng Safari, bấm nút Chia sẻ rồi chọn “Thêm vào MH chính”. Sau đó mở Happyphone từ màn hình chính, đăng nhập và bật thông báo ở đây.'
+      : 'Trình duyệt này chưa nhận được thông báo. Bạn mở trang quản lý bằng Chrome hoặc Safari nhé.');
+  }
+  if (Notification.permission === 'denied') return pushState('Máy này đang chặn thông báo của trang. Bạn vào Cài đặt, mục Thông báo, cho phép Happyphone rồi tải lại trang nhé.');
+  const subscription = await (await pushRegistration()).pushManager.getSubscription();
+  if (!subscription) return pushState('Bật để máy này báo ngay khi có khách để lại số, kể cả khi đã đóng trang.', ['push-on']);
+  // Gửi lại cho chắc máy chủ vẫn nhớ máy này
+  api('POST', '/push', { subscription: subscription.toJSON() }).catch(() => {});
+  pushState('Máy này sẽ báo khi có khách để lại số.', ['push-test', 'push-off']);
+}
+
+$('push-on').addEventListener('click', async () => {
+  $('push-on').disabled = true;
+  try {
+    if (await Notification.requestPermission() !== 'granted') return checkPush();
+    const [{ key }, registration] = await Promise.all([api('GET', '/push'), pushRegistration()]);
+    await navigator.serviceWorker.ready;
+    const subscription = await registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: fromB64url(key) });
+    await api('POST', '/push', { subscription: subscription.toJSON() });
+    await checkPush();
+    $('push-text').textContent = 'Đã bật! Bấm “Gửi thử” để xem thông báo trông thế nào.';
+  } catch (error) {
+    if (error.status === 401) return show('login');
+    $('push-text').textContent = `Chưa bật được thông báo. ${error.message}`;
+  } finally {
+    $('push-on').disabled = false;
+  }
+});
+
+$('push-test').addEventListener('click', async () => {
+  try {
+    const { sent } = await api('POST', '/push/test');
+    $('push-text').textContent = sent ? 'Đã gửi thử, vài giây nữa máy sẽ hiện thông báo.' : 'Chưa gửi được. Bạn tắt rồi bật lại thông báo nhé.';
+  } catch (error) {
+    if (error.status === 401) return show('login');
+    $('push-text').textContent = error.message;
+  }
+});
+
+$('push-off').addEventListener('click', async () => {
+  const subscription = await (await pushRegistration()).pushManager.getSubscription();
+  if (subscription) {
+    await api('DELETE', '/push', { endpoint: subscription.endpoint }).catch(() => {});
+    await subscription.unsubscribe();
+  }
+  checkPush();
+});
+
+navigator.serviceWorker?.addEventListener('message', (event) => {
+  if (event.data === 'tai-lai') loadLeads();
+});
 // Để trang mở thì cứ mỗi phút tự xem có khách mới không
 setInterval(() => {
   if (!$('list-view').hidden && document.visibilityState === 'visible') loadLeads();

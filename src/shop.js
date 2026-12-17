@@ -26,6 +26,8 @@ export class Shop extends DurableObject {
     this.sql.exec("CREATE TABLE IF NOT EXISTS leads (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, day TEXT NOT NULL, visitor TEXT NOT NULL, phone TEXT NOT NULL, need TEXT NOT NULL, link TEXT NOT NULL DEFAULT '', done INTEGER NOT NULL DEFAULT 0)");
     // Từng lượt bấm Zalo, Facebook, gọi điện: giờ bấm, kênh và khách đang xem gì. Không có thông tin người bấm.
     this.sql.exec('CREATE TABLE IF NOT EXISTS clicks (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, channel TEXT NOT NULL, page TEXT NOT NULL, what TEXT NOT NULL, product TEXT NOT NULL)');
+    // Máy của chủ cửa hàng đã bật thông báo (src/push.js)
+    this.sql.exec('CREATE TABLE IF NOT EXISTS push_devices (endpoint TEXT PRIMARY KEY, data TEXT NOT NULL, at TEXT NOT NULL)');
     this.sql.exec("CREATE TABLE IF NOT EXISTS posts (id TEXT PRIMARY KEY, busy INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL DEFAULT '', url TEXT NOT NULL DEFAULT '')");
   }
 
@@ -57,6 +59,25 @@ export class Shop extends DurableObject {
 
   saveSetting(key, value) {
     this.sql.exec('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', key, value);
+  }
+
+  // Lưu nếu chưa có, trả về giá trị đang lưu
+  saveSettingOnce(key, value) {
+    this.sql.exec('INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)', key, value);
+    return this.readSetting(key);
+  }
+
+  pushDevices() {
+    return this.sql.exec('SELECT data FROM push_devices').toArray().map((row) => JSON.parse(row.data));
+  }
+
+  savePushDevice(subscription) {
+    this.sql.exec('INSERT OR REPLACE INTO push_devices (endpoint, data, at) VALUES (?, ?, ?)', subscription.endpoint, JSON.stringify(subscription), new Date().toISOString());
+    this.sql.exec('DELETE FROM push_devices WHERE endpoint NOT IN (SELECT endpoint FROM push_devices ORDER BY at DESC LIMIT 10)');
+  }
+
+  removePushDevice(endpoint) {
+    this.sql.exec('DELETE FROM push_devices WHERE endpoint = ?', endpoint);
   }
 
   removeSetting(key) {
@@ -142,15 +163,15 @@ export class Shop extends DurableObject {
     return new Date(Date.now() - KEEP_DAYS * 86400e3).toISOString();
   }
 
-  // Lưu số khách để lại. Trả về false nếu khách này hoặc cả website đã gửi quá nhiều trong ngày.
+  // Lưu số khách để lại: 'new' là số mới, 'same' là khách gửi lại y hệt, false là đã gửi quá nhiều trong ngày.
   addLead({ day, visitor, phone, need, link }, maxVisitor, maxTotal) {
     this.sql.exec('DELETE FROM leads WHERE at < ?', this.#oldest());
     const count = (where, ...values) => this.sql.exec(`SELECT COUNT(*) AS n FROM leads WHERE ${where}`, ...values).one().n;
     if (count('day = ? AND visitor = ?', day, visitor) >= maxVisitor || count('day = ?', day) >= maxTotal) return false;
     // Khách bấm gửi lại cùng số, cùng nhu cầu mà shop chưa gọi: không thêm dòng trùng
-    if (count('day = ? AND phone = ? AND need = ? AND done = 0', day, phone, need)) return true;
+    if (count('day = ? AND phone = ? AND need = ? AND done = 0', day, phone, need)) return 'same';
     this.sql.exec('INSERT INTO leads (at, day, visitor, phone, need, link) VALUES (?, ?, ?, ?, ?, ?)', new Date().toISOString(), day, visitor, phone, need, link);
-    return true;
+    return 'new';
   }
 
   leads() {

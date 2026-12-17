@@ -7,6 +7,10 @@
   <title>Quản lý – Happyphone</title>
   <link rel="icon" type="image/png" href="/images/icon.png">
   <link rel="apple-touch-icon" href="/images/icon.png">
+  <!-- Thêm trang quản lý ra màn hình chính để nhận thông báo khi có khách (iPhone cần bước này) -->
+  <link rel="manifest" href="/quan-ly.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Happyphone">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/quan-ly.css">
 </head>
@@ -38,6 +42,14 @@
         <div class="stats-head">
           <h2 id="leads-title">Khách để lại số <span id="leads-new"></span></h2>
           <button type="button" class="link" id="leads-reload">Tải lại</button>
+        </div>
+        <div class="push" id="push" hidden>
+          <p id="push-text"></p>
+          <div class="push-actions">
+            <button type="button" class="btn btn-soft" id="push-on" hidden>Bật thông báo trên máy này</button>
+            <button type="button" class="link" id="push-test" hidden>Gửi thử</button>
+            <button type="button" class="link" id="push-off" hidden>Tắt trên máy này</button>
+          </div>
         </div>
         <p class="error" id="leads-error" role="alert"></p>
         <ul id="leads" class="leads-list"></ul>

@@ -10,6 +10,7 @@ import * as auth from './auth.js';
 import * as chat from './chat.js';
 import * as fanpage from './fanpage.js';
 import * as leads from './leads.js';
+import * as push from './push.js';
 import { organize } from './organize.js';
 import { fillProductPage, productPath, renderProducts, renderStrip } from './product-list.js';
 import { privateNumbers } from './photo-check.js';
@@ -37,17 +38,23 @@ async function readJson(request) {
   return body;
 }
 
-async function api(request, env, path) {
+async function api(request, env, path, ctx) {
   const route = `${request.method} ${path}`;
   if (route === 'POST /hit') return stats.record(request, env);
   if (route === 'POST /chat') return chat.reply(request, env);
-  if (route === 'POST /goi-lai') return leads.add(request, env);
+  if (route === 'POST /goi-lai') return leads.add(request, env, ctx);
   if (route === 'POST /login') return auth.login(request, env, await readJson(request));
   if (route === 'POST /logout') return auth.logout(request);
   if (!auth.isLoggedIn(request, env)) return fail(401, 'Bạn cần đăng nhập lại.');
 
   if (route === 'GET /stats') return Response.json(await stats.read(env));
   if (route === 'GET /leads') return Response.json(await leads.list(env));
+  if (route === 'GET /push') return Response.json({ key: await push.publicKey(env) });
+  if (route === 'POST /push') return (await push.addDevice(env, await readJson(request))) ? Response.json({ ok: true }) : fail(400, 'Máy này chưa bật được thông báo.');
+  if (route === 'DELETE /push') return Response.json({ ok: await push.removeDevice(env, await readJson(request)) });
+  if (route === 'POST /push/test') {
+    return Response.json(await push.notify(env, { title: 'Thông báo thử', body: 'Máy này đã nhận được thông báo khi có khách để lại số.', url: '/quan-ly' }));
+  }
   const lead = path.match(/^\/leads\/(\d+)$/)?.[1];
   if (lead && request.method === 'PATCH') {
     return (await leads.mark(env, Number(lead), (await readJson(request)).done)) ? Response.json({ ok: true }) : fail(404, 'Không tìm thấy số này.');
@@ -92,7 +99,7 @@ async function api(request, env, path) {
   return fail(404, 'Không có chức năng này.');
 }
 
-async function handle(request, env) {
+async function handle(request, env, ctx) {
   const url = new URL(request.url);
   const path = url.pathname;
 
@@ -139,15 +146,15 @@ async function handle(request, env) {
     return html(fillProductPage(productPage, { ...product, posted: posts.has(id) }, products, url.origin));
   }
   if (path === '/quyen-rieng-tu') return html(privacyPage);
-  if (path.startsWith('/api/')) return api(request, env, path.slice('/api'.length));
+  if (path.startsWith('/api/')) return api(request, env, path.slice('/api'.length), ctx);
   if (MOVED[path]) return Response.redirect(new URL(MOVED[path], url).href, 301);
   return html(notFoundPage, 404);
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     try {
-      return await handle(request, env);
+      return await handle(request, env, ctx);
     } catch (error) {
       if (error instanceof store.InvalidProduct) return fail(400, error.message);
       console.error(error);

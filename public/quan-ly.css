@@ -612,6 +612,29 @@ label,
 }
 
 /* Khách để lại số */
+.push {
+  background: var(--bg-soft);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+.push-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.push-actions:has(:not([hidden])) {
+  margin-top: 10px;
+}
+
+.push-actions .link {
+  line-height: 40px;
+}
+
 .leads h2 span {
   color: var(--green);
   font-size: 15px;

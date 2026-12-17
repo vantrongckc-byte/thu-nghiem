@@ -1,5 +1,6 @@
 // Khách để lại số điện thoại để shop gọi lại, kèm máy hoặc dịch vụ khách đang xem.
 // Chỉ chủ cửa hàng xem được trong trang quản lý. Số tự xoá sau 90 ngày (src/shop.js).
+import { notify } from './push.js';
 import { shop } from './shop.js';
 import { dayVN, visitorOf } from './stats.js';
 import { productPath } from './product-list.js';
@@ -16,7 +17,7 @@ export function cleanPhone(value) {
   return /^0\d{9,10}$/.test(digits) ? digits : '';
 }
 
-export async function add(request, env) {
+export async function add(request, env, ctx) {
   const { origin } = new URL(request.url);
   if (request.headers.get('Origin') !== origin) return fail(403, 'Gửi không thành công.');
   if (Number(request.headers.get('Content-Length')) > 2000) return fail(413, 'Nội dung quá dài.');
@@ -43,6 +44,10 @@ export async function add(request, env) {
   const day = dayVN();
   const saved = await shop(env).addLead({ day, visitor: visitorOf(request, env, day, 'goi-lai'), phone, need, link }, MAX_PER_VISITOR, MAX_PER_DAY);
   if (!saved) return fail(429, 'Hôm nay đã gửi nhiều lần rồi. Bạn gọi hoặc nhắn Zalo 09 3330 9192 giúp mình nhé.');
+  // Báo về điện thoại chủ cửa hàng, khách không phải chờ
+  if (saved === 'new') {
+    ctx.waitUntil(notify(env, { title: `Khách để lại số: ${phone.replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3')}`, body: need, url: '/quan-ly', tag: `khach-${phone}` }).catch(console.error));
+  }
   return Response.json({ ok: true }, { status: 201 });
 }
 

@@ -1,0 +1,10 @@
+{
+  "name": "Happyphone Quản lý",
+  "short_name": "Happyphone",
+  "start_url": "/quan-ly",
+  "scope": "/quan-ly",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [{ "src": "/images/icon.png", "sizes": "180x180", "type": "image/png" }]
+}
