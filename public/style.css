@@ -3493,11 +3493,21 @@ body:has(.model-nav) header {
 
 .model-photo {
   display: block;
-  max-width: 560px;
+  max-width: 760px;
   margin: 44px auto 0;
   border-radius: 28px;
   overflow: hidden;
   box-shadow: var(--lift);
+}
+
+/* Khung ngang 4:3, máy hiện trọn ở giữa, hai bên là nền mờ lấy từ chính ảnh như khung ảnh sản phẩm */
+.model-photo .photo {
+  aspect-ratio: 4 / 3;
+}
+
+.model-photo .backdrop {
+  filter: blur(28px) saturate(1.1);
+  transform: scale(1.25);
 }
 
 .model-page h2 {
