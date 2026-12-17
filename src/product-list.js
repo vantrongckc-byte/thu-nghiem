@@ -123,6 +123,15 @@ function renderProduct(p, others, link) {
             ${chatButtons(askAbout(p, link))}
             <a class="btn btn-soft" href="tel:0933309192">Gọi ngay</a>
             </div>
+            <form class="callback">
+              <label for="so-goi-lai">Hoặc để lại số, shop gọi lại cho bạn</label>
+              <div class="callback-row">
+                <input id="so-goi-lai" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="Số điện thoại" required>
+                <button class="btn btn-soft">Gửi</button>
+              </div>
+              <input name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <p class="callback-note" role="status"></p>
+            </form>
           </div>
           ${blocks.length ? `<div class="detail-more">${blocks.map(([title, body]) => `
             <div><h2>${title}</h2>${body}</div>`).join('')}

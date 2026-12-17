@@ -34,6 +34,20 @@
     </form>
 
     <div id="list-view" hidden>
+      <section class="stats leads" aria-labelledby="leads-title">
+        <div class="stats-head">
+          <h2 id="leads-title">Khách để lại số <span id="leads-new"></span></h2>
+          <button type="button" class="link" id="leads-reload">Tải lại</button>
+        </div>
+        <p class="error" id="leads-error" role="alert"></p>
+        <ul id="leads" class="leads-list"></ul>
+        <details>
+          <summary>Lượt bấm Zalo, Facebook, gọi điện gần đây</summary>
+          <ul id="clicks" class="clicks"></ul>
+          <p class="hint">Chỉ biết giờ bấm và khách đang xem gì, không biết ai bấm. Khách bấm rồi có thể không nhắn. Lượt bạn tự bấm khi đang đăng nhập không được ghi.</p>
+        </details>
+      </section>
+
       <section class="stats" aria-labelledby="stats-title">
         <div class="stats-head">
           <h2 id="stats-title">Khách ghé website</h2>

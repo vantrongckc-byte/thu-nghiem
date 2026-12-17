@@ -49,6 +49,7 @@ async function loadList() {
     renderList();
     show('list-view');
     loadStats();
+    loadLeads();
   } catch (error) {
     if (error.status === 401) return show('login');
     show('list-view');
@@ -115,6 +116,83 @@ document.querySelectorAll('[data-range]').forEach((button) => button.addEventLis
   document.querySelectorAll('[data-range]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
   if (stats) renderStats();
 }));
+
+/* ---------- Khách để lại số và lượt bấm liên hệ ---------- */
+
+const PAGE_NAMES = { '/': 'Trang chủ', '/sua-chua': 'Sửa chữa', '/san-pham': 'Danh sách máy', '/san-pham/': 'Trang máy' };
+const CHANNEL_NAMES = { zalo: 'Zalo', facebook: 'Facebook', call: 'Gọi điện' };
+const TITLE = document.title;
+const SHORT = 5; // số dòng đã gọi hiện sẵn
+
+// "14:02 hôm nay" hoặc "14:02 · 16/12", theo giờ Việt Nam
+function when(at) {
+  const zone = { timeZone: 'Asia/Ho_Chi_Minh' };
+  const time = new Date(at).toLocaleTimeString('vi-VN', { ...zone, hour: '2-digit', minute: '2-digit' });
+  const day = (date) => date.toLocaleDateString('vi-VN', { ...zone, day: 'numeric', month: 'numeric' });
+  return day(new Date(at)) === day(new Date()) ? `${time} hôm nay` : `${time} · ${day(new Date(at))}`;
+}
+
+function leadRow(lead) {
+  const done = el('button', { type: 'button', className: 'link', textContent: lead.done ? 'Đã gọi ✓' : 'Gọi xong' });
+  done.setAttribute('aria-pressed', String(lead.done));
+  done.onclick = async () => {
+    done.disabled = true;
+    try {
+      await api('PATCH', `/leads/${lead.id}`, { done: !lead.done });
+      await loadLeads();
+    } catch (error) {
+      if (error.status === 401) return show('login');
+      $('leads-error').textContent = error.message;
+      done.disabled = false;
+    }
+  };
+  const spaced = lead.phone.replace(/^(\d{4})(\d{3})(\d+)$/, '$1 $2 $3');
+  return el('li', { className: lead.done ? 'done' : '' },
+    el('div', { className: 'lead-top' },
+      el('a', { href: `tel:${lead.phone}`, className: 'lead-phone', textContent: spaced }),
+      el('span', { textContent: when(lead.at) })),
+    el('p', { textContent: lead.need }),
+    el('div', { className: 'lead-actions' },
+      el('a', { href: `tel:${lead.phone}`, textContent: 'Gọi' }),
+      el('a', { href: `https://zalo.me/${lead.phone}`, target: '_blank', rel: 'noopener', textContent: 'Nhắn Zalo' }),
+      ...(lead.link ? [el('a', { href: lead.link, target: '_blank', textContent: 'Xem máy' })] : []),
+      done));
+}
+
+function clickRow(click) {
+  const what = click.product || [PAGE_NAMES[click.page], click.what].filter(Boolean).join(': ') || 'Không rõ trang';
+  return el('li', {},
+    el('span', { textContent: when(click.at) }),
+    el('b', { textContent: CHANNEL_NAMES[click.channel] ?? click.channel }),
+    click.link ? el('a', { href: click.link, target: '_blank', textContent: what }) : el('span', { textContent: what }));
+}
+
+async function loadLeads() {
+  try {
+    const { leads, clicks } = await api('GET', '/leads');
+    $('leads-error').textContent = '';
+    const waiting = leads.filter((lead) => !lead.done).length;
+    $('leads-new').textContent = waiting ? `${waiting} chưa gọi` : '';
+    document.title = waiting ? `(${waiting}) ${TITLE}` : TITLE;
+    // Hiện các số chưa gọi và vài số mới nhất, còn lại bấm "Xem thêm"
+    const shown = leads.filter((lead, i) => !lead.done || i < SHORT);
+    const rows = (all) => (all.length ? all.map(leadRow) : [el('li', { className: 'none', textContent: 'Chưa có khách nào để lại số.' })]);
+    const more = leads.length > shown.length
+      ? [el('li', { className: 'none' }, el('button', { type: 'button', className: 'link', textContent: `Xem thêm ${leads.length - shown.length} số đã gọi`, onclick: () => $('leads').replaceChildren(...rows(leads)) }))]
+      : [];
+    $('leads').replaceChildren(...rows(shown), ...more);
+    $('clicks').replaceChildren(...(clicks.length ? clicks.map(clickRow) : [el('li', { className: 'none', textContent: 'Chưa có lượt bấm nào.' })]));
+  } catch (error) {
+    if (error.status === 401) return show('login');
+    $('leads-error').textContent = `Chưa xem được danh sách. ${error.message}`;
+  }
+}
+
+$('leads-reload').addEventListener('click', loadLeads);
+// Để trang mở thì cứ mỗi phút tự xem có khách mới không
+setInterval(() => {
+  if (!$('list-view').hidden && document.visibilityState === 'visible') loadLeads();
+}, 60000);
 
 /* ---------- Danh sách ---------- */
 

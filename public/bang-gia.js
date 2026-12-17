@@ -57,7 +57,11 @@
 
     const { molithor, original, higher, photo } = item.dataset;
     const text = message(name, item);
-    document.querySelectorAll('.quote-chat a').forEach((link) => { link.dataset.message = text; });
+    document.querySelectorAll('.quote-chat a').forEach((link) => {
+      link.dataset.message = text;
+      link.dataset.what = `Thay pin ${name}`;
+    });
+    $('.quote-info .callback').dataset.need = text;
     $('.quote').classList.toggle('no-battery', !molithor);
     if (!molithor) return;
     $('.quote-photo').src = photo;

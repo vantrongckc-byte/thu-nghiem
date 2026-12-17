@@ -611,6 +611,96 @@ label,
   pointer-events: none;
 }
 
+/* Khách để lại số */
+.leads h2 span {
+  color: var(--green);
+  font-size: 15px;
+  margin-left: 6px;
+}
+
+.leads-list,
+.clicks {
+  list-style: none;
+  margin-top: 8px;
+}
+
+.leads-list > li {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+
+.leads-list > li.done {
+  opacity: 0.55;
+}
+
+.leads-list .none,
+.clicks .none {
+  color: var(--muted);
+  padding: 8px 0;
+}
+
+.lead-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.lead-phone {
+  color: var(--text);
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.lead-top span,
+.clicks span:first-child {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.leads-list p {
+  overflow-wrap: anywhere;
+  margin: 2px 0 6px;
+}
+
+.lead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  font-size: 15px;
+}
+
+.lead-actions a,
+.lead-actions .link {
+  line-height: 40px;
+}
+
+.clicks li {
+  display: grid;
+  grid-template-columns: 112px 80px 1fr;
+  gap: 8px;
+  font-size: 15px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.clicks a,
+.clicks span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  .clicks li {
+    grid-template-columns: 1fr auto;
+  }
+  .clicks li > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
 /* Thống kê */
 .stats {
   border-radius: 18px;

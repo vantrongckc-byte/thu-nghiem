@@ -1,4 +1,5 @@
-// Báo cho máy chủ đếm lượt xem trang và lượt bấm nút liên hệ. Không dùng cookie, không lưu gì trên máy khách.
+// Báo cho máy chủ đếm lượt xem trang và lượt bấm nút liên hệ (kèm khách đang xem máy hay dịch vụ nào).
+// Không dùng cookie, không lưu gì trên máy khách.
 const send = (data) => navigator.sendBeacon?.('/api/hit', JSON.stringify(data));
 
 let from = '';
@@ -9,7 +10,10 @@ send({ page: location.pathname, from });
 
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a[href^="https://zalo.me"], a[href^="https://m.me"], a[href^="tel:"]');
-  if (!link || event.defaultPrevented) return;
+  // Nút có tin nhắn soạn sẵn bị public/nhan-tin.js chặn mở ngay để hiện hộp chép tin, vẫn phải đếm
+  if (!link || (event.defaultPrevented && !link.dataset.message)) return;
   const channel = link.href.startsWith('tel:') ? 'call' : link.hostname === 'zalo.me' ? 'zalo' : 'facebook';
-  send({ channel, product: link.closest('[data-id]')?.dataset.id });
+  // Khách đang xem gì: ghi sẵn trên nút, hoặc tên mục chứa nút (vd. "Thay màn hình")
+  const what = link.dataset.what || link.closest('section')?.querySelector('h2')?.textContent || '';
+  send({ channel, product: link.closest('[data-id]')?.dataset.id, where: location.pathname, what });
 });

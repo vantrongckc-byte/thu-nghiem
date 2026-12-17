@@ -1,9 +1,12 @@
-// Kho dữ liệu của cửa hàng: danh sách sản phẩm, bảng giá sửa chữa, số lần đăng nhập sai, số lượt truy cập
-// và số câu đã hỏi trợ lý AI trong ngày (không lưu nội dung).
+// Kho dữ liệu của cửa hàng: danh sách sản phẩm, bảng giá sửa chữa, số lần đăng nhập sai, số lượt truy cập,
+// số câu đã hỏi trợ lý AI trong ngày (không lưu nội dung), số điện thoại khách để lại và nhật ký bấm nút liên hệ.
 // Chạy bằng Durable Object (SQLite) của Cloudflare, dữ liệu luôn mới nhất ở mọi nơi.
 import { DurableObject } from 'cloudflare:workers';
 
 const MAX_HITS = 300; // một người mỗi ngày chỉ được đếm tối đa chừng này lượt, để không ai làm sai số liệu
+
+const KEEP_DAYS = 90; // số khách để lại và nhật ký bấm nút chỉ giữ chừng này ngày
+const MAX_CLICKS = 300; // nhật ký bấm nút chỉ giữ chừng này dòng mới nhất
 
 const toProduct = (row) => ({ id: row.id, createdAt: row.created_at, ...JSON.parse(row.data) });
 
@@ -19,6 +22,10 @@ export class Shop extends DurableObject {
     this.sql.exec('CREATE TABLE IF NOT EXISTS specs (name TEXT PRIMARY KEY, text TEXT NOT NULL, at INTEGER NOT NULL)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)');
     // Bài đăng fanpage của từng máy: `busy` là đang đăng tới lúc nào, `at` rỗng là chưa đăng
+    // Khách để lại số để shop gọi lại. `visitor` là mã ẩn danh trong ngày, chỉ dùng để chặn gửi quá nhiều.
+    this.sql.exec("CREATE TABLE IF NOT EXISTS leads (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, day TEXT NOT NULL, visitor TEXT NOT NULL, phone TEXT NOT NULL, need TEXT NOT NULL, link TEXT NOT NULL DEFAULT '', done INTEGER NOT NULL DEFAULT 0)");
+    // Từng lượt bấm Zalo, Facebook, gọi điện: giờ bấm, kênh và khách đang xem gì. Không có thông tin người bấm.
+    this.sql.exec('CREATE TABLE IF NOT EXISTS clicks (id INTEGER PRIMARY KEY AUTOINCREMENT, at TEXT NOT NULL, channel TEXT NOT NULL, page TEXT NOT NULL, what TEXT NOT NULL, product TEXT NOT NULL)');
     this.sql.exec("CREATE TABLE IF NOT EXISTS posts (id TEXT PRIMARY KEY, busy INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL DEFAULT '', url TEXT NOT NULL DEFAULT '')");
   }
 
@@ -92,7 +99,7 @@ export class Shop extends DurableObject {
     this.sql.exec('DELETE FROM login_fails WHERE ip = ?', ip);
   }
 
-  hit({ day, visitor, page, channel, product, device, source }) {
+  hit({ day, visitor, page, channel, product, device, source, where = '', what = '' }) {
     const add = (kind, key) => this.sql.exec(
       'INSERT INTO stats (day, kind, key, count) VALUES (?, ?, ?, 1) ON CONFLICT (day, kind, key) DO UPDATE SET count = count + 1',
       day, kind, key,
@@ -111,7 +118,10 @@ export class Shop extends DurableObject {
     if (page) add('page', page);
     if (channel) {
       add('click', channel);
-      if (product && this.find(product)) add('product', product);
+      const known = product && this.find(product) ? product : '';
+      if (known) add('product', known);
+      this.sql.exec('INSERT INTO clicks (at, channel, page, what, product) VALUES (?, ?, ?, ?, ?)', new Date().toISOString(), channel, where, what, known);
+      this.sql.exec('DELETE FROM clicks WHERE id <= (SELECT id FROM clicks ORDER BY id DESC LIMIT 1 OFFSET ?) OR at < ?', MAX_CLICKS, this.#oldest());
     }
   }
 
@@ -126,6 +136,34 @@ export class Shop extends DurableObject {
       day, visitor,
     );
     return true;
+  }
+
+  #oldest() {
+    return new Date(Date.now() - KEEP_DAYS * 86400e3).toISOString();
+  }
+
+  // Lưu số khách để lại. Trả về false nếu khách này hoặc cả website đã gửi quá nhiều trong ngày.
+  addLead({ day, visitor, phone, need, link }, maxVisitor, maxTotal) {
+    this.sql.exec('DELETE FROM leads WHERE at < ?', this.#oldest());
+    const count = (where, ...values) => this.sql.exec(`SELECT COUNT(*) AS n FROM leads WHERE ${where}`, ...values).one().n;
+    if (count('day = ? AND visitor = ?', day, visitor) >= maxVisitor || count('day = ?', day) >= maxTotal) return false;
+    // Khách bấm gửi lại cùng số, cùng nhu cầu mà shop chưa gọi: không thêm dòng trùng
+    if (count('day = ? AND phone = ? AND need = ? AND done = 0', day, phone, need)) return true;
+    this.sql.exec('INSERT INTO leads (at, day, visitor, phone, need, link) VALUES (?, ?, ?, ?, ?, ?)', new Date().toISOString(), day, visitor, phone, need, link);
+    return true;
+  }
+
+  leads() {
+    return this.sql.exec('SELECT id, at, phone, need, link, done FROM leads ORDER BY id DESC LIMIT 200').toArray()
+      .map((row) => ({ ...row, done: Boolean(row.done) }));
+  }
+
+  markLead(id, done) {
+    return this.sql.exec('UPDATE leads SET done = ? WHERE id = ?', done ? 1 : 0, id).rowsWritten > 0;
+  }
+
+  clicks() {
+    return this.sql.exec('SELECT at, channel, page, what, product FROM clicks ORDER BY id DESC LIMIT 100').toArray();
   }
 
   readSpecs(name) {

@@ -103,6 +103,15 @@ export function renderPrices({ note, models }) {
                 <a href="https://zalo.me/0933309192" class="btn" target="_blank" rel="noopener">Nhắn Zalo đặt lịch</a>
                 <a href="https://m.me/molithorhcm" class="btn btn-round" target="_blank" rel="noopener" aria-label="Nhắn Facebook đặt lịch" title="Nhắn Facebook đặt lịch">Facebook</a>
               </div>
+              <form class="callback">
+                <label for="so-goi-lai">Hoặc để lại số, shop gọi lại cho bạn</label>
+                <div class="callback-row">
+                  <input id="so-goi-lai" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="Số điện thoại" required>
+                  <button class="btn btn-soft">Gửi</button>
+                </div>
+                <input name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <p class="callback-note" role="status"></p>
+              </form>
             </div>
             <details class="battery-specs"><summary class="go">Thông số chi tiết</summary><dl></dl></details>
           </div>

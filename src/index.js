@@ -9,6 +9,7 @@ import homePage from '../views/trang-chu.html';
 import * as auth from './auth.js';
 import * as chat from './chat.js';
 import * as fanpage from './fanpage.js';
+import * as leads from './leads.js';
 import { organize } from './organize.js';
 import { fillProductPage, productPath, renderProducts, renderStrip } from './product-list.js';
 import { privateNumbers } from './photo-check.js';
@@ -40,11 +41,17 @@ async function api(request, env, path) {
   const route = `${request.method} ${path}`;
   if (route === 'POST /hit') return stats.record(request, env);
   if (route === 'POST /chat') return chat.reply(request, env);
+  if (route === 'POST /goi-lai') return leads.add(request, env);
   if (route === 'POST /login') return auth.login(request, env, await readJson(request));
   if (route === 'POST /logout') return auth.logout(request);
   if (!auth.isLoggedIn(request, env)) return fail(401, 'Bạn cần đăng nhập lại.');
 
   if (route === 'GET /stats') return Response.json(await stats.read(env));
+  if (route === 'GET /leads') return Response.json(await leads.list(env));
+  const lead = path.match(/^\/leads\/(\d+)$/)?.[1];
+  if (lead && request.method === 'PATCH') {
+    return (await leads.mark(env, Number(lead), (await readJson(request)).done)) ? Response.json({ ok: true }) : fail(404, 'Không tìm thấy số này.');
+  }
   if (route === 'GET /products') {
     const [products, posts] = await Promise.all([store.list(env), store.posts(env)]);
     return Response.json(products.map((p) => ({ ...p, path: productPath(p), posted: posts.get(p.id) ?? null })));

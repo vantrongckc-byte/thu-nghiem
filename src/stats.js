@@ -40,6 +40,8 @@ export async function record(request, env) {
   if (!page && !channel) return done;
 
   const day = dayVN();
+  const text = (value, max) => (typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, max) : '');
+  const where = String(body.where ?? '').replace(/^\/san-pham\/.+/, '/san-pham/');
   const from = typeof body.from === 'string' && body.from !== hostname ? body.from : '';
   await shop(env).hit({
     day,
@@ -49,6 +51,8 @@ export async function record(request, env) {
     product: typeof body.product === 'string' ? body.product : '',
     device: /Mobi|Android|iPhone|iPad/i.test(agent) ? 'phone' : 'computer',
     source: sourceOf(agent, from),
+    where: PAGES.includes(where) ? where : '',
+    what: channel ? text(body.what, 80) : '',
   });
   return done;
 }
