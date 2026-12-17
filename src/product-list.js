@@ -51,6 +51,7 @@ const reactionBar = (counts = {}) => `<div class="reactions">
 // Thẻ gọn: ảnh, tên, dung lượng, màu, giá. Bấm vào để mở trang của máy.
 const card = (p, heading) => `<a class="phone${p.sold ? ' sold' : ''}" href="${productPath(p)}">
             <span class="thumb">${p.images.length ? framed(p.images[0], '', true) : '<img class="no-photo" src="/images/iphone-back.svg" alt="">'}${p.sold ? '<b class="sold-tag">Đã bán</b>' : ''}</span>
+            <span class="eyebrow${p.sold ? ' gone' : ''}">${p.sold ? 'Đã bán' : 'Còn hàng'}</span>
             <${heading} class="phone-name">${esc(p.name)}</${heading}>
             <p>${[p.storage, p.color].filter(Boolean).map(esc).join(' · ')}</p>
             <span class="price-line"><strong>${price(p)}</strong>${reactSummary(p.reactions)}</span>
@@ -95,28 +96,56 @@ export function renderStrip(products, title = 'Máy đang bán', className = 'no
 `;
 }
 
+// Ảnh lớn vuốt ngang, chấm tròn bên dưới để chuyển ảnh, nút trái phải khi dùng chuột (public/chi-tiet-may.js)
 function gallery(p) {
   if (!p.images.length) return '<div class="photos"><img class="no-photo" src="/images/iphone-back.svg" alt="Chưa có ảnh"></div>';
   const many = p.images.length > 1;
   const photos = p.images.map((url, i) => framed(url, `${p.name} – ảnh ${i + 1}`, i > 0)).join('');
   return `<div class="photos-wrap">
               <div class="photos"${many ? ` tabindex="0" role="group" aria-label="Ảnh ${esc(p.name)}, vuốt ngang để xem thêm"` : ''}>${photos}</div>
-              ${many ? `<span class="photo-count">1/${p.images.length}</span>` : ''}
+              ${many ? `<span class="photo-count">1/${p.images.length}</span>
+              <button type="button" class="slide prev" aria-label="Ảnh trước" hidden></button>
+              <button type="button" class="slide next" aria-label="Ảnh sau"></button>` : ''}
             </div>${many ? `
-            <div class="previews">${p.images.map((url, i) => `<button type="button" aria-label="Xem ảnh ${i + 1}" aria-pressed="${i === 0}"><img src="${esc(url)}" alt=""></button>`).join('')}</div>` : ''}`;
+            <div class="dots">${p.images.map((url, i) => `<button type="button" aria-label="Xem ảnh ${i + 1}" aria-pressed="${i === 0}"></button>`).join('')}</div>` : ''}`;
 }
+
+// Biểu tượng nét mảnh cho từng dòng thông số, kiểu trang giới thiệu sản phẩm
+const ICONS = {
+  storage: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5v3.5M15 2.5v3.5M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/>',
+  origin: '<path d="M12 2.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3 1 3-2.6 1.9-1 3-3.2-.1L12 21.5l-2.6-1.9-3.2.1-1-3L2.6 14.8l1-3-1-3 2.6-1.9 1-3 3.2.1z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/>',
+  condition: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3M3 5.5l1 1M3 12h1.2M20 5.5l1-1M19.8 12H21"/>',
+  battery: '<rect x="2.5" y="7" width="17" height="10" rx="2.5"/><path d="M22 10.5v3"/><rect x="5" y="9.5" width="9" height="5" rx="1" fill="currentColor" stroke="none"/>',
+  warranty: '<path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/>',
+  store: '<path d="M3.5 9.5h17l-1.5-5h-14zM5 9.5v10.5h14V9.5M9.5 20v-5.5h5V20"/>',
+  chat: '<path d="M20.5 11.5c0 4.4-3.8 8-8.5 8-1.4 0-2.7-.3-3.9-.9L3.5 20l1.3-3.9c-.8-1.3-1.3-2.9-1.3-4.6 0-4.4 3.8-8 8.5-8s8.5 3.6 8.5 8z"/>',
+};
+const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+
+// Mỗi dòng: biểu tượng, tên mục nhỏ ở trên, nội dung ở dưới
+function features(p) {
+  const rows = [
+    ['storage', 'Dung lượng, màu', [p.storage, p.color].filter(Boolean).join(' · ')],
+    ['origin', 'Xuất xứ', p.origin],
+    ['condition', 'Ngoại hình', p.condition],
+    ['battery', 'Pin', [p.battery !== null && `${p.battery}%`, p.cycles !== null && `đã sạc ${p.cycles} lần`].filter(Boolean).join(', ')],
+    ['warranty', 'Bảo hành', p.warranty],
+  ].filter(([, , value]) => value);
+  if (!rows.length) return '';
+  return `<ul class="features">${rows.map(([name, label, value]) => `
+              <li>${icon(name)}<span><small>${label}</small>${esc(value)}</span></li>`).join('')}
+            </ul>`;
+}
+
+// Dải cuối khung máy: những điều khách cần biết trước khi mua
+const benefits = (p) => `<ul class="benefits">
+            <li>${icon('store')}<span><b>Xem máy tại shop</b>Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00</span></li>
+            <li>${icon('chat')}<span><b>Hỏi nhanh qua Zalo</b>09 3330 9192 (Trọng)</span></li>${p.warranty ? `
+            <li>${icon('warranty')}<span><b>Bảo hành ${esc(p.warranty)}</b>Bảo hành tại Happyphone</span></li>` : ''}
+          </ul>`;
 
 // Nội dung trang từng máy, `others` là các máy khác để khách xem tiếp
 function renderProduct(p, others, link) {
-  const specs = [
-    ['Dung lượng', p.storage],
-    ['Màu', p.color],
-    ['Xuất xứ', p.origin],
-    ['Ngoại hình', p.condition],
-    ['Pin', [p.battery !== null && `${p.battery}%`, p.cycles !== null && `đã sạc ${p.cycles} lần`].filter(Boolean).join(', ')],
-    ['Bảo hành', p.warranty],
-  ].filter(([, value]) => value);
-
   const bullets = (text, className = '') => `<ul class="${className}">${text.split('\n').filter((line) => line.trim()).map((line) => `<li>${esc(line)}</li>`).join('')}</ul>`;
   // Bố cục cố định cho mọi máy, mục nào chưa có thông tin thì ẩn
   const blocks = [
@@ -135,9 +164,10 @@ function renderProduct(p, others, link) {
             ${reactionBar(p.reactions)}
           </div>
           <div class="detail-info">
+            <p class="eyebrow${p.sold ? ' gone' : ''}">${p.sold ? 'Đã bán' : 'Còn hàng'}</p>
             <h1>${esc(p.name)}</h1>
-            <p class="detail-price">${price(p)} <span class="state${p.sold ? ' gone' : ''}">${p.sold ? 'Đã bán' : 'Còn hàng'}</span></p>
-            ${specs.length ? `<dl>${specs.map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>` : ''}
+            <p class="detail-price">${price(p)}</p>
+            ${features(p)}
             ${p.sold ? '<p class="gone-note">Máy này đã bán. Bạn nhắn mình để tìm máy tương tự nhé.</p>' : ''}
             <div class="actions contact-actions">
             ${chatButtons(askAbout(p, link))}
@@ -153,6 +183,7 @@ function renderProduct(p, others, link) {
               <p class="callback-note" role="status"></p>
             </form>
           </div>
+          ${benefits(p)}
           ${blocks.length ? `<div class="detail-more">${blocks.map(([title, body]) => `
             <div><h2>${title}</h2>${body}</div>`).join('')}
           </div>` : ''}

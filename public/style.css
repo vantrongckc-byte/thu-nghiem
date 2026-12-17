@@ -3036,3 +3036,346 @@ summary {
     transform: translateY(-4px);
   }
 }
+
+/* ---------- Trang máy kiểu trang giới thiệu sản phẩm: chữ nhỏ "Còn hàng", thông số có biểu tượng,
+   ảnh có chấm tròn, dải cam kết ở cuối, khung xem nhanh ở danh sách máy ---------- */
+
+/* Nút lọc là một thanh trượt: nền xám nhạt, mục đang chọn là viên đen */
+.filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  background: var(--bg-soft);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.filters button {
+  border: 0;
+  background: none;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 8px 18px;
+}
+
+.filters button[aria-pressed="true"] {
+  background: var(--text);
+  color: #fff;
+}
+
+.eyebrow {
+  display: block;
+  color: #b64400;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.eyebrow.gone {
+  color: var(--muted);
+}
+
+.phone {
+  border-radius: 22px;
+}
+
+.phone .eyebrow {
+  margin-bottom: 2px;
+}
+
+.detail .eyebrow {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.detail h1 {
+  font-size: 40px;
+  letter-spacing: -0.01em;
+}
+
+.detail-price {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 8px 0 20px;
+}
+
+/* Thông số: biểu tượng bên trái, tên mục nhỏ ở trên, nội dung ở dưới, ngăn nhau bằng đường kẻ mảnh */
+.features {
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.features li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding: 13px 0;
+}
+
+.features svg,
+.benefits svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.features span {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.features small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Chấm tròn chuyển ảnh, chấm đậm là ảnh đang xem */
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.dots button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dots button::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d2d2d7;
+  content: "";
+  transition: background-color var(--smooth), transform var(--smooth);
+}
+
+.dots button[aria-pressed="true"]::before {
+  background: var(--text);
+  transform: scale(1.15);
+}
+
+/* Nút trái phải trên ảnh, chỉ hiện khi dùng chuột */
+.slide {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shade);
+  color: var(--text);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--smooth);
+}
+
+.slide::before {
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  content: "";
+  transform: translateX(2px) rotate(45deg);
+}
+
+.slide.prev {
+  left: 12px;
+}
+
+.slide.next {
+  right: 12px;
+}
+
+.slide.next::before {
+  transform: translateX(-2px) rotate(-135deg);
+}
+
+.slide[hidden] {
+  display: none;
+}
+
+.photos-wrap:hover .slide,
+.slide:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .slide {
+    display: none;
+  }
+}
+
+/* Dải cam kết ở cuối khung máy */
+.benefits {
+  grid-column: 1 / -1;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px 28px;
+  background: var(--bg-soft);
+  border-radius: 18px;
+  padding: 20px 24px;
+}
+
+.benefits li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.benefits svg {
+  color: var(--accent);
+}
+
+.benefits span {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.benefits b {
+  display: block;
+  color: var(--text);
+  font-size: 15px;
+}
+
+/* Khung xem nhanh ở danh sách máy (public/san-pham.js) */
+.quick {
+  width: min(1040px, calc(100% - 48px));
+  max-width: none;
+  max-height: calc(100dvh - 64px);
+  margin: auto;
+  border: 0;
+  border-radius: 24px;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.quick::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+html:has(.quick[open]) {
+  overflow: hidden;
+}
+
+.quick .detail {
+  box-shadow: none;
+  padding: 32px;
+}
+
+.quick-close {
+  position: sticky;
+  top: 12px;
+  float: right;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 12px 12px -48px 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.quick-close::before,
+.quick-close::after {
+  position: absolute;
+  width: 15px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.quick-close::after {
+  transform: rotate(-45deg);
+}
+
+.quick-more {
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quick[open] {
+    animation: quick-in 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+}
+
+@keyframes quick-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+
+@media (max-width: 760px) {
+  .detail h1 {
+    font-size: 28px;
+  }
+  .detail-price {
+    font-size: 21px;
+    margin: 4px 0 14px;
+  }
+  .features span {
+    font-size: 16px;
+  }
+  .features li {
+    padding: 11px 0;
+  }
+  .benefits {
+    padding: 16px;
+    border-radius: 14px;
+  }
+  .filters button {
+    padding: 8px 14px;
+  }
+  /* Trên điện thoại khung xem nhanh chiếm cả màn hình */
+  .quick {
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+  }
+  .quick .detail {
+    padding: 56px 12px 24px;
+  }
+  .quick-close {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    margin: 0;
+    background: rgba(245, 245, 247, 0.92);
+  }
+}
