@@ -42,10 +42,10 @@ const CELLS = {
 
 const number = (value) => value.toLocaleString('vi-VN', { maximumFractionDigits: 3 });
 
-// Ảnh viên pin nằm trong public/images/pin: ảnh lớn .webp, ảnh nhỏ -nho.jpg. iPhone 12 và 12 Pro dùng chung một loại pin.
+// Ảnh viên pin nằm trong public/images/pin: ảnh lớn .jpg (800px), ảnh nhỏ -nho.jpg. Nền ảnh đã chỉnh về xám nhạt #f5f5f7 cho trùng nền web. iPhone 12 và 12 Pro dùng chung một loại pin.
 export function photo({ name }) {
   const file = name === 'iPhone 12 Pro' ? '12' : name.replace('iPhone ', '').toLowerCase().replaceAll(' ', '-');
-  return { large: `/images/pin/${file}.webp`, small: `/images/pin/${file}-nho.jpg` };
+  return { large: `/images/pin/${file}.jpg`, small: `/images/pin/${file}-nho.jpg` };
 }
 
 export const batteries = new Map(BATTERIES.map((battery) => [battery.name, battery]));
