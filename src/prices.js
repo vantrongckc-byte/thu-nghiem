@@ -2,6 +2,7 @@
 import { shop } from './shop.js';
 import { InvalidProduct } from './store.js';
 import { batteries, details, photo, startingPrices } from './batteries.js';
+import * as screenData from './screens.js';
 
 const SERVICES = [
   { id: 'pin', name: 'Thay pin', priceName: 'Giá pin', about: 'Pin dung lượng cao Molithor', warranty: 'Bảo hành 12 tháng, 1 đổi 1' },
@@ -123,6 +124,77 @@ export function renderPrices({ note, models }) {
         </details>`;
 }
 
+/* ---------- Thay màn hình ---------- */
+
+const price = (value) => `${value.toLocaleString('vi-VN')}đ`;
+
+function screenCard(s) {
+  return `
+            <li data-hz="${s.hz120 ? 120 : 60}" data-island="${s.island ? 1 : 0}"${s.group ? ` data-group="${s.group}"` : ''}>
+              <h3>${esc(s.name)}</h3>
+              <p>${screenData.summary(s)}</p>
+              <div data-service="man-hinh"><span class="option"><b>${price(s.price)}</b><small>Đã gồm công thay</small></span></div>
+              <template>${screenData.details(s).map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</template>
+            </li>`;
+}
+
+// Bảng giá thay màn hình, cùng kiểu với bảng giá pin: chọn dòng máy, chọn phiên bản, xem giá và đặt lịch.
+// Thay cho hình viên pin là hình minh họa màn hình vẽ bằng CSS (tai thỏ hoặc Dynamic Island, 60Hz hoặc 120Hz).
+export function renderScreens() {
+  const list = screenData.screenList;
+  return `
+        <h2 class="brand-title">Giá thay màn hình Soft OLED</h2>
+        <div class="picker" data-service="man-hinh" data-first="${FIRST_SHOWN}" hidden>
+          <h3 class="level"><span>1</span>Chọn dòng máy</h3>
+          <div class="series" role="group" aria-label="Chọn dòng iPhone"></div>
+          <div class="quote screen-quote">
+            <div class="screen-visual" aria-hidden="true">
+              <div class="screen-phone"><i class="screen-cut"></i>
+                <div class="screen-glass">
+                  <b class="screen-hz"></b>
+                  <span class="screen-kind">Soft OLED</span>
+                  <span class="screen-model"></span>
+                </div>
+              </div>
+            </div>
+            <div class="quote-pick">
+              <h3 class="level"><span>2</span><b>Chọn phiên bản</b></h3>
+              <div class="versions" role="group" aria-label="Chọn phiên bản"></div>
+              <p class="quote-note">Giá đã gồm công thay. ${screenData.WARRANTY}.</p>
+            </div>
+            <div class="quote-info" aria-live="polite">
+              <div class="screen-facts">
+                <p class="gain"><span class="quote-name"></span>: màn Soft OLED <b></b></p>
+                <ul>
+                  <li>OLED phôi dẻo, viền mỏng gần như màn zin</li>
+                  <li class="screen-smooth"></li>
+                  <li>Bảo hành cảm ứng 3 tháng</li>
+                </ul>
+              </div>
+              <div class="quote-chat">
+                <a href="https://zalo.me/0933309192" class="btn" target="_blank" rel="noopener">Nhắn Zalo đặt lịch</a>
+                <a href="https://m.me/molithorhcm" class="btn btn-round" target="_blank" rel="noopener" aria-label="Nhắn Facebook đặt lịch" title="Nhắn Facebook đặt lịch">Facebook</a>
+              </div>
+              <form class="callback">
+                <label for="so-goi-lai-man-hinh">Hoặc để lại số, shop gọi lại cho bạn</label>
+                <div class="callback-row">
+                  <input id="so-goi-lai-man-hinh" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="Số điện thoại" required>
+                  <button class="btn btn-soft">Gửi</button>
+                </div>
+                <input name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <p class="callback-note" role="status"></p>
+              </form>
+            </div>
+            <details class="battery-specs"><summary class="go">Thông số chi tiết</summary><dl></dl></details>
+          </div>
+        </div>
+        <details class="all-prices" open>
+          <summary class="go">Xem tất cả ${list.length} đời máy</summary>
+          <ul class="batteries screens">${list.map(screenCard).join('')}
+          </ul>
+        </details>`;
+}
+
 /* ---------- Ảnh báo giá gửi khách (public/bao-gia.js) ---------- */
 
 // Giá thay pin từng đời máy kèm dung lượng pin, để trang quản lý vẽ ảnh báo giá gửi qua Zalo
@@ -148,13 +220,18 @@ export function pricesFor(messages, { note, models }) {
     .replace(/(\d)(?=pro|plus|mini)/g, '$1 ')
     .replace(/\bse\s*2\b/g, 'se 2020').replace(/\bse\s*3\b/g, 'se 2022').replace(/\bxsm(ax)?\b/g, 'xs max');
   const found = [];
-  for (const model of [...models].sort((a, b) => b.name.length - a.name.length)) {
+  // Thêm các đời máy chỉ có giá thay màn hình (ví dụ iPhone 17), để trợ lý cũng báo được giá màn hình
+  const names = new Set(models.map((m) => m.name));
+  const all = [...models, ...screenData.screenList.filter((sc) => !names.has(sc.name)).map((sc) => ({ name: sc.name }))];
+  for (const model of all.sort((a, b) => b.name.length - a.name.length)) {
     const name = new RegExp(`\\b${model.name.replace(/^iPhone /, '').toLowerCase()}\\b(?!\\s*(pro|plus|mini|max)\\b)`, 'g');
     if (!name.test(asked)) continue;
     asked = asked.replace(name, ' ');
     const size = batteries.get(model.name);
-    const list = SERVICES.filter((s) => model[s.id]?.length)
+    const list = SERVICES.filter((s) => s.id === 'pin' && model[s.id]?.length)
       .map((s) => `${s.priceName ?? s.name}: ${model[s.id].map((o) => `${o.label} ${o.price.toLocaleString('vi-VN')}đ${o.note ? ` (${o.note.toLowerCase()})` : ''}`.trim()).join(', ')}`);
+    const screen = screenData.screens.get(model.name);
+    if (screen) list.push(`Thay màn hình Soft OLED ${screen.hz120 ? '120Hz' : '60Hz'}: ${price(screen.price)} (đã gồm công thay, ${screenData.WARRANTY.toLowerCase()})`);
     found.push(`- ${model.name}: ${list.join('; ')}${note ? ` (${note})` : ''}${size ? `. Pin Molithor ${mAh(size.capacity)}, pin gốc ${mAh(size.original)}, cao hơn ${higher(size)}${size.diagnostic ? ', có hỗ trợ chẩn đoán' : ''}` : ''}`);
     if (found.length === 4) break;
   }

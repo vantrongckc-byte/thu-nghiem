@@ -155,7 +155,7 @@ async function handle(request, env, ctx) {
       console.error(error);
       return { note: '', models: [] };
     });
-    return html(repairPage.replace('<!-- BANG_GIA -->', () => prices.renderPrices(list)));
+    return html(repairPage.replace('<!-- BANG_GIA -->', () => prices.renderPrices(list)).replace('<!-- BANG_GIA_MAN_HINH -->', () => prices.renderScreens()));
   }
   if (path === '/san-pham') {
     const products = await listWithReactions(env, ctx);

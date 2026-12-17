@@ -1098,6 +1098,119 @@ section h2 {
   display: none;
 }
 
+/* Bảng giá thay màn hình (src/prices.js renderScreens): thay cho ảnh viên pin là hình minh họa màn hình vẽ bằng CSS.
+   Nền xám nhạt trùng nền ảnh pin. Máy có Dynamic Island thì vẽ đảo, máy khác vẽ tai thỏ. */
+.screen-visual {
+  grid-area: photo;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--bg-soft);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.screen-phone {
+  position: relative;
+  width: 44%;
+  aspect-ratio: 9 / 19.5;
+  background: #1d1d1f;
+  border-radius: 18% / 8.5%;
+  padding: 3.2%;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18), inset 0 0 0 2px #3a3a3c;
+}
+
+.screen-glass {
+  height: 100%;
+  border-radius: 15% / 7%;
+  background:
+    radial-gradient(120% 70% at 20% 10%, #5ac8fa 0%, transparent 55%),
+    radial-gradient(110% 70% at 90% 95%, #ff375f 0%, transparent 55%),
+    linear-gradient(160deg, #5e5ce6, #1c1c3a 70%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #fff;
+  text-align: center;
+}
+
+/* Tai thỏ: dải đen dính mép trên. Dynamic Island: viên thuốc nằm tách khỏi mép. */
+.screen-cut {
+  position: absolute;
+  left: 50%;
+  top: 3.2%;
+  width: 46%;
+  height: 4.2%;
+  background: #1d1d1f;
+  border-radius: 0 0 14px 14px;
+  transform: translateX(-50%);
+}
+
+.island .screen-cut {
+  top: 5.5%;
+  width: 30%;
+  height: 3.6%;
+  border-radius: 999px;
+  background: #000;
+}
+
+.screen-hz {
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.screen-kind {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.screen-model {
+  font-size: 11px;
+  opacity: 0.75;
+  padding: 0 8%;
+}
+
+.screen-facts {
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding-top: 14px;
+}
+
+.screen-facts ul {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.screen-facts li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.screen-facts li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.45em;
+  width: 9px;
+  height: 5px;
+  border: solid var(--green);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+
+/* Danh sách đầy đủ của bảng màn hình không có ảnh: chừa khoảng trên cho thẻ */
+.batteries.screens li {
+  padding-top: 14px;
+}
+
 /* Thông số từng viên pin và danh sách tất cả đời máy: bấm mới mở */
 .battery-specs {
   grid-area: specs;

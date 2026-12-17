@@ -1,18 +1,19 @@
 // Chọn đời máy để xem giá. Thông tin lấy từ danh sách đầy đủ có sẵn trong trang (src/prices.js tạo ra).
-(() => {
-  const picker = document.querySelector('.picker');
-  if (!picker) return;
+// Trang có hai bảng cùng kiểu: thay pin (data-service="pin") và thay màn hình (data-service="man-hinh").
+document.querySelectorAll('.picker').forEach((picker) => {
+  const service = picker.dataset.service ?? 'pin';
   const $ = (selector) => picker.querySelector(selector);
   const series = $('.series');
   const versions = $('.versions');
-  const all = document.querySelector('.all-prices');
+  const all = picker.parentElement.querySelector('.all-prices');
 
   // "iPhone 13 Pro Max" thuộc dòng 13, "iPhone XS" thuộc dòng X
   const groups = new Map();
   all.querySelectorAll('li').forEach((item) => {
     const name = item.querySelector('h3').textContent;
     const short = name.replace(/^iPhone\s+/i, '');
-    const group = short.match(/^(\d+|X|[^\s]+)/i)[1];
+    // data-group cho máy không có số đời trong tên, ví dụ iPhone Air nằm chung dòng 17
+    const group = item.dataset.group ?? short.match(/^(\d+|X|[^\s]+)/i)[1];
     const model = { name, short, item };
     if (!groups.has(group)) groups.set(group, []);
     groups.get(group).push(model);
@@ -40,15 +41,31 @@
     return b;
   }
 
-  // Tin nhắn đặt lịch: đời máy, dung lượng pin và giá khách đang xem
+  // Tin nhắn đặt lịch: đời máy, loại linh kiện và giá khách đang xem
   function message(name, item) {
-    const { molithor } = item.dataset;
-    const prices = [...item.querySelectorAll('[data-service="pin"] .option')].map((option) => {
+    const prices = [...item.querySelectorAll(`[data-service="${service}"] .option`)].map((option) => {
       const parts = [...option.children].map((part) => (part.tagName === 'SMALL' ? `(${part.textContent.toLowerCase()})` : part.textContent));
       return parts.join(' ');
     });
+    const asked = prices.length ? prices.join(' hoặc ') : '';
+    if (service === 'man-hinh') {
+      return `Chào shop, mình muốn đặt lịch thay màn hình ${name}.\nMàn Soft OLED ${item.dataset.hz}Hz, ${asked ? `giá ${asked}` : 'nhờ shop báo giá giúp mình'}.`;
+    }
+    const { molithor } = item.dataset;
     const battery = molithor ? `Pin Molithor ${Number(molithor).toLocaleString('vi-VN')} mAh` : 'Pin Molithor';
-    return `Chào shop, mình muốn đặt lịch thay pin ${name}.\n${battery}, ${prices.length ? `giá pin ${prices.join(' hoặc ')}` : 'nhờ shop báo giá giúp mình'}.`;
+    return `Chào shop, mình muốn đặt lịch thay pin ${name}.\n${battery}, ${asked ? `giá pin ${asked}` : 'nhờ shop báo giá giúp mình'}.`;
+  }
+
+  // Hình minh họa màn hình: tai thỏ hoặc Dynamic Island, nhãn 60Hz / 120Hz
+  function showScreen(name, item) {
+    const { hz, island } = item.dataset;
+    $('.screen-visual').classList.toggle('island', island === '1');
+    $('.screen-visual').classList.toggle('fast', hz === '120');
+    $('.screen-hz').textContent = `${hz}Hz`;
+    $('.screen-model').textContent = name;
+    $('.gain b').textContent = `${hz}Hz`;
+    $('.screen-smooth').textContent = hz === '120' ? 'Tần số quét 120Hz, cuộn và vuốt mượt' : 'Tần số quét 60Hz, đúng như màn gốc của máy';
+    $('.battery-specs dl').innerHTML = item.querySelector('template').innerHTML;
   }
 
   function showModel({ name, item }) {
@@ -57,11 +74,15 @@
 
     const { molithor, original, higher, photo } = item.dataset;
     const text = message(name, item);
-    document.querySelectorAll('.quote-chat a').forEach((link) => {
+    picker.querySelectorAll('.quote-chat a').forEach((link) => {
       link.dataset.message = text;
-      link.dataset.what = `Thay pin ${name}`;
+      link.dataset.what = `${service === 'man-hinh' ? 'Thay màn hình' : 'Thay pin'} ${name}`;
     });
     $('.quote-info .callback').dataset.need = text;
+    if (service === 'man-hinh') {
+      showScreen(name, item);
+      return;
+    }
     $('.quote').classList.toggle('no-battery', !molithor);
     if (!molithor) return;
     $('.quote-photo').src = photo;
@@ -81,7 +102,7 @@
     const models = groups.get(group);
     versions.replaceChildren(...models.map((m) => button(
       m.name,
-      `<span>${m.item.querySelector('h3').innerHTML}</span>${m.item.querySelector('[data-service="pin"]').innerHTML}`,
+      `<span>${m.item.querySelector('h3').innerHTML}</span>${m.item.querySelector(`[data-service="${service}"]`).innerHTML}`,
       () => showModel(m),
     )));
     showModel(model);
@@ -90,7 +111,8 @@
   // Dòng X không có máy tên "iPhone X" trong bảng thì ghi rõ tên các máy: "XS, XR"
   const label = (group) => {
     const names = groups.get(group).map((m) => m.short);
-    return /^\d|^SE/.test(group) || names.includes(group) ? `iPhone ${group}` : [...new Set(names.map((n) => n.split(' ')[0]))].join(', ');
+    if (/^\d|^SE/.test(group) || names.includes(group)) return `iPhone ${group}`;
+    return names.length === 1 ? `iPhone ${names[0]}` : [...new Set(names.map((n) => n.split(' ')[0]))].join(', ');
   };
   series.append(...[...groups.keys()].map((group) => button(group, label(group), () => showGroup(group))));
   const models = [...groups.values()].flat();
@@ -98,4 +120,4 @@
   showGroup([...groups.keys()].find((group) => groups.get(group).includes(first)), first);
   picker.hidden = false;
   all.open = false;
-})();
+});
