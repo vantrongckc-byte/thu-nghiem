@@ -3500,6 +3500,20 @@ body:has(.model-nav) header {
   box-shadow: var(--lift);
 }
 
+.model-hero:has(.model-cutout) {
+  padding-bottom: 0;
+}
+
+/* Ảnh máy đã tách nền, nền trắng trùng nền trang. Cổ tay chạm mép dưới, nối liền với phần bên dưới. */
+.model-cutout {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 520px);
+  max-height: 560px;
+  margin: 40px auto 0;
+}
+
 .model-page h2 {
   font-size: 40px;
   letter-spacing: -0.015em;
@@ -3710,6 +3724,10 @@ body:has(.model-nav) header {
   }
   .model-lead {
     font-size: 20px;
+  }
+  .model-cutout {
+    max-height: 420px;
+    margin-top: 28px;
   }
   .model-photo {
     margin-top: 32px;

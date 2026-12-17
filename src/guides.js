@@ -1,5 +1,6 @@
 // Trang tìm hiểu từng dòng máy, bố cục giống trang giới thiệu sản phẩm của hãng (views/dong-may.html).
 // Thêm dòng máy mới: thêm một mục vào GUIDES. Thông số phải lấy từ trang của hãng hoặc Wikipedia, ghi nguồn ở `source`.
+// `photo`: ảnh máy đã tách nền (giữ bàn tay), làm từ ảnh máy của shop bằng .claude/skills/dang-bai-fanpage/tach-nen.swift.
 // Chữ trong các mục do mình viết sẵn (không lấy từ người dùng) nên được phép chứa thẻ HTML đơn giản như <br>.
 
 const ZALO = 'https://zalo.me/0933309192';
@@ -9,6 +10,7 @@ export const GUIDES = [
     path: '/iphone-air',
     model: 'iPhone Air',
     match: /^iphone air\b/i,
+    photo: ['/images/dong-may/iphone-air.jpg', 1085, 1136],
     description: 'iPhone Air mỏng 5,64 mm, nặng 165 g, chip A19 Pro, màn 6,5 inch 120Hz. Thông số, điểm cần lưu ý trước khi mua và máy đang có tại Happyphone, xã Hàm Tân.',
     share: 'Mỏng 5,64 mm, nặng 165 g, chip A19 Pro. Xem thông số và máy đang có tại shop.',
     lead: 'Mỏng chỉ 5,64 mm, nặng 165 g.<br>Bên trong là chip A19 Pro của dòng Pro.',
@@ -74,6 +76,7 @@ export const GUIDES = [
     path: '/oppo-find-x9s',
     model: 'Oppo Find X9s',
     match: /^oppo find x9s\b(?!\s*pro)/i,
+    photo: ['/images/dong-may/oppo-find-x9s.jpg', 490, 717],
     description: 'Oppo Find X9s pin 7.025 mAh, sạc nhanh 80W, ba camera 50MP có zoom quang 3x, chip Dimensity 9500s. Thông số, điểm cần lưu ý và máy đang có tại Happyphone, xã Hàm Tân.',
     share: 'Pin 7.025 mAh, ba camera 50MP zoom quang 3x, chip Dimensity 9500s. Xem thông số và máy đang có tại shop.',
     lead: 'Pin 7.025 mAh trong thân máy dày 7,99 mm.<br>Ba camera 50MP, zoom quang học 3x.',
@@ -138,6 +141,7 @@ export const GUIDES = [
     path: '/samsung-galaxy-a16-5g',
     model: 'Samsung Galaxy A16 5G',
     match: /^samsung galaxy a16 5g\b/i,
+    photo: ['/images/dong-may/samsung-galaxy-a16-5g.jpg', 878, 1200],
     description: 'Samsung Galaxy A16 5G màn 6,7 inch Super AMOLED 90Hz, pin 5.000 mAh, 6 lần nâng cấp Android. Thông số, điểm cần lưu ý và máy đang có tại Happyphone, xã Hàm Tân.',
     share: 'Màn 6,7 inch Super AMOLED, pin 5.000 mAh, 6 lần nâng cấp Android. Xem thông số và máy đang có tại shop.',
     lead: 'Màn hình lớn 6,7 inch, pin 5.000 mAh.<br>Được Samsung nâng cấp Android tới 6 lần.',
