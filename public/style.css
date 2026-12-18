@@ -95,7 +95,15 @@ a {
   gap: 12px;
 }
 
+/* Máy để chữ to: câu khẩu hiệu tự cắt bớt, số điện thoại luôn hiện đủ */
+.topbar .container > :first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .topbar a {
+  flex: none;
   color: var(--text);
   font-weight: 600;
   padding-left: 21px;
@@ -345,8 +353,10 @@ nav {
   gap: 8px;
 }
 
+/* width 0: ô nhập không tự phình theo cỡ chữ (máy để chữ to như Xiaomi bị tràn khung), flex tự kéo dài */
 .callback input {
   flex: 1;
+  width: 0;
   min-width: 0;
   min-height: 48px;
   border: 1px solid #d2d2d7;
@@ -782,7 +792,7 @@ section h2 {
 
 .quote {
   display: grid;
-  grid-template: "photo pick" auto "photo info" 1fr "specs specs" auto / 440px 1fr;
+  grid-template: "photo pick" auto "photo info" 1fr "specs specs" auto / 440px minmax(0, 1fr);
   gap: 0 36px;
   background: var(--bg);
   border-radius: 20px;
@@ -1084,7 +1094,7 @@ section h2 {
 }
 
 .no-battery {
-  grid-template: "pick" "info" / 1fr;
+  grid-template: "pick" "info" / minmax(0, 1fr);
   padding-left: 28px;
 }
 
@@ -2602,7 +2612,7 @@ footer {
     margin-bottom: 8px;
   }
   .series {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 2px;
     border-radius: 12px;
   }
@@ -2612,7 +2622,8 @@ footer {
   }
   .quote,
   .no-battery {
-    grid-template: "pick" "photo" "info" "specs" / 1fr;
+    /* minmax(0, 1fr): nội dung không đẩy khung rộng quá màn hình */
+    grid-template: "pick" "photo" "info" "specs" / minmax(0, 1fr);
     gap: 14px;
     border-radius: 16px;
     margin-top: 10px;
@@ -2860,11 +2871,12 @@ footer {
   font-weight: 700;
   line-height: 1.16;
   letter-spacing: -0.035em;
-  white-space: nowrap;
 }
 
+/* Mỗi cụm chữ không gãy giữa chừng, nhưng hai cụm đầu được xuống hàng khi máy để chữ to */
 .opening .line {
   display: block;
+  white-space: nowrap;
   overflow: hidden;
   padding-bottom: 0.06em;
 }
@@ -2950,7 +2962,7 @@ footer {
 @media (max-width: 760px) {
   .opening {
     --title: clamp(21px, 7.3vw, 52px);
-    grid-template-columns: 68px 1fr;
+    grid-template-columns: 68px minmax(0, 1fr);
     gap: 0 14px;
     padding-top: 24px;
     padding-bottom: 28px;

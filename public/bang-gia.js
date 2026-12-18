@@ -110,7 +110,9 @@ document.querySelectorAll('.picker').forEach((picker) => {
   const label = (group) => {
     const names = groups.get(group).map((m) => m.short);
     if (/^\d|^SE/.test(group) || names.includes(group)) return `iPhone ${group}`;
-    return names.length === 1 ? `iPhone ${names[0]}` : [...new Set(names.map((n) => n.split(' ')[0]))].join(', ');
+    // Tên dài như XS Max bỏ chữ iPhone cho vừa ô trên điện thoại, giống nhãn XS, XR bên pin
+    if (names.length === 1) return names[0].includes(' ') ? names[0] : `iPhone ${names[0]}`;
+    return [...new Set(names.map((n) => n.split(' ')[0]))].join(', ');
   };
   series.append(...[...groups.keys()].map((group) => button(group, label(group), () => showGroup(group))));
   const models = [...groups.values()].flat();

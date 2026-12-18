@@ -86,7 +86,7 @@ export function renderPrices({ note, models }) {
           <h3 class="level"><span>1</span>Chọn dòng máy</h3>
           <div class="series" role="group" aria-label="Chọn dòng iPhone"></div>
           <div class="quote">
-            <div class="quote-media"><img class="quote-photo" width="1254" height="1254" alt=""><span class="price-badge"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3z"/></svg>Giá cực tốt</span></span></div>
+            <div class="quote-media"><img class="quote-photo" width="1254" height="1254" alt=""></div>
             <div class="quote-pick">
               <h3 class="level"><span>2</span><b>Chọn phiên bản</b></h3>
               <div class="versions" role="group" aria-label="Chọn phiên bản"></div>
