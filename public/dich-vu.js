@@ -11,6 +11,10 @@
   function show(id) {
     const chosen = parts.find((part) => part.id === id) ?? parts.find((part) => part.id === 'thay-pin');
     parts.forEach((part) => { part.hidden = part !== chosen; });
+    // Quy trình và câu hỏi thường gặp dùng chung: chỉ hiện dòng thuộc dịch vụ đang chọn
+    document.querySelectorAll('[data-for]').forEach((item) => {
+      item.hidden = !item.dataset.for.split(' ').includes(chosen.id);
+    });
     document.querySelectorAll('.services a').forEach((link) => {
       if (link.hash === `#${chosen.id}`) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');

@@ -294,7 +294,10 @@
         <ol class="steps">
           <li><span class="step-num">1</span><h3>Kiểm tra</h3><p>Xem lỗi và thử các chức năng của máy.</p></li>
           <li><span class="step-num">2</span><h3>Báo giá</h3><p>Báo giá theo đời máy, bạn đồng ý mới làm.</p></li>
-          <li><span class="step-num">3</span><h3>Sửa chữa</h3><p>Riêng thay pin thường mất 30–60 phút, bạn có thể ngồi chờ.</p></li>
+          <li><span class="step-num">3</span><h3>Sửa chữa</h3>
+            <p data-for="thay-pin">Thay pin thường mất 30–60 phút, bạn có thể ngồi chờ.</p>
+            <p data-for="thay-man-hinh">Thay màn khoảng 30 phút, bạn ngồi xem thợ làm.</p>
+            <p data-for="ep-kinh thay-lung sua-loi chua-ro-loi">Thợ sửa đúng phần việc bạn đã đồng ý.</p></li>
           <li><span class="step-num">4</span><h3>Bàn giao</h3><p>Kiểm tra lại máy cùng bạn và giao phiếu bảo hành.</p></li>
         </ol>
       </div>
@@ -304,19 +307,40 @@
       <div class="container">
         <h2>Câu hỏi thường gặp</h2>
         <div class="faq">
-          <details>
+          <!-- Mỗi câu hỏi có data-for là các dịch vụ nó thuộc về, dich-vu.js chỉ hiện câu của dịch vụ đang chọn -->
+          <details data-for="thay-man-hinh">
+            <summary>Màn Soft OLED có giống màn zin không?</summary>
+            <p>Màn Soft OLED dùng tấm nền dẻo cùng kiểu màn zin của iPhone, nên viền mỏng, màu đen sâu, cầm và vuốt gần như màn zin. Đây là màn linh kiện thay thế của thương hiệu Tiger, không phải màn do Apple sản xuất, nên màu sắc và độ sáng có thể chênh nhẹ khi đặt cạnh màn zin.</p>
+          </details>
+          <details data-for="thay-man-hinh">
+            <summary>Sau khi thay, máy có báo thông báo về màn hình không?</summary>
+            <p>Từ iPhone 11 trở lên, trong Cài đặt có thể hiện dòng không xác minh được màn hình là bộ phận chính hãng của Apple. Thông báo này xuất hiện với mọi màn không do Apple thay, máy vẫn dùng bình thường.</p>
+          </details>
+          <details data-for="thay-man-hinh">
+            <summary>Thay màn có mất dữ liệu không?</summary>
+            <p>Không. Thay màn không đụng tới bộ nhớ máy, ảnh, danh bạ và ứng dụng giữ nguyên. Thay xong trong khoảng 30 phút, bạn ngồi xem thợ làm.</p>
+          </details>
+          <details data-for="thay-man-hinh">
+            <summary>Màn bị sọc, chảy mực sau khi thay có được bảo hành không?</summary>
+            <p>Shop bảo hành cảm ứng 12 tháng, lỗi cảm ứng thì đổi màn mới. Phần hiển thị như sọc, chảy mực, điểm chết không được bảo hành, vì các lỗi này thường do máy bị rơi, va đập hay đè mạnh.</p>
+          </details>
+          <details data-for="thay-man-hinh">
+            <summary>Giá trên web đã gồm hết chưa?</summary>
+            <p>Rồi. Giá thay màn trên web đã gồm linh kiện và công thay, không phát sinh thêm. Bạn mang máy tới, shop kiểm tra và báo giá miễn phí, bạn đồng ý mới làm.</p>
+          </details>
+          <details data-for="thay-pin">
             <summary>Pin Molithor có phải pin chính hãng không?</summary>
             <p>Có. Đây là pin chính hãng của thương hiệu Molithor, có nguồn gốc rõ ràng và được bảo hành tại cửa hàng. Pin Molithor là pin thay thế dung lượng cao, không phải pin do Apple sản xuất.</p>
           </details>
-          <details>
+          <details data-for="thay-pin">
             <summary>Sau khi thay, máy có báo thông báo về pin không?</summary>
             <p>Từ iPhone XS trở lên, iOS có thể báo không xác minh được pin Apple chính hãng, và có thể không hiện phần trăm tình trạng pin. Thông báo này xuất hiện với các loại pin không do Apple sản xuất, máy vẫn sạc và dùng bình thường. Theo Molithor, pin chưa chạy chẩn đoán thì máy hiện “Pin không xác định”. Pin cho iPhone 12 trở lên và SE 2022 là bản hỗ trợ chẩn đoán.</p>
           </details>
-          <details>
+          <details data-for="thay-pin">
             <summary>Pin dung lượng cao có làm máy nóng không?</summary>
             <p>Máy có thể ấm hơn một chút khi sạc. Bạn nên dùng củ sạc và cáp đạt chuẩn, tránh vừa sạc vừa chơi game nặng.</p>
           </details>
-          <details>
+          <details data-for="thay-pin">
             <summary>Dùng pin mới thế nào cho bền?</summary>
             <p>Tháng đầu, mỗi lần sạc bạn nên sạc đầy 100%. Sau đó sạc lại khi còn khoảng 20%, tránh để máy cạn pin. Dùng củ sạc và cáp đạt chuẩn, hạn chế vừa sạc vừa chơi game nặng.</p>
           </details>
