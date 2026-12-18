@@ -150,7 +150,7 @@ export function renderScreens() {
           <div class="quote screen-quote">
             <div class="screen-visual">
               <img src="/images/man-tiger.jpg" width="1000" height="1000" loading="lazy" alt="Hộp màn hình Tiger TGR Screen, công nghệ Soft OLED">
-              <p class="screen-tag"><span class="screen-kind">Soft OLED</span><b class="screen-hz"></b><span class="screen-flex">Tấm nền dẻo</span></p>
+              <p class="screen-tag"><span class="screen-kind">Màn hình</span><b class="screen-oled">Soft<br>OLED</b><span class="screen-hz"></span><span class="screen-flex">Tấm nền dẻo</span></p>
             </div>
             <div class="quote-pick">
               <h3 class="level"><span>2</span><b>Chọn phiên bản</b></h3>

@@ -1118,7 +1118,7 @@ section h2 {
 /* Nhãn bên phải hộp, cùng kiểu nhãn dung lượng in trên ảnh pin: dòng nhỏ có gạch hai bên, số lớn in nghiêng, viên thuốc viền */
 .screen-tag {
   position: absolute;
-  top: 13%;
+  top: 11%;
   left: 60%;
   right: 3%;
   display: flex;
@@ -1147,10 +1147,23 @@ section h2 {
   background: currentColor;
 }
 
-.screen-hz {
-  font-size: clamp(30px, 5.2vw, 56px);
+/* Chữ Soft OLED là điểm nhấn: to nhất, màu vàng đồng như con hổ trên hộp */
+.screen-oled {
+  font-size: clamp(32px, 5.4vw, 58px);
   font-weight: 800;
   letter-spacing: -0.03em;
+  line-height: 0.95;
+  background: linear-gradient(170deg, #e0b25a 0%, #b07a26 55%, #7a4f14 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0 4px 2px;
+}
+
+.screen-hz {
+  font-size: clamp(17px, 2.6vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 
