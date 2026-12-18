@@ -202,30 +202,8 @@ nav {
   background-image: url("/images/tiktok.svg");
 }
 
-/* Nút chỉ có logo (Facebook cạnh nút Zalo ở bảng giá) */
-.socials {
-  align-items: center;
-}
-
-.btn-round {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border-color: var(--bg-soft);
-  background: var(--bg-soft);
-  font-size: 0;
-}
-
-.btn.btn-round::before {
-  width: 26px;
-  height: 26px;
-  margin: 0;
-}
-
-/* Trang chủ: Facebook và TikTok là nút phẳng nền xám nhạt có logo và chữ, cạnh nút Zalo xanh */
-.socials .btn-light {
+/* Nút phụ nền xám nhạt có logo và chữ (Facebook, TikTok cạnh nút Zalo xanh) */
+.btn-light {
   color: var(--text);
   background: var(--bg-soft);
   border-color: var(--bg-soft);
@@ -876,12 +854,17 @@ section h2 {
 }
 
 /* Nút đặt lịch: Zalo là nút chính, Facebook là nút tròn chỉ có logo như ở trang chủ */
+/* Zalo và Facebook cùng hàng khi đủ chỗ, thiếu chỗ thì Facebook xuống hàng dưới, chữ không bị gãy */
 .quote-chat {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: 18px;
+}
+
+.quote-chat .btn {
+  flex: 1 1 auto;
+  white-space: nowrap;
 }
 
 .option {
@@ -2647,6 +2630,7 @@ footer {
     top: 2%;
   }
   .quote-chat {
+    gap: 8px;
     margin-top: 14px;
   }
   .battery-specs {
@@ -3416,7 +3400,7 @@ summary {
     border-color: var(--accent);
     color: #fff;
   }
-  .btn-round:not(:disabled):hover {
+  .btn-light:not(:disabled):hover {
     background: #e8e8ed;
     border-color: #e8e8ed;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);

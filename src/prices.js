@@ -102,7 +102,7 @@ export function renderPrices({ note, models }) {
               </div>
               <div class="quote-chat">
                 <a href="https://zalo.me/0933309192" class="btn" target="_blank" rel="noopener">Nhắn Zalo đặt lịch</a>
-                <a href="https://m.me/molithorhcm" class="btn btn-round" target="_blank" rel="noopener" aria-label="Nhắn Facebook đặt lịch" title="Nhắn Facebook đặt lịch">Facebook</a>
+                <a href="https://m.me/molithorhcm" class="btn btn-light" target="_blank" rel="noopener">Facebook</a>
               </div>
               <form class="callback">
                 <label for="so-goi-lai">Hoặc để lại số, shop gọi lại cho bạn</label>
@@ -181,7 +181,7 @@ export function renderScreens() {
               </div>
               <div class="quote-chat">
                 <a href="https://zalo.me/0933309192" class="btn" target="_blank" rel="noopener">Nhắn Zalo đặt lịch</a>
-                <a href="https://m.me/molithorhcm" class="btn btn-round" target="_blank" rel="noopener" aria-label="Nhắn Facebook đặt lịch" title="Nhắn Facebook đặt lịch">Facebook</a>
+                <a href="https://m.me/molithorhcm" class="btn btn-light" target="_blank" rel="noopener">Facebook</a>
               </div>
               <form class="callback">
                 <label for="so-goi-lai-man-hinh">Hoặc để lại số, shop gọi lại cho bạn</label>
