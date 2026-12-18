@@ -211,7 +211,7 @@ export function renderScreens() {
 
 /* ---------- Ảnh báo giá gửi khách (public/bao-gia.js) ---------- */
 
-// Giá thay pin từng đời máy kèm dung lượng pin, để trang quản lý vẽ ảnh báo giá gửi qua Zalo
+// Giá thay pin (kèm dung lượng pin) và giá thay màn từng đời máy, để trang quản lý vẽ ảnh báo giá gửi qua Zalo
 export async function quote(env) {
   const { note, models } = await read(env);
   return {
@@ -221,6 +221,11 @@ export async function quote(env) {
       const battery = batteries.get(m.name);
       return { name: m.name, options: m.pin ?? [], capacity: battery?.capacity ?? null, original: battery?.original ?? null };
     }),
+    // Giá thay màn hình Tiger Soft OLED, cho phần báo giá thay màn
+    screens: {
+      warranty: screenData.WARRANTY,
+      models: screenData.screenList.map((s) => ({ name: s.name, price: s.price, hz120: Boolean(s.hz120), group: s.group ?? null })),
+    },
   };
 }
 

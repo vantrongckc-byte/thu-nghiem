@@ -884,7 +884,7 @@ label,
   font-size: 14px;
 }
 
-/* Báo giá thay pin cho khách (public/bao-gia.js) */
+/* Báo giá thay pin, thay màn hình cho khách (public/bao-gia.js) */
 .quote-series {
   display: flex;
   flex-wrap: wrap;
@@ -909,6 +909,12 @@ label,
 .quote-series button[aria-pressed="true"] {
   background: var(--text);
   color: #fff;
+}
+
+/* Hàng chọn dịch vụ tách khỏi hàng dòng máy bằng một đường kẻ mảnh */
+.quote-kind + .quote-series {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
 }
 
 .quote-models button {
