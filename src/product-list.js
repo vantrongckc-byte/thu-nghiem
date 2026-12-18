@@ -75,8 +75,26 @@ const card = (p, heading, slides = false) => `<a class="phone${p.sold ? ' sold' 
             <span class="price-line"><strong>${price(p)}</strong>${reactSummary(p.reactions)}</span>
           </a>`;
 
-// Dòng máy cho mục lọc iPhone / Android ở trang Sản phẩm
-const kindOf = (p) => (/\biphone\b/i.test(p.name) ? 'iphone' : 'android');
+// Trang Sản phẩm chia máy còn hàng thành từng hàng theo loại, đoán từ tên máy:
+// tên có iPad, Tab, Pad (Galaxy Tab, Xiaomi Pad...) là máy tính bảng, có iPhone là iPhone, còn lại là Android.
+// Muốn thêm loại mới (đồng hồ, tai nghe...) thì thêm một dòng vào đây, loại nào không có máy thì tự ẩn.
+const GROUPS = [
+  { key: 'iphone', title: 'iPhone' },
+  { key: 'android', title: 'Điện thoại Android' },
+  { key: 'tablet', title: 'Máy tính bảng' },
+];
+const kindOf = (p) => {
+  if (/\b(ipad|tab|pad|matepad)\b/i.test(p.name)) return 'tablet';
+  return /\biphone\b/i.test(p.name) ? 'iphone' : 'android';
+};
+
+const shelf = (id, title, list, note = '') => `
+      <div class="shelf" id="${id}">
+        <div class="shelf-head"><h2>${title}</h2><span>${list.length} máy</span></div>${note}
+        <ul class="products">${list.map((p) => `
+          <li id="may-${esc(p.id)}">${card(p, 'h3')}</li>`).join('')}
+        </ul>
+      </div>`;
 
 export function renderProducts(products) {
   if (!products.length) {
@@ -86,27 +104,19 @@ export function renderProducts(products) {
         <div class="actions contact-actions">${chatButtons()}</div>
       </div>`;
   }
-  // Một hàng lọc: Tất cả / iPhone / Android tính máy còn hàng; Đã bán chỉ hiện khi có máy đã bán.
-  // Dòng máy không có máy thì ẩn nút; chỉ còn mỗi nút Tất cả thì ẩn cả hàng.
+  // Mỗi loại một hàng có tiêu đề riêng, máy đã bán gom xuống cuối trang
   const available = products.filter((p) => !p.sold);
-  const sold = products.length - available.length;
-  const iphones = available.filter((p) => kindOf(p) === 'iphone').length;
-  const androids = available.length - iphones;
-  const choice = (key, label, count) => `<button type="button" data-kind="${key}" aria-pressed="${key === 'all'}">${label}<span class="count">${count}</span></button>`;
-  const choices = [
-    choice('all', 'Tất cả', available.length),
-    iphones && androids ? choice('iphone', 'iPhone', iphones) : '',
-    iphones && androids ? choice('android', 'Android', androids) : '',
-    sold ? choice('sold', 'Đã bán', sold) : '',
-  ].filter(Boolean);
-  return `
-      ${choices.length > 1 ? `<div class="filters" role="group" aria-label="Lọc máy">
-        ${choices.join('\n        ')}
-      </div>` : ''}
-      <ul class="products">${products.map((p) => `
-        <li id="may-${esc(p.id)}" data-sold="${p.sold}" data-kind="${kindOf(p)}">${card(p, 'h2')}</li>`).join('')}
-      </ul>
-      <p class="empty" id="no-match" hidden>Hiện không có máy nào trong mục này.</p>`;
+  const sold = products.filter((p) => p.sold);
+  const shelves = GROUPS.map(({ key, title }) => {
+    const list = available.filter((p) => kindOf(p) === key);
+    return list.length ? shelf(key, title, list) : '';
+  }).join('');
+  const none = available.length ? '' : `
+      <div class="empty">
+        <p>Máy đang về thêm. Bạn nhắn Zalo hoặc Facebook để hỏi máy shop đang có nhé.</p>
+        <div class="actions contact-actions">${chatButtons()}</div>
+      </div>`;
+  return none + shelves + (sold.length ? shelf('da-ban', 'Đã bán gần đây', sold) : '');
 }
 
 // Dải máy còn hàng, vuốt ngang để xem. Không còn máy nào thì ẩn cả phần này.

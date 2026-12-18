@@ -2084,42 +2084,31 @@ section h2 {
   padding-bottom: 64px;
 }
 
-/* Hàng lọc trang Sản phẩm: một thanh xám, mục đang chọn là ô trắng (giống ô chọn dòng máy ở trang sửa chữa) */
-.filters {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  max-width: 100%;
-  background: #e6e6eb;
-  border-radius: 12px;
-  padding: 4px;
-  margin-bottom: 24px;
+/* Trang Sản phẩm: mỗi loại máy một hàng có tiêu đề (iPhone, Android, máy tính bảng, đã bán) */
+.shelf + .shelf {
+  margin-top: 56px;
 }
 
-.filters button {
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
+.shelf-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.shelf-head h2 {
+  font-size: 26px;
+}
+
+.shelf-head span {
   color: var(--muted);
-  background: none;
-  border: 0;
-  border-radius: 9px;
-  padding: 8px 18px;
-  min-height: 40px;
-  white-space: nowrap;
-  cursor: pointer;
+  font-size: 15px;
 }
 
-.filters .count {
-  font-weight: 500;
-  margin-left: 4px;
-  opacity: 0.7;
-}
-
-.filters button[aria-pressed="true"] {
-  background: var(--bg);
-  color: var(--text);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+.empty + .shelf {
+  margin-top: 40px;
 }
 
 .products {
@@ -2930,18 +2919,14 @@ footer {
   .foot > :first-child {
     grid-column: 1 / -1;
   }
-  /* Điện thoại: hàng lọc nằm một dòng, các mục chia đều bề ngang, nhiều mục quá thì vuốt ngang */
-  .filters {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
+  .shelf + .shelf {
+    margin-top: 40px;
+  }
+  .shelf-head {
     margin-bottom: 16px;
   }
-  .filters button {
-    flex: 1 0 auto;
-    font-size: 14px;
-    padding: 7px 10px;
+  .shelf-head h2 {
+    font-size: 22px;
   }
 }
 
@@ -3518,7 +3503,6 @@ summary {
 }
 
 .btn,
-.filters button,
 .series button,
 .versions button,
 .services a,
@@ -3612,7 +3596,6 @@ summary {
     color: var(--accent);
   }
 
-  .filters button:not([aria-pressed="true"]):hover,
   .series button:not([aria-pressed="true"]):hover {
     background-color: rgba(255, 255, 255, 0.6);
   }
@@ -3636,7 +3619,6 @@ summary {
 /* Chuyển động, bỏ qua với máy đã bật chế độ giảm chuyển động */
 @media (prefers-reduced-motion: no-preference) {
   .btn:not(:disabled):active,
-  .filters button:active,
   .series button:active,
   .versions button:active,
   .services a:active,
