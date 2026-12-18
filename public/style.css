@@ -224,6 +224,31 @@ nav {
   margin: 0;
 }
 
+/* Trang chủ: 3 nút liên hệ có độ bóng cho chiều sâu: ánh sáng phía trên, mép dưới đậm hơn, bóng đổ mềm */
+.socials .btn {
+  background: linear-gradient(180deg, #2f8ff2 0%, #0071e3 55%, #0062c8 100%);
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -2px 0 rgba(0, 40, 100, 0.25),
+    0 2px 3px rgba(0, 60, 140, 0.2),
+    0 8px 18px rgba(0, 113, 227, 0.3);
+}
+
+.socials .btn.btn-round {
+  background: linear-gradient(180deg, #ffffff 0%, #f3f3f6 60%, #e9e9ee 100%);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -2px 0 rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 2px 3px rgba(0, 0, 0, 0.08),
+    0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.socials .btn::before {
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.18));
+}
+
 /* Tiêu đề bảng giá pin có logo Molithor */
 .brand-title {
   display: flex;
