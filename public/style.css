@@ -2373,13 +2373,18 @@ section h2 {
 
 /* Dải máy ở trang chủ: ảnh xếp chồng, ảnh sau mờ dần hiện đè lên ảnh trước (public/slide-anh.js).
    Chỉ đổi độ mờ, không phóng to thu nhỏ, để mắt không bị giật. */
+/* Ảnh tự chuyển (slide-anh.js): ảnh mới trượt vào từ bên phải, ảnh cũ trượt ra bên trái */
 .photo.slides img {
-  transition: opacity 1.8s cubic-bezier(0.45, 0, 0.55, 1);
-  will-change: opacity;
+  transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
 }
 
 .photo.slides img.next {
-  opacity: 0;
+  transform: translateX(100%);
+}
+
+.photo.slides img.gone {
+  transform: translateX(-100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

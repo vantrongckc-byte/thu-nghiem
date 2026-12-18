@@ -1,11 +1,12 @@
-// Trang chủ, dải "Máy đang bán": mỗi thẻ máy tự chuyển qua các ảnh của máy, ảnh sau mờ dần hiện lên.
-// Ảnh đầu luôn nằm dưới cùng; ảnh sau hiện đè lên ảnh trước rồi ảnh trước mới ẩn, nên không bị chớp.
+// Trang chủ, dải "Máy đang bán": mỗi thẻ máy tự chuyển qua các ảnh của máy.
+// Ảnh mới trượt vào từ bên phải, ảnh đang hiện trượt ra bên trái (style.css: .photo.slides img).
+// Ảnh chờ nằm sẵn bên phải (.next); ảnh vừa trượt ra được đưa thầm về bên phải để dùng lại.
 // Ảnh được tải và giải mã xong trước khi chuyển để không khựng giữa chừng.
 // Chỉ chạy khi thẻ đang nằm trong màn hình. Khách chọn giảm chuyển động thì giữ ảnh đầu.
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const STEP = 4500;
-  const FADE = 1800; // khớp thời gian mờ dần trong style.css (.photo.slides img)
+  const SLIDE = 1200; // khớp thời gian trượt trong style.css
   const visible = new Set();
   const watcher = new IntersectionObserver((entries) => {
     for (const e of entries) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
@@ -22,6 +23,15 @@
     return false;
   };
 
+  // Đưa ảnh về chỗ chờ bên phải mà không chạy hiệu ứng
+  const park = (image) => {
+    image.style.transition = 'none';
+    image.classList.remove('gone');
+    image.classList.add('next');
+    image.getBoundingClientRect();
+    image.style.transition = '';
+  };
+
   document.querySelectorAll('.photo.slides').forEach((frame, n) => {
     const images = [...frame.querySelectorAll('img')];
     let current = 0;
@@ -33,12 +43,9 @@
       const next = (current + 1) % images.length;
       if (!ready(images[next])) return; // ảnh chưa sẵn sàng thì chờ lượt sau
       const previous = images[current];
-      if (next === 0) {
-        previous.classList.add('next'); // ảnh trên cùng mờ đi, lộ lại ảnh đầu
-      } else {
-        images[next].classList.remove('next');
-        if (current) setTimeout(() => previous.classList.add('next'), FADE + 100);
-      }
+      images[next].classList.remove('next');
+      previous.classList.add('gone');
+      setTimeout(() => park(previous), SLIDE + 100);
       ready(images[(next + 1) % images.length]);
       current = next;
     };

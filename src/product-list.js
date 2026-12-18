@@ -55,7 +55,7 @@ const reactionBar = (counts = {}) => `<div class="reactions">
               <p class="reaction-note" role="status"></p>
             </div>`;
 
-// Nhiều ảnh xếp chồng trong một khung, public/slide-anh.js cho chúng lần lượt hiện ra (mờ dần sang ảnh sau)
+// Nhiều ảnh xếp chồng trong một khung, public/slide-anh.js cho chúng lần lượt trượt vào từ bên phải
 const MAX_SLIDES = 5;
 const slideshow = (p) => `<span class="photo slides">${p.images.slice(0, MAX_SLIDES).map((url, i) => {
   const position = cropPosition(p.focus?.[url]);
