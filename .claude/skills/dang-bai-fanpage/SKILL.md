@@ -95,9 +95,12 @@ Khi chủ cửa hàng nhờ sửa bài: bấm "..." ở góc bài → "Chỉnh s
 Nhắc chủ cửa hàng: trong trang quản lý, mở "Đăng lên fanpage" của máy đó rồi bấm "Máy này đã đăng rồi" để nút không mời đăng lần nữa.
 
 ## 6. Trang tìm hiểu dòng máy
-Mỗi dòng máy shop bán đều có trang tìm hiểu riêng (như `/iphone-air`), kiểu trang giới thiệu của hãng. Máy mới thuộc dòng chưa có trang thì tự làm luôn, không cần hỏi:
-1. Xem `GUIDES` trong `src/guides.js`. Tên máy khớp `match` của một mục là đã có trang, bỏ qua bước này.
-2. Tra thông số đúng đời máy trên trang thông số của hãng và Wikipedia (bản thường và bản Pro, bản 4G và 5G là các máy khác nhau). Thông số nào chưa có nguồn thì không ghi. Thông tin riêng của từng máy (bảo hành, phụ kiện kèm, tình trạng) không đưa vào trang dòng máy.
+Mỗi dòng máy shop bán đều có trang tìm hiểu riêng (như `/iphone-air`), kiểu trang giới thiệu của hãng. Chủ cửa hàng dặn ngày 18/12/2026: đăng máy lên web là phải tự có trang tìm hiểu, không chờ nhắc. Máy mới thuộc dòng chưa có trang thì tự làm luôn, không cần hỏi, ngay khi thấy (lúc soạn bài, lúc xem danh sách máy, hay bất cứ lúc nào).
+
+**Máy đã bán vẫn giữ trang.** Trang dòng máy nằm trong mã nguồn, không phụ thuộc máy còn hay hết: hết máy thì trang tự hiện "Hiện shop chưa có sẵn..." kèm nút nhắn Zalo, lần sau shop nhập lại đời đó là trang có sẵn dùng ngay. Không bao giờ xoá mục khỏi `GUIDES` vì máy đã bán.
+
+1. Chạy `lam-bai.mjs danh-sach`, xem mọi máy (còn hàng lẫn đã bán) trong `GUIDES` của `src/guides.js`. Tên máy khớp `match` của một mục là đã có trang, bỏ qua.
+2. Tra thông số đúng đời máy trên trang thông số của hãng (ưu tiên trang Việt Nam của hãng) và Wikipedia (bản thường và bản Pro, bản 4G và 5G, bản Trung Quốc và bản quốc tế là các máy khác nhau, ví dụ pin Xiaomi 17 bản Việt Nam 6.330 mAh, bản Trung Quốc 7.000 mAh). Thông số nào chưa có nguồn thì không ghi. Thông tin riêng của từng máy (bảo hành, phụ kiện kèm, tình trạng) không đưa vào trang dòng máy.
 3. Thêm một mục vào `GUIDES`, theo cách viết của các mục sẵn có: 6 ô nổi bật, thiết kế kèm thanh so sánh (ưu tiên so với máy shop đang bán), 2 phần như camera và hiệu năng, "Cần biết trước khi mua" ghi thật các điểm yếu, hỏi đáp. `match` phải chặt để bản Pro không khớp nhầm bản thường. Thêm tên trang vào `LABELS.pages` và `PAGE_NAMES` trong `public/quan-ly.js`.
 4. Thử trên máy tính và cỡ điện thoại, rồi commit và đưa lên web như các bản sửa khác. Báo chủ cửa hàng link trang mới.
 
