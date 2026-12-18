@@ -161,7 +161,7 @@ nav {
   text-align: center;
   padding: 10px 24px;
   border: 2px solid var(--accent);
-  border-radius: 999px;
+  border-radius: 12px;
   cursor: pointer;
 }
 
@@ -273,7 +273,7 @@ nav {
   min-width: 52px;
   min-height: 44px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 10px;
   background: var(--bg);
   color: var(--text);
   font: inherit;
@@ -1122,7 +1122,7 @@ section h2 {
 }
 
 /* Nhãn Giá cực tốt ở góc trên bên trái ảnh pin và ảnh màn hình (nhãn thông số ở góc trên bên phải).
-   Tem vàng kim loại vát nghiêng, chữ in nghiêng đậm cùng kiểu nhãn "3.740 mAh" trên ảnh pin.
+   Tem vàng kim loại hình chữ nhật bo góc như mọi khung khác trên web, chữ in nghiêng đậm cùng kiểu nhãn "3.740 mAh" trên ảnh pin.
    Vệt sáng lướt qua vài giây một lần và ngôi sao nhấp nháy. */
 .price-badge {
   position: absolute;
@@ -1132,23 +1132,37 @@ section h2 {
   align-items: center;
   line-height: 1;
   overflow: hidden;
-  transform: skewX(-12deg);
   background: linear-gradient(160deg, #fff3c9 0%, #f2cd6e 30%, #cf9a35 58%, #f5d57f 82%, #e2ae4c 100%);
-  border-radius: 7px;
-  padding: 8px 10px 8px 15px;
+  border-radius: 8px;
+  padding: 8px 13px;
   box-shadow:
-    inset 0 0 0 1.5px rgba(255, 255, 255, 0.55),
-    0 0 0 1px rgba(140, 95, 25, 0.45),
-    0 8px 20px rgba(184, 130, 42, 0.4);
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -2px 0 rgba(120, 78, 16, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 0 0 1px rgba(140, 95, 25, 0.5),
+    0 2px 3px rgba(90, 58, 10, 0.25),
+    0 10px 22px rgba(184, 130, 42, 0.45);
 }
 
-/* Chữ dựng lại cho thẳng sau khi khung vát, rồi in nghiêng như nhãn trên ảnh pin */
+/* Lớp bóng ở nửa trên như mặt kim loại đánh bóng, tạo chiều sâu */
+.price-badge::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 50% 0;
+  border-radius: 8px 8px 40% 40% / 8px 8px 6px 6px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.08));
+  pointer-events: none;
+}
+
+/* Chữ in nghiêng đậm như nhãn trên ảnh pin */
 .price-badge > span {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transform: skewX(12deg);
+  position: relative;
+  z-index: 1;
   color: #241503;
+  text-shadow: 0 1px 0 rgba(255, 240, 200, 0.7);
   font-size: clamp(12.5px, 1.55vw, 16px);
   font-style: italic;
   font-weight: 800;
@@ -1258,7 +1272,7 @@ section h2 {
 
 .screen-flex {
   border: 1.5px solid currentColor;
-  border-radius: 999px;
+  border-radius: 5px;
   padding: 2px 10px;
   font-size: clamp(10px, 1.2vw, 13px);
   font-weight: 600;
@@ -1334,7 +1348,7 @@ section h2 {
   color: #fff;
   font-size: 12px;
   font-weight: 600;
-  border-radius: 999px;
+  border-radius: 6px;
   padding: 4px 10px;
 }
 
@@ -1904,7 +1918,7 @@ section h2 {
   background: var(--bg);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 9px;
   padding: 8px 16px;
   min-height: 44px;
   cursor: pointer;
@@ -2026,7 +2040,7 @@ section h2 {
   right: 12px;
   background: rgba(0, 0, 0, 0.6);
   color: #fff;
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 13px;
   font-weight: 600;
   line-height: 1;
@@ -2095,7 +2109,7 @@ section h2 {
 .state {
   background: #e6f4ea;
   color: var(--green);
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 13px;
   font-weight: 600;
   line-height: 1;
@@ -3515,7 +3529,7 @@ summary {
   flex-wrap: wrap;
   gap: 2px;
   background: var(--bg-soft);
-  border-radius: 999px;
+  border-radius: 12px;
   padding: 4px;
 }
 

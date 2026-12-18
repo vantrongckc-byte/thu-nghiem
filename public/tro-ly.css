@@ -12,7 +12,7 @@
   color: #fff;
   background: var(--text);
   border: 0;
-  border-radius: 999px;
+  border-radius: 14px;
   padding: 0 13px;
   height: 48px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
@@ -173,7 +173,7 @@ footer {
   color: var(--accent);
   background: var(--bg);
   border: 1px solid var(--accent);
-  border-radius: 999px;
+  border-radius: 10px;
   padding: 8px 14px;
   min-height: 40px;
   cursor: pointer;
@@ -217,7 +217,7 @@ footer {
   color: var(--text);
   background: var(--bg);
   border: 1px solid #c7c7cc;
-  border-radius: 999px;
+  border-radius: 12px;
   padding: 0 16px;
 }
 
@@ -227,7 +227,7 @@ footer {
   height: 44px;
   background: var(--accent);
   border: 0;
-  border-radius: 50%;
+  border-radius: 12px;
   cursor: pointer;
 }
 
