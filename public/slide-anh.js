@@ -32,7 +32,8 @@
     image.style.transition = '';
   };
 
-  document.querySelectorAll('.photo.slides').forEach((frame, n) => {
+  const steps = [];
+  document.querySelectorAll('.photo.slides').forEach((frame) => {
     const images = [...frame.querySelectorAll('img')];
     let current = 0;
     images[0].dataset.ready = '1';
@@ -50,7 +51,8 @@
       current = next;
     };
     ready(images[1]);
-    // Các thẻ lệch nhịp nhau để không đổi ảnh cùng lúc
-    setTimeout(() => setInterval(step, STEP), 1200 + (n % 4) * 1100);
+    steps.push(step);
   });
+  // Mọi thẻ chuyển ảnh cùng một lúc cho đỡ rối mắt
+  setInterval(() => steps.forEach((step) => step()), STEP);
 })();
