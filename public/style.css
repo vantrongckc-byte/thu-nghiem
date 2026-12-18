@@ -1840,7 +1840,7 @@ section h2 {
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: 50%;
   background: var(--accent);
   color: #fff;
   font-weight: 700;
@@ -2590,7 +2590,6 @@ footer {
     grid-row: span 2;
     width: 28px;
     height: 28px;
-    border-radius: 8px;
     font-size: 14px;
     margin-bottom: 0;
   }
