@@ -148,14 +148,9 @@ export function renderScreens() {
           <h3 class="level"><span>1</span>Chọn dòng máy</h3>
           <div class="series" role="group" aria-label="Chọn dòng iPhone"></div>
           <div class="quote screen-quote">
-            <div class="screen-visual" aria-hidden="true">
-              <div class="screen-phone"><i class="screen-cut"></i>
-                <div class="screen-glass">
-                  <b class="screen-hz"></b>
-                  <span class="screen-kind">Soft OLED</span>
-                  <span class="screen-model"></span>
-                </div>
-              </div>
+            <div class="screen-visual">
+              <img src="/images/man-tiger.jpg" width="1000" height="1000" loading="lazy" alt="Hộp màn hình Tiger TGR Screen, công nghệ Soft OLED">
+              <p class="screen-tag"><b class="screen-hz"></b><span>Soft OLED</span></p>
             </div>
             <div class="quote-pick">
               <h3 class="level"><span>2</span><b>Chọn phiên bản</b></h3>

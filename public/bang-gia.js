@@ -56,13 +56,11 @@ document.querySelectorAll('.picker').forEach((picker) => {
     return `Chào shop, mình muốn đặt lịch thay pin ${name}.\n${battery}, ${asked ? `giá pin ${asked}` : 'nhờ shop báo giá giúp mình'}.`;
   }
 
-  // Hình minh họa màn hình: tai thỏ hoặc Dynamic Island, nhãn 60Hz / 120Hz
+  // Ảnh hộp màn Tiger có nhãn 60Hz / 120Hz theo máy đang chọn
   function showScreen(name, item) {
-    const { hz, island } = item.dataset;
-    $('.screen-visual').classList.toggle('island', island === '1');
+    const { hz } = item.dataset;
     $('.screen-visual').classList.toggle('fast', hz === '120');
     $('.screen-hz').textContent = `${hz}Hz`;
-    $('.screen-model').textContent = name;
     $('.gain b').textContent = `${hz}Hz`;
     $('.screen-smooth').textContent = hz === '120' ? 'Tần số quét 120Hz, cuộn và vuốt mượt' : 'Tần số quét 60Hz, đúng như màn gốc của máy';
     $('.battery-specs dl').innerHTML = item.querySelector('template').innerHTML;
