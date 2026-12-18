@@ -30,7 +30,7 @@ const store = (origin) => ({
     opens: '09:30',
     closes: '20:00',
   }],
-  sameAs: ['https://www.facebook.com/happyphone.com.vn', 'https://www.tiktok.com/@pinmolithorhcm'],
+  sameAs: ['https://www.facebook.com/happyphone.com.vn', 'https://www.tiktok.com/@pinmolithorhcm', 'https://www.youtube.com/@molithorhcm'],
 });
 
 // Thẻ thêm vào đầu các trang chính: địa chỉ chuẩn, ảnh khi chia sẻ lên Facebook/Zalo, thông tin cửa hàng
