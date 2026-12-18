@@ -805,8 +805,14 @@ section h2 {
   padding: 20px 28px 8px 20px;
 }
 
-.quote-photo {
+/* Ảnh pin nằm trong khung riêng để đặt nhãn Giá cực tốt lên góc ảnh */
+.quote-media {
   grid-area: photo;
+  position: relative;
+  align-self: start;
+}
+
+.quote-photo {
   display: block;
   width: 100%;
   height: auto;
@@ -1092,7 +1098,7 @@ section h2 {
   padding-left: 28px;
 }
 
-.no-battery .quote-photo,
+.no-battery .quote-media,
 .no-battery .capacity,
 .no-battery .battery-specs {
   display: none;
@@ -1113,6 +1119,40 @@ section h2 {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* Nhãn Giá cực tốt ở góc dưới bên phải ảnh pin và ảnh màn hình */
+.price-badge {
+  position: absolute;
+  right: 4%;
+  bottom: 4%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--green);
+  color: #fff;
+  font-size: clamp(12px, 1.5vw, 15px);
+  font-weight: 700;
+  line-height: 1;
+  padding: 8px 13px 8px 10px;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(27, 122, 53, 0.3);
+  white-space: nowrap;
+}
+
+/* Ảnh pin: góc phải có viên pin nên nhãn sang góc trái, chỗ bóng gương của hộp */
+.quote-media .price-badge {
+  right: auto;
+  left: 4%;
+}
+
+.price-badge svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
 }
 
 /* Nhãn bên phải hộp, cùng kiểu nhãn dung lượng in trên ảnh pin: dòng nhỏ có gạch hai bên, số lớn in nghiêng, viên thuốc viền */
