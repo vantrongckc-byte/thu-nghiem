@@ -1121,23 +1121,23 @@ section h2 {
   height: 100%;
 }
 
-/* Nhãn Giá cực tốt ở góc dưới bên trái ảnh pin và ảnh màn hình: nền đen, chữ vàng đồng in hoa,
-   cùng tông với con hổ trên hộp màn và viên pin đen. Góc trái chỉ có bóng gương nên không che sản phẩm. */
+/* Nhãn Giá cực tốt ở góc trên bên trái ảnh pin và ảnh màn hình (nhãn thông số ở góc trên bên phải):
+   nền đen, chữ vàng đồng in hoa, cùng tông với con hổ trên hộp màn và viên pin đen. */
 .price-badge {
   position: absolute;
-  left: 4%;
-  bottom: 4%;
+  left: 3.5%;
+  top: 3%;
   display: inline-flex;
   align-items: center;
   gap: 7px;
   background: #1d1d1f;
   color: #e9c16f;
-  font-size: clamp(10px, 1.2vw, 12px);
+  font-size: clamp(9.5px, 1.1vw, 11.5px);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   line-height: 1;
-  padding: 9px 15px 9px 12px;
+  padding: 7px 13px 7px 10px;
   border-radius: 999px;
   box-shadow: inset 0 0 0 1px rgba(233, 193, 111, 0.45), 0 8px 20px rgba(0, 0, 0, 0.18);
   white-space: nowrap;
@@ -2564,7 +2564,11 @@ footer {
   .quote-photo {
     aspect-ratio: 1.12;
     object-fit: cover;
+    object-position: top;
     border-radius: 10px;
+  }
+  .price-badge {
+    top: 2%;
   }
   .quote-chat {
     margin-top: 14px;
