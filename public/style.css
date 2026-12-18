@@ -1789,10 +1789,49 @@ section h2 {
 
 /* Quy trình các bước */
 .steps {
+  --step-gap: 24px;
   list-style: none;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 24px;
+  gap: var(--step-gap);
+}
+
+/* Mũi tên xám nhạt nối từ số bước này sang số bước kế tiếp: một vạch kẻ, đầu mũi tên ở cuối */
+.steps li {
+  position: relative;
+}
+
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+@media (min-width: 761px) {
+  .steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .steps li:not(:last-child)::after {
+    top: 12px;
+    left: 50px;
+    right: calc(14px - var(--step-gap));
+    height: 12px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M1.5 1.5 6.5 6l-5 4.5' fill='none' stroke='%23c7c7cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right center / 8px 12px no-repeat,
+      linear-gradient(#c7c7cc, #c7c7cc) left center / calc(100% - 2px) 2px no-repeat;
+  }
+}
+
+@media (max-width: 760px) {
+  .steps li:not(:last-child)::after {
+    top: 36px;
+    left: 8px;
+    bottom: calc(8px - var(--step-gap));
+    width: 12px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6.5l4.5-5' fill='none' stroke='%23c7c7cc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center bottom / 12px 8px no-repeat,
+      linear-gradient(#c7c7cc, #c7c7cc) center top / 2px calc(100% - 2px) no-repeat;
+  }
 }
 
 .step-num {
@@ -1801,7 +1840,7 @@ section h2 {
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: 10px;
   background: var(--accent);
   color: #fff;
   font-weight: 700;
@@ -2540,7 +2579,7 @@ footer {
     font-size: 16px;
   }
   .steps {
-    gap: 16px;
+    --step-gap: 16px;
   }
   .steps li {
     display: grid;
@@ -2551,6 +2590,7 @@ footer {
     grid-row: span 2;
     width: 28px;
     height: 28px;
+    border-radius: 8px;
     font-size: 14px;
     margin-bottom: 0;
   }
@@ -3092,8 +3132,7 @@ footer {
     gap: 40px;
   }
   .steps {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    --step-gap: 20px;
   }
   .faq {
     max-width: none;
