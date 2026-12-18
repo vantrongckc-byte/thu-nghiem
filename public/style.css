@@ -1015,6 +1015,17 @@ section h2 {
   letter-spacing: -0.01em;
 }
 
+/* 5 sao vàng trên mỗi lời khách (chỉ để trang trí, máy đọc màn hình bỏ qua) */
+.reviews blockquote::before {
+  content: "★★★★★" / "";
+  display: block;
+  color: #f5b301;
+  font-size: 18px;
+  letter-spacing: 3px;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
 .reviews p {
   color: var(--muted);
   font-size: 14px;
