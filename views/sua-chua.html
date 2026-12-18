@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/tro-ly.css">
   <script src="/cuon-trang.js" defer></script>
   <script src="/dich-vu.js" defer></script>
+  <script src="/quy-trinh.js" defer></script>
   <script src="/bang-gia.js" defer></script>
   <script src="/video.js" defer></script>
   <script src="/nhan-tin.js" defer></script>
@@ -289,16 +290,23 @@
 
     <section>
       <div class="container">
+        <p class="eyebrow-line">Quy trình rõ ràng</p>
         <h2>Quy trình sửa máy</h2>
+        <p class="steps-lead">Bạn biết giá trước khi làm và xem máy mình đang ở bước nào.</p>
+        <!-- quy-trinh.js lần lượt sáng từng bước; bấm vào bước nào thì sáng bước đó -->
         <ol class="steps">
-          <li><span class="step-num">1</span><h3>Kiểm tra</h3><p>Xem lỗi và thử các chức năng của máy.</p></li>
-          <li><span class="step-num">2</span><h3>Báo giá</h3><p>Báo giá theo đời máy, bạn đồng ý mới làm.</p></li>
-          <li><span class="step-num">3</span><h3>Sửa chữa</h3>
+          <li><span class="step-no">01</span><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span><h3>Kiểm tra</h3><p>Xem lỗi và thử các chức năng của máy.</p><span class="step-chip">Miễn phí</span></li>
+          <li><span class="step-no">02</span><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><h3>Báo giá</h3><p>Báo giá theo đời máy, bạn đồng ý mới làm.</p><span class="step-chip">Trước khi làm</span></li>
+          <li><span class="step-no">03</span><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5-3l-2.5 2.5 1 2 2 1 2.5-2.5a4 4 0 0 1-5.5 4.5L8 20a2.1 2.1 0 0 1-3-3l9-9z"/></svg></span><h3>Sửa chữa</h3>
             <p data-for="thay-pin">Thay pin thường mất 30–60 phút, bạn có thể ngồi chờ.</p>
             <p data-for="thay-man-hinh">Thay màn khoảng 30 phút, bạn ngồi xem thợ làm.</p>
-            <p data-for="ep-kinh thay-lung sua-loi chua-ro-loi">Thợ sửa đúng phần việc bạn đã đồng ý.</p></li>
-          <li><span class="step-num">4</span><h3>Bàn giao</h3><p>Kiểm tra lại máy cùng bạn và giao phiếu bảo hành.</p></li>
+            <p data-for="ep-kinh thay-lung sua-loi chua-ro-loi">Thợ sửa đúng phần việc bạn đã đồng ý.</p>
+            <span class="step-chip" data-for="thay-pin">30–60 phút</span>
+            <span class="step-chip" data-for="thay-man-hinh">Khoảng 30 phút</span>
+            <span class="step-chip" data-for="ep-kinh thay-lung sua-loi chua-ro-loi">Đúng việc đã đồng ý</span></li>
+          <li><span class="step-no">04</span><span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Bàn giao</h3><p>Kiểm tra lại máy cùng bạn và giao phiếu bảo hành.</p><span class="step-chip">Phiếu bảo hành</span></li>
         </ol>
+        <p class="steps-cta"><a href="https://zalo.me/0933309192" class="btn" target="_blank" rel="noopener">Nhắn Zalo đặt lịch kiểm tra miễn phí</a></p>
       </div>
     </section>
 
