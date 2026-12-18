@@ -25,16 +25,28 @@ Xem từng ảnh gốc và từng ảnh `1.jpg`–`4.jpg` (`xem-thu.png` không 
 - **Ảnh luôn giữ trọn, không cắt**: phần trống là nền mờ lấy từ chính ảnh đó. Chủ cửa hàng đã hai lần phàn nàn ảnh bị cắt mất máy, nên đây là mặc định.
 - `--lech -,62,-,65`: chỉ dùng khi muốn cắt sát một ảnh mà máy vẫn còn đủ đỉnh, đuôi và hai cạnh. Số là phần trăm giữ lại (0 = trái hoặc trên, 100 = phải hoặc dưới), dấu `-` là giữ trọn ảnh. Cắt xong phải mở từng ảnh `1.jpg`–`4.jpg` ra nhìn, thấy máy chạm mép thì trả về `-`.
 - `--goc`: góc đặt logo. Mặc định là dưới bên phải (`br`), đúng ý chủ cửa hàng. Chỉ đổi góc cho ảnh nào logo che mất chi tiết quan trọng của máy, ví dụ `--goc br,br,bl,br` (t/b = trên/dưới, l/r = trái/phải).
-- `--mo "..."`: câu mở đầu, viết riêng cho từng máy, đừng lặp câu của bài trước.
+- `--mo "..."`: câu mở đầu đánh vào nhu cầu của khách mua máy này, viết riêng cho từng máy, đừng lặp câu của bài trước.
 - `--them "RAM 12GB;Chip ..."`: chỉ thêm điều đọc được rõ trong ảnh của máy.
 
 Cuối bài luôn có một dòng hashtag (lệnh tự thêm): tên cửa hàng, đời máy, hãng, khu vực. Giữ khoảng 5–7 cái.
 
-Kiểu bài (chủ cửa hàng chọn ngày 17/12/2026, học từ fanpage TrueSmart): câu mở đầu nói với người mua, thông tin chính viết thành vài câu ngắn, chỉ quà tặng, bảo hành, giá có biểu tượng, cuối bài mời bình luận hoặc nhắn Zalo và ghi giờ mở cửa. Mẫu nằm trong `public/bai-dang.js`.
-- **Không chép phần mô tả hay bảng thông số chủ cửa hàng nhập vào bài** (chủ cửa hàng chê "quá tệ" ngày 18/12/2026). Thân bài chỉ một đoạn: tên máy, dung lượng, màu, xuất xứ, ngoại hình, pin, tối đa 2 câu tình trạng và 2 thông số đáng giá nhất (màn hình, chip, camera, pin). Đủ thông số để khách bấm link xem trên web.
+Kiểu bài (chủ cửa hàng chọn ngày 17/12/2026, học từ fanpage TrueSmart, chốt lại ngày 18/12/2026). Mẫu nằm trong `public/bai-dang.js`.
+
+**Mục tiêu của bài:** khách đang lướt thấy ngay điểm mạnh của máy hợp với nhu cầu của mình, dừng lại và bấm link xem thêm. Bài không phải bảng thông số. Chủ cửa hàng dặn: "soạn nội dung làm sao để khách hàng ấn tượng về điểm mạnh của sản phẩm và cảm thấy phù hợp với nhu cầu hiện tại của khách".
+
+Bố cục:
+1. **Câu mở đánh vào nhu cầu thật của khách**, thường là một câu hỏi: "Chạy xe, đi làm cả ngày mà sợ máy hết pin giữa chừng?", "Cần máy cho con học online, cả nhà xem phim?", "Hay chụp con nhỏ, chụp gia đình đi chơi mà muốn ảnh thật nét?".
+2. **2–3 dòng điểm mạnh**, mỗi dòng một biểu tượng, nói lợi ích kèm con số thật: "🔋 Pin 5.000 mAh, dùng thoải mái cả ngày, sạc nhanh 25W". Tình trạng máy, pin còn bao nhiêu %, lỗi (nếu có) viết thành một câu ngắn ngay trên.
+3. **Link "👉 Xem ảnh thật và đủ thông số"** ngay sau điểm mạnh, để khách đang tò mò bấm luôn.
+4. Quà tặng, bảo hành, giá, nơi nhận máy, lời mời nhắn Zalo, giờ mở cửa, hashtag.
+
+Bài học (chủ cửa hàng chê "quá tệ" ngày 18/12/2026):
+- **Không bao giờ chép phần mô tả hay bảng thông số chủ cửa hàng nhập vào bài.** Chọn 2–3 điểm mạnh nhất, phần còn lại để khách xem trên web.
+- Điểm mạnh phải gắn với một nhu cầu cụ thể: pin trâu cho người chạy xe, shipper, đi làm cả ngày; màn to cho ba mẹ xem YouTube, gọi video; máy tính bảng cho con học online; camera cho người hay chụp con, chụp gia đình; chip mạnh cho người chơi game; 5G giá mềm cho người nhà; mỏng nhẹ cho người thích gọn.
+- **Không bịa:** chỉ nói điều có trong thông số thật của máy hoặc đúng với đời máy. Không phóng đại kiểu "mạnh nhất", "đẹp như máy ảnh".
 - Câu nói về lỗi, trầy xước của máy thì luôn giữ, kể cả nằm trong "Thông tin thêm".
-- Xem nhanh lời bài, không làm ảnh: `node .claude/skills/dang-bai-fanpage/lam-bai.mjs bai <mã máy>`. Đọc lại, thấy dòng nào giống bảng thông số hay đoạn chép nguyên thì sửa trước khi gửi xem thử.
-- `--mo`: luôn viết câu riêng cho máy, nói điều người mua được hưởng, ngắn như "Đen. Kín đáo. Đủ sang." hay "Mỏng nhẹ nhất trong các đời iPhone, cầm cả ngày không mỏi tay". Chỉ nói điều đúng với đời máy hoặc đọc được trên trang của máy.
+- Nút trong trang quản lý tự chọn điểm mạnh theo quy tắc trong `STRENGTHS` (`public/bai-dang.js`). Khi Claude soạn bài thì viết `--mo` riêng cho máy theo đúng kiểu trên, và đọc lại cả bài: điểm mạnh nào chưa hay, chưa đúng nhu cầu của khách mua đời máy đó thì sửa trước khi gửi xem thử. Gặp kiểu máy mới mà quy tắc chưa bắt được điểm mạnh (bài chỉ ra câu mở chung) thì thêm quy tắc vào `STRENGTHS`.
+- Xem nhanh lời bài, không làm ảnh: `node .claude/skills/dang-bai-fanpage/lam-bai.mjs bai <mã máy>`.
 - Vẫn ghi giá rõ, không giấu giá như TrueSmart.
 - Chưa ghi "mở máy kiểm tra trước khi nhận", "1 đổi 1 trong X ngày", "trả góp" khi chủ cửa hàng chưa xác nhận các chính sách này.
 
@@ -46,7 +58,7 @@ Giọng viết thân thiện, xưng "em". Không bịa tình trạng, bảo hàn
 Chủ cửa hàng không muốn phải đi sửa lỗi sau mỗi lần đăng. Tự tìm và sửa hết, đừng đợi nhắc:
 - Mở từng ảnh `1.jpg`–`4.jpg`: thấy trọn máy, logo không che chi tiết quan trọng, có ảnh mặt sau và ảnh màn hình sáng nếu máy có.
 - Mọi ảnh trên trang của máy, kể cả ảnh không đăng: không lộ số IMEI, số sê-ri, số điện thoại. Có thì báo và xin gỡ.
-- Lời bài: ngắn như mẫu TrueSmart, không có danh sách thông số, không có dòng thừa lúc chép bài (ví dụ "Mẫu đăng nhanh"), không lặp số điện thoại, giá và tình trạng đúng với trang của máy.
+- Lời bài: ngắn như mẫu TrueSmart, câu mở nói đúng nhu cầu của khách, 2–3 điểm mạnh có con số thật, không có danh sách thông số, không có dòng thừa lúc chép bài (ví dụ "Mẫu đăng nhanh"), không lặp số điện thoại, giá và tình trạng đúng với trang của máy.
 - Máy chủ cửa hàng tự đăng bằng nút: mở bài trên fanpage xem lại theo đúng các ý trên.
 
 ## 3. Cho xem thử
