@@ -129,6 +129,12 @@ if (command === 'danh-sach') {
     const p = await readPhone(path);
     console.log(`${p.id}  ${p.name}  |  ${p.images.length} ảnh  |  ${p.available ? 'còn hàng' : 'đã bán'}  |  ${done[p.id] ? `đã đăng ${done[p.id].ngay}` : p.posted ? 'đã đăng bằng trang quản lý' : 'CHƯA ĐĂNG'}`);
   }
+} else if (command === 'bai') {
+  // Chỉ in lời bài để xem nhanh, không làm ảnh
+  const path = (await paths()).find((x) => x.endsWith(id));
+  if (!path) throw new Error('Không thấy máy này trên web.');
+  const p = await readPhone(path);
+  console.log(writePost(toProduct(p), p.url, { opening: option('mo') ?? (third === '--mo' ? rest[0] : undefined) }));
 } else if (command === 'tao') {
   const path = (await paths()).find((x) => x.endsWith(id));
   if (!path || !third) throw new Error('Không thấy máy này trên web, hoặc thiếu thư mục ra.');

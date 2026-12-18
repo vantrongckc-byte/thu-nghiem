@@ -31,6 +31,9 @@ Xem từng ảnh gốc và từng ảnh `1.jpg`–`4.jpg` (`xem-thu.png` không 
 Cuối bài luôn có một dòng hashtag (lệnh tự thêm): tên cửa hàng, đời máy, hãng, khu vực. Giữ khoảng 5–7 cái.
 
 Kiểu bài (chủ cửa hàng chọn ngày 17/12/2026, học từ fanpage TrueSmart): câu mở đầu nói với người mua, thông tin chính viết thành vài câu ngắn, chỉ quà tặng, bảo hành, giá có biểu tượng, cuối bài mời bình luận hoặc nhắn Zalo và ghi giờ mở cửa. Mẫu nằm trong `public/bai-dang.js`.
+- **Không chép phần mô tả hay bảng thông số chủ cửa hàng nhập vào bài** (chủ cửa hàng chê "quá tệ" ngày 18/12/2026). Thân bài chỉ một đoạn: tên máy, dung lượng, màu, xuất xứ, ngoại hình, pin, tối đa 2 câu tình trạng và 2 thông số đáng giá nhất (màn hình, chip, camera, pin). Đủ thông số để khách bấm link xem trên web.
+- Câu nói về lỗi, trầy xước của máy thì luôn giữ, kể cả nằm trong "Thông tin thêm".
+- Xem nhanh lời bài, không làm ảnh: `node .claude/skills/dang-bai-fanpage/lam-bai.mjs bai <mã máy>`. Đọc lại, thấy dòng nào giống bảng thông số hay đoạn chép nguyên thì sửa trước khi gửi xem thử.
 - `--mo`: luôn viết câu riêng cho máy, nói điều người mua được hưởng, ngắn như "Đen. Kín đáo. Đủ sang." hay "Mỏng nhẹ nhất trong các đời iPhone, cầm cả ngày không mỏi tay". Chỉ nói điều đúng với đời máy hoặc đọc được trên trang của máy.
 - Vẫn ghi giá rõ, không giấu giá như TrueSmart.
 - Chưa ghi "mở máy kiểm tra trước khi nhận", "1 đổi 1 trong X ngày", "trả góp" khi chủ cửa hàng chưa xác nhận các chính sách này.
@@ -43,7 +46,7 @@ Giọng viết thân thiện, xưng "em". Không bịa tình trạng, bảo hàn
 Chủ cửa hàng không muốn phải đi sửa lỗi sau mỗi lần đăng. Tự tìm và sửa hết, đừng đợi nhắc:
 - Mở từng ảnh `1.jpg`–`4.jpg`: thấy trọn máy, logo không che chi tiết quan trọng, có ảnh mặt sau và ảnh màn hình sáng nếu máy có.
 - Mọi ảnh trên trang của máy, kể cả ảnh không đăng: không lộ số IMEI, số sê-ri, số điện thoại. Có thì báo và xin gỡ.
-- Lời bài: không có dòng thừa lúc chép bài (ví dụ "Mẫu đăng nhanh"), không lặp số điện thoại, giá và tình trạng đúng với trang của máy.
+- Lời bài: ngắn như mẫu TrueSmart, không có danh sách thông số, không có dòng thừa lúc chép bài (ví dụ "Mẫu đăng nhanh"), không lặp số điện thoại, giá và tình trạng đúng với trang của máy.
 - Máy chủ cửa hàng tự đăng bằng nút: mở bài trên fanpage xem lại theo đúng các ý trên.
 
 ## 3. Cho xem thử
