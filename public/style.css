@@ -3279,6 +3279,11 @@ footer {
   box-shadow: inset 0 0 0 2px var(--accent), var(--shade);
 }
 
+/* Nút bấm cùng bóng nhạt như các ô tùy chọn cho đồng bộ */
+.btn:not(.btn-outline) {
+  box-shadow: var(--shade);
+}
+
 .faq details {
   border: 0;
 }
