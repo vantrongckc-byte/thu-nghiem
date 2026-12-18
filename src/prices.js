@@ -143,14 +143,14 @@ function screenCard(s) {
 export function renderScreens() {
   const list = screenData.screenList;
   return `
-        <h2 class="brand-title">Giá thay màn hình Soft OLED</h2>
+        <h2 class="brand-title"><img class="tiger" src="/images/tiger-logo.jpg" width="240" height="240" alt="">Giá thay màn hình Tiger Soft OLED</h2>
         <div class="picker" data-service="man-hinh" data-first="${FIRST_SHOWN}" hidden>
           <h3 class="level"><span>1</span>Chọn dòng máy</h3>
           <div class="series" role="group" aria-label="Chọn dòng iPhone"></div>
           <div class="quote screen-quote">
             <div class="screen-visual">
               <img src="/images/man-tiger.jpg" width="1000" height="1000" loading="lazy" alt="Hộp màn hình Tiger TGR Screen, công nghệ Soft OLED">
-              <p class="screen-tag"><b class="screen-hz"></b><span>Soft OLED</span></p>
+              <p class="screen-tag"><span class="screen-kind">Soft OLED</span><b class="screen-hz"></b><span class="screen-flex">Tấm nền dẻo</span></p>
             </div>
             <div class="quote-pick">
               <h3 class="level"><span>2</span><b>Chọn phiên bản</b></h3>
