@@ -86,19 +86,23 @@ export function renderProducts(products) {
         <div class="actions contact-actions">${chatButtons()}</div>
       </div>`;
   }
-  const sold = products.filter((p) => p.sold).length;
-  const iphones = products.filter((p) => kindOf(p) === 'iphone').length;
+  // Một hàng lọc: Tất cả / iPhone / Android tính máy còn hàng; Đã bán chỉ hiện khi có máy đã bán.
+  // Dòng máy không có máy thì ẩn nút; chỉ còn mỗi nút Tất cả thì ẩn cả hàng.
+  const available = products.filter((p) => !p.sold);
+  const sold = products.length - available.length;
+  const iphones = available.filter((p) => kindOf(p) === 'iphone').length;
+  const androids = available.length - iphones;
+  const choice = (key, label, count) => `<button type="button" data-kind="${key}" aria-pressed="${key === 'all'}">${label}<span class="count">${count}</span></button>`;
+  const choices = [
+    choice('all', 'Tất cả', available.length),
+    iphones && androids ? choice('iphone', 'iPhone', iphones) : '',
+    iphones && androids ? choice('android', 'Android', androids) : '',
+    sold ? choice('sold', 'Đã bán', sold) : '',
+  ].filter(Boolean);
   return `
-      <div class="filters kinds" role="group" aria-label="Chọn dòng máy">
-        <button type="button" data-kind="all" aria-pressed="true">Tất cả máy</button>
-        <button type="button" data-kind="iphone" aria-pressed="false">iPhone (${iphones})</button>
-        <button type="button" data-kind="android" aria-pressed="false">Android (${products.length - iphones})</button>
-      </div>
-      <div class="filters" role="group" aria-label="Lọc theo tình trạng">
-        <button type="button" data-filter="all" aria-pressed="true">Tất cả (${products.length})</button>
-        <button type="button" data-filter="false" aria-pressed="false">Còn hàng (${products.length - sold})</button>
-        <button type="button" data-filter="true" aria-pressed="false">Đã bán (${sold})</button>
-      </div>
+      ${choices.length > 1 ? `<div class="filters" role="group" aria-label="Lọc máy">
+        ${choices.join('\n        ')}
+      </div>` : ''}
       <ul class="products">${products.map((p) => `
         <li id="may-${esc(p.id)}" data-sold="${p.sold}" data-kind="${kindOf(p)}">${card(p, 'h2')}</li>`).join('')}
       </ul>

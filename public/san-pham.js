@@ -2,37 +2,31 @@
 const old = location.hash.startsWith('#may-') && document.getElementById(location.hash.slice(1));
 if (old) location.replace(old.querySelector('a').href);
 
-// Hai hàng nút lọc: dòng máy (Tất cả máy / iPhone / Android) và tình trạng (Tất cả / Còn hàng / Đã bán).
-// Mở /san-pham#iphone hoặc #android thì chọn sẵn dòng máy đó.
+// Hàng nút lọc: Tất cả / iPhone / Android chỉ hiện máy còn hàng, Đã bán hiện máy đã bán.
+// Mở /san-pham#iphone, #android hoặc #sold thì chọn sẵn mục đó.
 const items = document.querySelectorAll('.products li');
-const chosen = { kind: 'all', filter: 'all' };
+const buttons = document.querySelectorAll('.filters button[data-kind]');
 
-function show() {
+function show(kind) {
   let shown = 0;
   items.forEach((item) => {
-    item.hidden = (chosen.kind !== 'all' && item.dataset.kind !== chosen.kind)
-      || (chosen.filter !== 'all' && item.dataset.sold !== chosen.filter);
+    item.hidden = kind === 'sold'
+      ? item.dataset.sold !== 'true'
+      : item.dataset.sold === 'true' || (kind !== 'all' && item.dataset.kind !== kind);
     if (!item.hidden) shown += 1;
   });
+  buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kind === kind)));
   document.getElementById('no-match').hidden = shown > 0;
 }
 
-for (const key of ['kind', 'filter']) {
-  const buttons = document.querySelectorAll(`button[data-${key}]`);
-  const pick = (button) => {
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-    chosen[key] = button.dataset[key];
-    show();
-  };
-  buttons.forEach((button) => button.addEventListener('click', () => {
-    pick(button);
-    if (key === 'kind') history.replaceState(history.state, '', button.dataset.kind === 'all' ? location.pathname : `#${button.dataset.kind}`);
-  }));
-  if (key === 'kind') {
-    const start = [...buttons].find((b) => `#${b.dataset.kind}` === location.hash);
-    if (start) pick(start);
-  }
-}
+buttons.forEach((button) => button.addEventListener('click', () => {
+  show(button.dataset.kind);
+  history.replaceState(history.state, '', button.dataset.kind === 'all' ? location.pathname : `#${button.dataset.kind}`);
+}));
+const start = [...buttons].find((b) => `#${b.dataset.kind}` === location.hash);
+// Hết máy còn hàng thì mở sẵn mục Đã bán
+const hasAvailable = [...items].some((item) => item.dataset.sold !== 'true');
+if (items.length) show(start ? start.dataset.kind : hasAvailable ? 'all' : 'sold');
 
 // Xem nhanh: bấm vào máy thì mở khung nổi có ảnh, giá, thông số và nút nhắn tin, không phải rời danh sách.
 // Nội dung lấy từ chính trang của máy. Địa chỉ trên thanh trình duyệt đổi theo máy, nút Quay lại của điện thoại

@@ -2084,47 +2084,42 @@ section h2 {
   padding-bottom: 64px;
 }
 
+/* Hàng lọc trang Sản phẩm: một thanh xám, mục đang chọn là ô trắng (giống ô chọn dòng máy ở trang sửa chữa) */
 .filters {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 2px;
+  max-width: 100%;
+  background: #e6e6eb;
+  border-radius: 12px;
+  padding: 4px;
   margin-bottom: 24px;
 }
 
 .filters button {
   font: inherit;
   font-size: 15px;
-  background: var(--bg);
-  color: var(--text);
-  border: 1px solid var(--border);
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: 0;
   border-radius: 9px;
-  padding: 8px 16px;
-  min-height: 44px;
+  padding: 8px 18px;
+  min-height: 40px;
+  white-space: nowrap;
   cursor: pointer;
 }
 
+.filters .count {
+  font-weight: 500;
+  margin-left: 4px;
+  opacity: 0.7;
+}
+
 .filters button[aria-pressed="true"] {
-  background: var(--text);
-  border-color: var(--text);
-  color: #fff;
-}
-
-/* Hàng chọn dòng máy nằm riêng một dòng phía trên, nút to hơn hàng lọc tình trạng */
-.filters.kinds {
-  display: flex;
-  width: fit-content;
-  margin-bottom: 12px;
-}
-
-.filters.kinds button {
-  font-size: 17px;
-  font-weight: 600;
-  padding: 10px 22px;
-}
-
-.filters.kinds button[aria-pressed="true"] {
-  background: var(--accent, var(--text));
-  border-color: var(--accent, var(--text));
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
 }
 
 .products {
@@ -2935,19 +2930,18 @@ footer {
   .foot > :first-child {
     grid-column: 1 / -1;
   }
+  /* Điện thoại: hàng lọc nằm một dòng, các mục chia đều bề ngang, nhiều mục quá thì vuốt ngang */
   .filters {
-    gap: 6px;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
     margin-bottom: 16px;
   }
   .filters button {
-    font-size: 13px;
-    padding: 6px 12px;
-    min-height: 40px;
-  }
-  .filters.kinds button {
-    font-size: 15px;
-    padding: 8px 16px;
-    white-space: nowrap;
+    flex: 1 0 auto;
+    font-size: 14px;
+    padding: 7px 10px;
   }
 }
 
@@ -3618,9 +3612,7 @@ summary {
     color: var(--accent);
   }
 
-  .filters button:not([aria-pressed="true"]):hover {
-    border-color: #a1a1a6;
-  }
+  .filters button:not([aria-pressed="true"]):hover,
   .series button:not([aria-pressed="true"]):hover {
     background-color: rgba(255, 255, 255, 0.6);
   }
@@ -3701,29 +3693,6 @@ summary {
 
 /* ---------- Trang máy kiểu trang giới thiệu sản phẩm: chữ nhỏ "Còn hàng", thông số có biểu tượng,
    ảnh có chấm tròn, dải cam kết ở cuối, khung xem nhanh ở danh sách máy ---------- */
-
-/* Nút lọc là một thanh trượt: nền xám nhạt, mục đang chọn là viên đen */
-.filters {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 2px;
-  background: var(--bg-soft);
-  border-radius: 12px;
-  padding: 4px;
-}
-
-.filters button {
-  border: 0;
-  background: none;
-  font-weight: 600;
-  color: var(--muted);
-  padding: 8px 18px;
-}
-
-.filters button[aria-pressed="true"] {
-  background: var(--text);
-  color: #fff;
-}
 
 .eyebrow {
   display: block;
@@ -4019,9 +3988,6 @@ html:has(.quick[open]) {
   .benefits {
     padding: 16px;
     border-radius: 14px;
-  }
-  .filters button {
-    padding: 8px 14px;
   }
   /* Trên điện thoại khung xem nhanh chiếm cả màn hình */
   .quick {
