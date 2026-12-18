@@ -198,6 +198,134 @@ export const GUIDES = [
     ],
     source: 'Thông số theo Wikipedia và trang tin công bố của Samsung, cập nhật ngày 17/12/2026.',
   },
+  {
+    path: '/xiaomi-17',
+    model: 'Xiaomi 17',
+    match: /^xiaomi 17\b(?!\s*(pro|ultra|plus)\b)/i,
+    description: 'Xiaomi 17 màn 6,3 inch, ba camera Leica 50MP, chip Snapdragon 8 Elite Gen 5, pin 6.330 mAh sạc 100W. Thông số, điểm cần lưu ý và máy đang có tại Happyphone, xã Hàm Tân.',
+    share: 'Ba camera Leica 50MP, pin 6.330 mAh sạc 100W, chip Snapdragon 8 Elite Gen 5. Xem thông số và máy đang có tại shop.',
+    lead: 'Máy nhỏ gọn 6,3 inch, ba camera Leica 50MP.<br>Pin 6.330 mAh, sạc đầy nhanh với 100W.',
+    highlights: [
+      ['Leica', 'Ba camera sau đều 50MP: chính, tele 2,6x và góc siêu rộng.'],
+      ['6.330 mAh', 'Pin lớn trong thân máy 6,3 inch cầm gọn một tay.'],
+      ['100W', 'Sạc nhanh có dây 100W, sạc không dây 50W.'],
+      ['3 nm', 'Chip Snapdragon 8 Elite Gen 5, dòng chip cao cấp nhất của Qualcomm năm 2025.'],
+      ['3.500 nit', 'Màn OLED 1–120Hz rất sáng, đứng ngoài nắng vẫn nhìn rõ.'],
+      ['IP68', 'Kháng nước, kháng bụi. Vân tay siêu âm dưới màn hình.'],
+    ],
+    design: {
+      title: 'Nhỏ gọn mà pin vẫn lớn',
+      text: 'Màn hình 6,3 inch, thân máy dày 8,06 mm, nặng 191 g, khung nhôm. Mặt trước là kính cường lực Xiaomi Shield, loa kép Dolby Atmos.',
+      colors: [['#1c1c1e', 'Đen'], ['#f2d7d9', 'Hồng Tuyết'], ['#cfe3ee', 'Xanh Băng'], ['#3e5b4a', 'Xanh Rừng']],
+      compare: {
+        title: 'Dung lượng pin',
+        unit: 'mAh',
+        rows: [['Xiaomi 17', 6330], ['Galaxy A16 5G', 5000], ['Galaxy S25', 4000]],
+      },
+    },
+    sections: [
+      {
+        id: 'camera',
+        nav: 'Camera',
+        title: 'Ba camera Leica, đều 50MP',
+        facts: [
+          ['Chính 50MP', 'Cảm biến Light Fusion 950 cỡ lớn 1/1,31 inch, khẩu f/1.67, chống rung quang học. Chụp đêm, chụp người rõ nét.'],
+          ['Tele 50MP', 'Tiêu cự 60 mm (khoảng 2,6x), có chống rung. Hợp chụp chân dung, chụp xa mà không vỡ ảnh.'],
+          ['Quay 8K', 'Quay tối đa 8K 30fps, 4K 60fps có Dolby Vision. Camera trước 50MP cũng quay được 4K 60fps.'],
+        ],
+      },
+      {
+        id: 'hieu-nang',
+        nav: 'Hiệu năng và pin',
+        title: 'Mạnh cho game, bền cho cả ngày',
+        facts: [
+          ['Snapdragon 8 Elite Gen 5', 'Chip 3 nm, RAM 12 GB LPDDR5X, bộ nhớ UFS 4.1. Chơi game nặng, quay chụp, chạy nhiều ứng dụng đều mượt.'],
+          ['Pin 6.330 mAh', 'Sạc có dây 100W, không dây 50W, còn sạc ngược 22,5W cho tai nghe hay máy khác.'],
+          ['HyperOS 3', 'Giao diện Xiaomi HyperOS 3 chạy Android 16. Có NFC, Wi-Fi 7, Bluetooth 6.0.'],
+        ],
+      },
+    ],
+    caveats: {
+      note: 'Vài điều shop nói trước để bạn khỏi bất ngờ.',
+      facts: [
+        ['Pin bản quốc tế', 'Bản bán ở Việt Nam pin 6.330 mAh. Video đánh giá bản Trung Quốc hay nhắc 7.000 mAh, đó là bản khác.'],
+        ['Tele 2,6x', 'Ống tele 60 mm, không phải loại tiềm vọng zoom xa 5x như các máy dòng Ultra.'],
+        ['Sạc 100W', 'Cần củ sạc Xiaomi hỗ trợ 100W mới sạc nhanh tối đa. Đế sạc không dây bán riêng.'],
+        ['Khung nhôm', 'Khung nhôm, không phải titan. Máy nặng 191 g, hơi đầm tay so với máy cùng cỡ màn.'],
+      ],
+    },
+    faq: [
+      ['Xiaomi 17 có NFC không?', 'Có. Dùng được để quét CCCD gắn chip khi cài VNeID, mở tài khoản ngân hàng hay thanh toán.'],
+      ['Máy có chống nước không?', 'Máy đạt chuẩn IP68 kháng nước, kháng bụi. Dù vậy bạn vẫn nên tránh để máy ngâm nước lâu.'],
+      ['Bản Việt Nam có kèm sạc không?', 'Theo Xiaomi Việt Nam, hộp máy bán ở Việt Nam có củ sạc và ốp lưng. Máy tại shop kèm gì thì ghi ở trang của từng máy.'],
+      ['Camera trước có tốt không?', 'Camera trước 50MP có tự lấy nét, quay được 4K 60fps, gọi video và chụp selfie rõ.'],
+    ],
+    source: 'Thông số theo trang Xiaomi Việt Nam, Xiaomi toàn cầu và Wikipedia, cập nhật ngày 18/12/2026.',
+  },
+  {
+    path: '/honor-pad-x8a',
+    model: 'Honor Pad X8a',
+    match: /^honor pad x8a\b/i,
+    description: 'Honor Pad X8a màn 11 inch 90Hz, 4 loa, pin 8.300 mAh, vỏ kim loại mỏng 7,25 mm. Thông số, điểm cần lưu ý và máy đang có tại Happyphone, xã Hàm Tân.',
+    share: 'Màn 11 inch, 4 loa, pin 8.300 mAh, vỏ kim loại. Máy tính bảng cho con học online, cả nhà xem phim.',
+    lead: 'Màn 11 inch, 4 loa, pin 8.300 mAh.<br>Cho con học online, cả nhà xem phim.',
+    highlights: [
+      ['11 inch', 'Màn Full HD+ 90Hz, chữ to, xem video và học online đỡ mỏi mắt.'],
+      ['4 loa', 'Bốn loa ngoài, xem phim, học tiếng Anh nghe rõ không cần tai nghe.'],
+      ['8.300 mAh', 'Hãng công bố xem video tới 14 giờ cho một lần sạc.'],
+      ['7,25 mm', 'Vỏ kim loại nguyên khối, mỏng, cầm chắc tay.'],
+      ['TÜV', 'Màn đạt chứng nhận TÜV Rheinland giảm ánh sáng xanh và chống nháy.'],
+      ['1 TB', 'Gắn thêm thẻ nhớ microSD tới 1 TB để lưu bài học, phim, ảnh.'],
+    ],
+    design: {
+      title: 'Vỏ kim loại, màn lớn cho cả nhà',
+      text: 'Thân máy kim loại nguyên khối dày 7,25 mm, nặng khoảng 495 g. Màn 11 inch độ phân giải 1920 x 1200, viền gọn.',
+      colors: [['#5d6066', 'Xám Không Gian']],
+      compare: {
+        title: 'Dung lượng pin',
+        unit: 'mAh',
+        rows: [['Honor Pad X8a', 8300], ['Galaxy Tab A9+', 7040]],
+      },
+    },
+    sections: [
+      {
+        id: 'hoc-tap',
+        nav: 'Học tập và giải trí',
+        title: 'Học online, xem phim đều thoải mái',
+        facts: [
+          ['Màn 11 inch 90Hz', 'Độ phân giải 1920 x 1200, vuốt chạm mượt. Đọc tài liệu, xem YouTube, học Zoom rõ ràng.'],
+          ['4 loa Histen', 'Âm thanh to, rõ, có chứng nhận Hi-Res Audio. Kết nối tai nghe Bluetooth có LDAC.'],
+          ['Camera 5MP', 'Camera trước và sau đều 5MP, đủ để gọi video, học online, chụp bài tập.'],
+        ],
+      },
+      {
+        id: 'hieu-nang',
+        nav: 'Hiệu năng và pin',
+        title: 'Đủ dùng cho học tập, giải trí hằng ngày',
+        facts: [
+          ['Snapdragon 680', 'Chip 6 nm, RAM 4 GB. Chạy mượt YouTube, Zoom, ứng dụng học tập, đọc báo.'],
+          ['Pin 8.300 mAh', 'Xem video tới 14 giờ, nghe nhạc tới 85 giờ theo công bố của Honor.'],
+          ['MagicOS 8.0', 'Giao diện MagicOS 8.0 chạy Android 14. Wi-Fi 5, Bluetooth 5.1.'],
+        ],
+      },
+    ],
+    caveats: {
+      note: 'Máy giá mềm nên có vài giới hạn. Shop ghi rõ để bạn chọn đúng máy.',
+      facts: [
+        ['Chỉ dùng Wi-Fi', 'Bản bán ở Việt Nam không gắn SIM, không dùng 4G. Ra ngoài thì phát Wi-Fi từ điện thoại.'],
+        ['RAM 4 GB', 'Hãng ghi "8 GB" là tính cả phần mượn bộ nhớ. RAM thật 4 GB, không hợp chơi game nặng.'],
+        ['Sạc khá lâu', 'Không có sạc nhanh, theo đánh giá của Unbox sạc đầy gần 4 tiếng. Nên sạc qua đêm.'],
+        ['Không có jack 3,5 mm', 'Dùng tai nghe Bluetooth hoặc tai nghe cổng USB-C.'],
+      ],
+    },
+    faq: [
+      ['Máy có gắn SIM, gọi điện được không?', 'Bản bán ở Việt Nam chỉ dùng Wi-Fi, không gắn SIM. Bạn gọi qua Zalo, Messenger khi có Wi-Fi.'],
+      ['Con nhỏ học online dùng được không?', 'Được. Màn 11 inch có chứng nhận giảm ánh sáng xanh, 4 loa nghe rõ, chạy Zoom, Google Meet, ứng dụng học tiếng Anh mượt.'],
+      ['Có gắn thẻ nhớ được không?', 'Được, máy nhận thẻ microSD tới 1 TB.'],
+      ['Có bút cảm ứng, bàn phím không?', 'Honor chưa công bố bút hay bàn phím đi kèm cho máy này. Bạn có thể dùng bàn phím Bluetooth thông thường.'],
+    ],
+    source: 'Thông số theo trang Honor Việt Nam, Honor toàn cầu và bài đánh giá của Unbox, cập nhật ngày 18/12/2026.',
+  },
 ];
 
 export const guideFor = (name) => GUIDES.find((guide) => guide.match.test(name.trim()));
