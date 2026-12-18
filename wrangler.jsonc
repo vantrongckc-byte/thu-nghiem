@@ -13,5 +13,7 @@
   "kv_namespaces": [{ "binding": "IMAGES" }],
   // Trợ lý AI trả lời khách (src/chat.js), dùng phần miễn phí mỗi ngày
   "ai": { "binding": "AI", "remote": true },
+  // Đổi ảnh HEIC (ảnh iPhone, một số máy Samsung, Xiaomi) sang JPG khi trình duyệt không tự mở được (src/index.js)
+  "images": { "binding": "PHOTOS", "remote": true },
   "send_metrics": false
 }

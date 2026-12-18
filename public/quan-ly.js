@@ -480,28 +480,47 @@ async function checkPrivate(photo) {
   if (photo.shows.length && photos.includes(photo)) renderPhotos();
 }
 
-async function shrink(file) {
-  const source = URL.createObjectURL(file);
+// Mở ảnh để vẽ lại. Ảnh trình duyệt không mở được (HEIC của iPhone, Samsung, Xiaomi; TIFF...) thì nhờ máy chủ đổi sang JPG trước.
+async function openImage(blob) {
+  const source = URL.createObjectURL(blob);
   try {
     const image = new Image();
     image.src = source;
     await image.decode();
-    const scale = Math.min(1, MAX_SIDE / Math.max(image.naturalWidth, image.naturalHeight));
-    const canvas = el('canvas', {
-      width: Math.round(image.naturalWidth * scale),
-      height: Math.round(image.naturalHeight * scale),
-    });
-    const context = canvas.getContext('2d');
-    context.fillStyle = '#fff';
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(image, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.85));
-    return { blob, preview: URL.createObjectURL(blob) };
-  } catch {
-    throw new Error(`Không đọc được ảnh “${file.name}”. Hãy dùng ảnh JPG hoặc PNG.`);
+    return image;
   } finally {
     URL.revokeObjectURL(source);
   }
+}
+
+async function convert(file) {
+  const res = await fetch('/api/images/convert', { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: file });
+  if (!res.ok) throw new Error();
+  return res.blob();
+}
+
+async function shrink(file) {
+  let image;
+  try {
+    image = await openImage(file);
+  } catch {
+    try {
+      image = await openImage(await convert(file));
+    } catch {
+      throw new Error(`Không đọc được “${file.name}”. Nếu đây là ảnh, bạn mở ảnh lên, chụp màn hình rồi chọn ảnh chụp màn hình đó.`);
+    }
+  }
+  const scale = Math.min(1, MAX_SIDE / Math.max(image.naturalWidth, image.naturalHeight));
+  const canvas = el('canvas', {
+    width: Math.round(image.naturalWidth * scale),
+    height: Math.round(image.naturalHeight * scale),
+  });
+  const context = canvas.getContext('2d');
+  context.fillStyle = '#fff';
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.85));
+  return { blob, preview: URL.createObjectURL(blob) };
 }
 
 function pickHint() {

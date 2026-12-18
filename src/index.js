@@ -26,6 +26,7 @@ import { renderTrust } from './trust.js';
 export { Shop } from './shop.js';
 
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+const MAX_ORIGINAL_BYTES = 30 * 1024 * 1024; // ảnh gốc gửi lên để đổi sang JPG
 
 // Đường dẫn của bản website cũ
 const MOVED = { '/index.html': '/', '/sua-chua.html': '/sua-chua', '/thay-pin': '/sua-chua', '/iphone': '/san-pham' };
@@ -92,6 +93,18 @@ async function api(request, env, path, ctx) {
   if (route === 'GET /prices') return Response.json(await prices.read(env));
   if (route === 'GET /bao-gia') return Response.json(await prices.quote(env));
   if (route === 'PUT /prices') return Response.json(await prices.save(env, await readJson(request)));
+  // Ảnh trình duyệt không mở được (HEIC, TIFF...) thì Cloudflare đổi sang JPG nhỏ gọn rồi trả lại cho trang quản lý
+  if (route === 'POST /images/convert') {
+    if (Number(request.headers.get('Content-Length')) > MAX_ORIGINAL_BYTES) return fail(413, 'Ảnh quá lớn (tối đa 30 MB).');
+    try {
+      const result = await env.PHOTOS.input(request.body)
+        .transform({ width: 2000, height: 2000, fit: 'scale-down' })
+        .output({ format: 'image/jpeg', quality: 90 });
+      return new Response(result.image(), { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'no-store' } });
+    } catch {
+      return fail(415, 'Không đọc được ảnh này.');
+    }
+  }
   if (route === 'POST /images' || route === 'POST /images/check') {
     if (Number(request.headers.get('Content-Length')) > MAX_IMAGE_BYTES) return fail(413, 'Ảnh quá lớn (tối đa 8 MB).');
     const buffer = await request.arrayBuffer();
