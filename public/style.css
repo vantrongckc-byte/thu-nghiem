@@ -1367,9 +1367,88 @@ section h2 {
   }
 }
 
-/* Danh sách đầy đủ của bảng màn hình không có ảnh: chừa khoảng trên cho thẻ */
-.batteries.screens li {
-  padding-top: 14px;
+/* Danh sách đầy đủ giá màn hình: gom theo dòng máy, mỗi máy một dòng tên bên trái, giá bên phải.
+   Chữ Soft OLED và "Đã gồm công thay" giống nhau ở mọi máy nên chỉ ghi một lần ở dòng ghi chú. */
+.screen-rows-note {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 4px 0 14px;
+}
+
+.screen-table {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.screen-table section {
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 14px 16px 6px;
+}
+
+.series-name {
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.screen-rows {
+  list-style: none;
+}
+
+.screen-rows li {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+}
+
+.screen-rows li:first-child {
+  border-top: 0;
+}
+
+.screen-rows h3 {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.screen-rows .pre,
+.screen-rows p,
+.screen-rows small {
+  display: none;
+}
+
+/* Máy 120Hz có nhãn nhỏ ngay sau tên */
+.screen-rows li[data-hz="120"] h3::after {
+  content: "120Hz";
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  vertical-align: 1px;
+}
+
+.screen-rows [data-service] {
+  margin-left: auto;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.screen-rows button {
+  position: absolute;
+  inset: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.screen-rows li:hover h3 {
+  color: var(--accent);
 }
 
 /* Thông số từng viên pin và danh sách tất cả đời máy: bấm mới mở */

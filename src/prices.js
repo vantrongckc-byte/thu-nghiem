@@ -131,15 +131,26 @@ const price = (value) => `${value.toLocaleString('vi-VN')}đ`;
 function screenCard(s) {
   return `
             <li data-hz="${s.hz120 ? 120 : 60}" data-island="${s.island ? 1 : 0}"${s.group ? ` data-group="${s.group}"` : ''}>
-              <h3>${esc(s.name)}</h3>
+              <h3><span class="pre">iPhone </span>${esc(s.name.replace(/^iPhone\s+/i, ''))}</h3>
               <p>${screenData.summary(s)}</p>
               <div data-service="man-hinh"><span class="option"><b>${price(s.price)}</b><small>Đã gồm công thay</small></span></div>
               <template>${screenData.details(s).map(([label, value]) => `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</template>
             </li>`;
 }
 
+// Danh sách đầy đủ gom theo dòng máy (17, 16, ... XS), cùng cách gom với public/bang-gia.js
+function seriesOf(list) {
+  const groups = new Map();
+  for (const s of list) {
+    const group = s.group ?? s.name.replace(/^iPhone\s+/i, '').match(/^(\d+|X|[^\s]+)/i)[1];
+    if (!groups.has(group)) groups.set(group, []);
+    groups.get(group).push(s);
+  }
+  return [...groups].map(([group, items]) => [group === 'X' ? 'XS Max' : group, items]);
+}
+
 // Bảng giá thay màn hình, cùng kiểu với bảng giá pin: chọn dòng máy, chọn phiên bản, xem giá và đặt lịch.
-// Thay cho hình viên pin là hình minh họa màn hình vẽ bằng CSS (tai thỏ hoặc Dynamic Island, 60Hz hoặc 120Hz).
+// Thay cho ảnh viên pin là ảnh hộp màn Tiger (public/images/man-tiger.jpg) có nhãn Soft OLED và tần số quét.
 export function renderScreens() {
   const list = screenData.screenList;
   return `
@@ -186,8 +197,14 @@ export function renderScreens() {
         </div>
         <details class="all-prices" open>
           <summary class="go">Xem tất cả ${list.length} đời máy</summary>
-          <ul class="batteries screens">${list.map(screenCard).join('')}
-          </ul>
+          <p class="screen-rows-note">Tất cả là màn Tiger Soft OLED, giá đã gồm công thay. Bấm vào máy để xem chi tiết.</p>
+          <div class="screen-table">${seriesOf(list).map(([group, items]) => `
+            <section>
+              <p class="series-name">iPhone ${esc(group)}</p>
+              <ul class="screen-rows">${items.map(screenCard).join('')}
+              </ul>
+            </section>`).join('')}
+          </div>
         </details>`;
 }
 
