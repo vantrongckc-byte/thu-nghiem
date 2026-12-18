@@ -1,0 +1,7 @@
+# Cho Google và các trang tìm kiếm xem mọi trang, trừ trang quản lý
+User-agent: *
+Allow: /
+Disallow: /quan-ly
+Disallow: /api/
+
+Sitemap: https://happyphone.hamtan.workers.dev/sitemap.xml

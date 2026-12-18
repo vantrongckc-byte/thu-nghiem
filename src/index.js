@@ -17,6 +17,7 @@ import * as push from './push.js';
 import * as reactions from './reactions.js';
 import { organize } from './organize.js';
 import { fillModelPage, fillProductPage, productPath, renderProducts, renderStrip } from './product-list.js';
+import { addHeadTags, productTags, sitemap } from './seo.js';
 import { privateNumbers } from './photo-check.js';
 import * as prices from './prices.js';
 import * as stats from './stats.js';
@@ -161,18 +162,18 @@ async function handle(request, env, ctx) {
       }),
       renderTrust(env),
     ]);
-    return html(homePage.replace('<!-- CON_SO -->', () => trust).replace('<!-- MAY_DANG_BAN -->\n', () => renderStrip(products, undefined, undefined, true)));
+    return html(addHeadTags(homePage, '/', url.origin).replace('<!-- CON_SO -->', () => trust).replace('<!-- MAY_DANG_BAN -->\n', () => renderStrip(products, undefined, undefined, true)));
   }
   if (path === '/sua-chua') {
     const list = await prices.read(env).catch((error) => {
       console.error(error);
       return { note: '', models: [] };
     });
-    return html(repairPage.replace('<!-- BANG_GIA -->', () => prices.renderPrices(list)).replace('<!-- BANG_GIA_MAN_HINH -->', () => prices.renderScreens()));
+    return html(addHeadTags(repairPage, '/sua-chua', url.origin).replace('<!-- BANG_GIA -->', () => prices.renderPrices(list)).replace('<!-- BANG_GIA_MAN_HINH -->', () => prices.renderScreens()));
   }
   if (path === '/san-pham') {
     const products = await listWithReactions(env, ctx);
-    return html(productsPage.replace('<!-- DANH_SACH_SAN_PHAM -->', () => renderProducts(products)));
+    return html(addHeadTags(productsPage, '/san-pham', url.origin).replace('<!-- DANH_SACH_SAN_PHAM -->', () => renderProducts(products)));
   }
   if (path.startsWith('/san-pham/')) {
     const id = path.match(/([a-f0-9]{12})$/)?.[1];
@@ -181,7 +182,7 @@ async function handle(request, env, ctx) {
     const product = products.find((p) => p.id === id);
     // Máy đã bị xoá khỏi trang quản lý: đưa khách về danh sách
     if (!product) return Response.redirect(new URL('/san-pham', url).href, 302);
-    return html(fillProductPage(productPage, { ...product, posted: posts.has(id) }, products, url.origin));
+    return html(productTags(fillProductPage(productPage, { ...product, posted: posts.has(id) }, products, url.origin), product, url.origin));
   }
   const guide = GUIDES.find((g) => g.path === path);
   if (guide) {
@@ -189,9 +190,13 @@ async function handle(request, env, ctx) {
       console.error(error);
       return [];
     });
-    return html(fillModelPage(renderGuide(modelPage, guide), guide, products, url.origin));
+    return html(fillModelPage(renderGuide(modelPage, guide), guide, products, url.origin).replace('</head>', `  <link rel="canonical" href="${url.origin}${guide.path}">\n</head>`));
   }
-  if (path === '/quyen-rieng-tu') return html(privacyPage);
+  if (path === '/quyen-rieng-tu') return html(addHeadTags(privacyPage, path, url.origin));
+  if (path === '/sitemap.xml') {
+    const products = await listWithReactions(env, ctx).catch(() => []);
+    return new Response(sitemap(products, url.origin), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
+  }
   if (path.startsWith('/api/')) return api(request, env, path.slice('/api'.length), ctx);
   if (MOVED[path]) return Response.redirect(new URL(MOVED[path], url).href, 301);
   return html(notFoundPage, 404);
