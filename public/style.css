@@ -2092,33 +2092,6 @@ section h2 {
   text-decoration: line-through;
 }
 
-/* Hàng ảnh nhỏ, bấm để đổi ảnh lớn */
-.previews {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.previews button {
-  background: none;
-  border: 0;
-  border-radius: 10px;
-  cursor: pointer;
-  overflow: hidden;
-}
-
-.previews button[aria-pressed="true"] {
-  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
-}
-
-.previews img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-}
-
 .detail h1 {
   font-size: 32px;
   line-height: 1.2;
@@ -3378,7 +3351,6 @@ summary {
 .certificates a,
 .batteries li,
 .phone,
-.previews button,
 .menu a,
 .logo img {
   transition: transform var(--smooth), box-shadow var(--smooth), background-color var(--smooth), border-color var(--smooth), color var(--smooth), opacity var(--smooth);
@@ -3492,7 +3464,6 @@ summary {
 @media (prefers-reduced-motion: no-preference) {
   .btn:not(:disabled):active,
   .filters button:active,
-  .previews button:active,
   .series button:active,
   .versions button:active,
   .services a:active,
