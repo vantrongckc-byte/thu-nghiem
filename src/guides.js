@@ -138,6 +138,7 @@ export const GUIDES = [
   },
   {
     path: '/samsung-galaxy-a16-5g',
+    showcaseImage: '/images/may/samsung-galaxy-a16-5g.jpg', // ảnh minh hoạ cho ô máy ở trang chủ (Gemini vẽ)
     model: 'Samsung Galaxy A16 5G',
     match: /^samsung galaxy a16 5g\b/i,
     description: 'Samsung Galaxy A16 5G màn 6,7 inch Super AMOLED 90Hz, pin 5.000 mAh, 6 lần nâng cấp Android. Thông số, điểm cần lưu ý và máy đang có tại Happyphone, xã Hàm Tân.',
@@ -202,6 +203,7 @@ export const GUIDES = [
   },
   {
     path: '/xiaomi-17',
+    showcaseImage: '/images/may/xiaomi-17.jpg', // ảnh minh hoạ cho ô máy ở trang chủ (Gemini vẽ)
     model: 'Xiaomi 17',
     match: /^xiaomi 17\b(?!\s*(pro|ultra|plus)\b)/i,
     description: 'Xiaomi 17 màn 6,3 inch, ba camera Leica 50MP, chip Snapdragon 8 Elite Gen 5, pin 6.330 mAh sạc 100W. Thông số, điểm cần lưu ý và máy đang có tại Happyphone, xã Hàm Tân.',
@@ -266,6 +268,7 @@ export const GUIDES = [
   },
   {
     path: '/honor-pad-x8a',
+    showcaseImage: '/images/may/honor-pad-x8a.jpg', // ảnh minh hoạ cho ô máy ở trang chủ (Gemini vẽ)
     model: 'Honor Pad X8a',
     match: /^honor pad x8a\b/i,
     description: 'Honor Pad X8a màn 11 inch 90Hz, 4 loa, pin 8.300 mAh, vỏ kim loại mỏng 7,25 mm. Thông số, điểm cần lưu ý và máy đang có tại Happyphone, xã Hàm Tân.',
