@@ -60,3 +60,45 @@ if (old) location.replace(old.querySelector('a').href);
     if (here() !== list && !history.state?.quick) location.reload();
   });
 })();
+
+// Lọc theo mức giá và sắp xếp máy còn hàng (nút do src/product-list.js tạo). Máy đã bán không bị lọc.
+(() => {
+  const bar = document.querySelector('.filters');
+  if (!bar) return;
+  const select = bar.querySelector('#sap-xep');
+  const empty = bar.querySelector('.filter-empty');
+  let range = '';
+
+  function apply() {
+    const [min, max] = range ? range.split('-').map((n) => (n === '' ? Infinity : Number(n) * 1e6)) : [0, Infinity];
+    let shown = 0;
+    document.querySelectorAll('.shelf:not(#da-ban)').forEach((shelf) => {
+      const list = shelf.querySelector('.products');
+      const items = [...list.children];
+      items.sort((a, b) => {
+        if (!select.value) return a.dataset.order - b.dataset.order;
+        const pa = Number(a.dataset.price ?? Infinity);
+        const pb = Number(b.dataset.price ?? Infinity);
+        return select.value === 'asc' ? pa - pb : pb - pa;
+      }).forEach((li) => list.append(li));
+      let count = 0;
+      items.forEach((li) => {
+        const price = li.dataset.price === undefined ? null : Number(li.dataset.price);
+        const fits = !range || (price !== null && price >= (min || 0) && price < (max === Infinity ? Infinity : max));
+        li.hidden = !fits;
+        if (fits) count += 1;
+      });
+      shelf.hidden = count === 0;
+      shelf.querySelector('.shelf-head span').textContent = `${count} máy`;
+      shown += count;
+    });
+    empty.hidden = shown > 0;
+  }
+
+  bar.querySelectorAll('.price-chips button').forEach((button) => button.addEventListener('click', () => {
+    range = button.dataset.range;
+    bar.querySelectorAll('.price-chips button').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+    apply();
+  }));
+  select.addEventListener('change', apply);
+})();

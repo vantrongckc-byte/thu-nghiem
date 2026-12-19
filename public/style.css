@@ -4676,3 +4676,121 @@ body:has(.model-nav) header {
     display: none;
   }
 }
+
+/* Thẻ máy: dòng pin và bảo hành */
+.card-facts {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Trang Sản phẩm: lọc theo giá và sắp xếp (public/san-pham.js) */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 32px;
+}
+
+.price-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -4px;
+  padding: 2px 4px;
+}
+
+.price-chips button {
+  flex: none;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.price-chips button[aria-pressed="true"] {
+  background: var(--text);
+  border-color: var(--text);
+  color: #fff;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sort select {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.filter-empty {
+  flex-basis: 100%;
+  color: var(--muted);
+}
+
+/* Trang máy: máy cùng tầm giá tại shop */
+.detail-more .similar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.detail-more .similar li {
+  padding: 0;
+}
+
+.detail-more .similar li::before {
+  content: none;
+}
+
+.similar a {
+  display: grid;
+  gap: 4px;
+  height: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.similar a:hover {
+  border-color: var(--accent);
+}
+
+.similar-name {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.similar-price b {
+  margin-left: 6px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.similar-facts {
+  color: var(--muted);
+}
+
+.products li[hidden],
+.shelf[hidden] {
+  display: none;
+}

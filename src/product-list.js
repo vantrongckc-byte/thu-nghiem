@@ -62,6 +62,13 @@ const slideshow = (p) => `<span class="photo slides">${p.images.slice(0, MAX_SLI
   return `<img src="${esc(url)}" alt=""${position ? ` style="object-position:${position}"` : ''}${i ? ' class="next"' : ''} loading="lazy">`;
 }).join('')}</span>`;
 
+// Dòng nhỏ trên thẻ máy: pin và số tháng bảo hành, để khách so nhanh mà chưa cần mở máy
+const warrantyMonths = (p) => p.warranty?.match(/(\d+)\s*tháng/i)?.[1];
+const cardFacts = (p) => {
+  const facts = [p.battery !== null && p.battery !== undefined && `Pin ${p.battery}%`, !p.sold && warrantyMonths(p) && `BH ${warrantyMonths(p)} tháng`].filter(Boolean);
+  return facts.length ? `\n            <span class="card-facts">${facts.map(esc).join(' · ')}</span>` : '';
+};
+
 // Thẻ gọn: ảnh, tên, dung lượng, màu, giá. Bấm vào để mở trang của máy. `slides`: ảnh tự chuyển (dải máy ở trang chủ).
 const photoOf = (p, slides) => {
   if (!p.images.length) return '<img class="no-photo" src="/images/iphone-back.svg" alt="">';
@@ -71,7 +78,7 @@ const card = (p, heading, slides = false) => `<a class="phone${p.sold ? ' sold' 
             <span class="thumb">${photoOf(p, slides)}${p.sold ? '<b class="sold-tag">Đã bán</b>' : ''}</span>
             <span class="eyebrow${p.sold ? ' gone' : ''}">${p.sold ? 'Đã bán' : 'Còn hàng'}</span>
             <${heading} class="phone-name">${esc(p.name)}</${heading}>
-            <p>${[p.storage, p.color].filter(Boolean).map(esc).join(' · ')}</p>
+            <p>${[p.storage, p.color].filter(Boolean).map(esc).join(' · ')}</p>${cardFacts(p)}
             <span class="price-line"><strong>${price(p)}</strong>${reactSummary(p.reactions)}</span>
           </a>`;
 
@@ -92,8 +99,25 @@ const shelf = (id, title, list, note = '') => `
       <div class="shelf" id="${id}">
         <div class="shelf-head"><h2>${title}</h2><span>${list.length} máy</span></div>${note}
         <ul class="products">${list.map((p) => `
-          <li id="may-${esc(p.id)}">${card(p, 'h3')}</li>`).join('')}
+          <li id="may-${esc(p.id)}"${p.price === null ? '' : ` data-price="${p.price}"`} data-order="${list.indexOf(p)}">${card(p, 'h3')}</li>`).join('')}
         </ul>
+      </div>`;
+
+// Lọc theo mức giá và sắp xếp máy còn hàng, chạy trên trình duyệt (public/san-pham.js). Máy đã bán không bị lọc.
+const PRICE_RANGES = [['', 'Tất cả'], ['0-5', 'Dưới 5 triệu'], ['5-10', '5 – 10 triệu'], ['10-15', '10 – 15 triệu'], ['15-20', '15 – 20 triệu'], ['20-', 'Trên 20 triệu']];
+const filterBar = `
+      <div class="filters">
+        <div class="price-chips" role="group" aria-label="Lọc theo giá">${PRICE_RANGES.map(([value, label], i) => `
+          <button type="button" data-range="${value}" aria-pressed="${i === 0}">${label}</button>`).join('')}
+        </div>
+        <label class="sort">Sắp xếp
+          <select id="sap-xep">
+            <option value="">Mới nhất</option>
+            <option value="asc">Giá thấp đến cao</option>
+            <option value="desc">Giá cao đến thấp</option>
+          </select>
+        </label>
+        <p class="filter-empty" hidden>Chưa có máy trong mức giá này. Bạn nhắn Zalo 09 3330 9192 để shop tìm máy giúp nhé.</p>
       </div>`;
 
 export function renderProducts(products) {
@@ -116,7 +140,7 @@ export function renderProducts(products) {
         <p>Máy đang về thêm. Bạn nhắn Zalo hoặc Facebook để hỏi máy shop đang có nhé.</p>
         <div class="actions contact-actions">${chatButtons()}</div>
       </div>`;
-  return none + shelves + (sold.length ? shelf('da-ban', 'Đã bán gần đây', sold) : '');
+  return none + (available.length >= 4 ? filterBar : '') + shelves + (sold.length ? shelf('da-ban', 'Đã bán gần đây', sold) : '');
 }
 
 // Dải máy còn hàng, vuốt ngang để xem. Không còn máy nào thì ẩn cả phần này.
@@ -185,6 +209,45 @@ const benefits = (p) => `<ul class="benefits">
             <li>${icon('warranty')}<span><b>Bảo hành ${esc(p.warranty)}</b>Bảo hành tại Happyphone</span></li>` : ''}
           </ul>`;
 
+// Danh sách tự kiểm khi nhận máy, theo loại máy. Máy nào cũng bao test 7 ngày (src/defaults.js).
+function checklist(p) {
+  const kind = kindOf(p);
+  if (kind === 'tablet') {
+    return ['Đăng nhập tài khoản của bạn để chắc máy không còn dính tài khoản cũ', 'Mở ảnh nền trắng, soi điểm chết và vùng ám màu trên màn hình', 'Bật nhạc thử loa, gọi video thử camera và micrô', 'Cắm sạc xem máy nhận sạc', 'Máy được bao test 7 ngày, có lỗi bạn mang ra shop'];
+  }
+  return [
+    kind === 'iphone' ? 'Máy không còn iCloud của chủ cũ, cài đặt tới màn hình "Xin chào"' : 'Máy không còn tài khoản Google của chủ cũ',
+    kind === 'iphone' ? 'Mở khóa Face ID vài lần' : 'Mở khóa bằng vân tay vài lần',
+    'Bấm *#06#, số IMEI khớp với số trong Cài đặt',
+    'Gắn SIM gọi thử, nghe loa, thử micrô và cả hai camera',
+    'Mở ảnh nền trắng, soi điểm chết trên màn hình',
+    'Máy được bao test 7 ngày, có lỗi bạn mang ra shop',
+  ];
+}
+
+// Máy cùng loại, còn hàng, giá gần nhất (chênh không quá 40%), để khách so trước khi chốt
+function sameRange(p, others) {
+  if (p.price === null) return [];
+  return others
+    .filter((o) => !o.sold && o.price !== null && kindOf(o) === kindOf(p) && Math.abs(o.price - p.price) <= p.price * 0.4)
+    .sort((a, b) => Math.abs(a.price - p.price) - Math.abs(b.price - p.price))
+    .slice(0, 2)
+    .map((o) => ({ o, diff: o.price - p.price }));
+}
+
+const money = (vnd) => (vnd >= 1e6 ? `${(vnd / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} triệu` : `${Math.round(vnd / 1e3).toLocaleString('vi-VN')} nghìn`);
+
+function similarItem({ o, diff }) {
+  const gap = diff === 0 ? 'Cùng giá' : diff > 0 ? `Thêm ${money(diff)}` : `Rẻ hơn ${money(-diff)}`;
+  const point = guideFor(o.name)?.share.split('. ')[0];
+  const facts = [o.battery !== null && o.battery !== undefined && `pin ${o.battery}%`, o.condition].filter(Boolean).map(esc).join(', ');
+  return `<li><a href="${productPath(o)}">
+                <span class="similar-name">${esc([o.name, o.storage].filter(Boolean).join(' '))}</span>
+                <span class="similar-price">${price(o)} <b>${gap}</b></span>
+                ${point ? `<span>${point}.</span>` : ''}${facts ? `<span class="similar-facts">${facts}</span>` : ''}
+              </a></li>`;
+}
+
 // Điều khách cần biết suy ra từ đời máy và xuất xứ, để chủ cửa hàng không phải tự ghi.
 // iPhone 14 trở về sau bản Mỹ không có khe SIM (theo trang thông số của Apple); iPhone Air thì bản nào cũng chỉ eSIM.
 function modelNotes(p) {
@@ -199,12 +262,15 @@ function renderProduct(p, others, link) {
   const bullets = (text, className = '') => `<ul class="${className}">${text.split('\n').filter((line) => line.trim()).map((line) => `<li>${esc(line)}</li>`).join('')}</ul>`;
   const guide = guideFor(p.name);
   const notes = modelNotes(p);
+  const similar = p.sold ? [] : sameRange(p, others);
   // Bố cục cố định cho mọi máy, mục nào chưa có thông tin thì ẩn
   const blocks = [
     p.features && ['Tình trạng máy', bullets(p.features)],
     p.included && ['Kèm theo máy', bullets(p.included, 'ticks')],
     !p.sold && ['Nhận máy', `${p.delivery ? bullets(p.delivery) : ''}<p>Xem máy tại thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng, 9h30 – 20h00.</p>`],
     notes.length && ['Cần biết', `<ul>${notes.map((note) => `<li>${note}</li>`).join('')}</ul>`],
+    !p.sold && ['Khi nhận máy nên kiểm', `${bullets(checklist(p).join('\n'), 'ticks')}${kindOf(p) === 'iphone' ? '<a class="go" href="/kien-thuc/kiem-tra-iphone-cu-truoc-khi-mua">Cách kiểm tra từng bước</a>' : ''}`],
+    similar.length && ['Cùng tầm giá tại shop', `<ul class="similar">${similar.map(similarItem).join('')}</ul>`, true],
     // Thông số chung của dòng máy, lấy từ trang tìm hiểu (src/guides.js) nên chủ cửa hàng không phải nhập
     guide && [`Thông số ${esc(guide.model)}`, `<ul class="model-specs">${guide.highlights.map(([big, text]) => `<li><b>${big}</b> ${text}</li>`).join('')}</ul>
               <a class="go" href="${guide.path}">Xem đầy đủ thông số</a>`, true],
