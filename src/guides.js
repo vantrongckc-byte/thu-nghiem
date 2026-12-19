@@ -326,6 +326,134 @@ export const GUIDES = [
     ],
     source: 'Thông số theo trang Honor Việt Nam, Honor toàn cầu và bài đánh giá của Unbox, cập nhật ngày 18/12/2026.',
   },
+  {
+    path: '/iphone-16-pro-max',
+    model: 'iPhone 16 Pro Max',
+    match: /^iphone 16 pro max\b/i,
+    description: 'iPhone 16 Pro Max màn 6,9 inch, chip A18 Pro, camera 48MP và tele 5x, xem video tới 33 giờ. Thông số, điểm cần lưu ý trước khi mua và máy đang có tại Happyphone, xã Hàm Tân.',
+    share: 'Màn 6,9 inch, chip A18 Pro, tele 5x, pin xem video tới 33 giờ. Xem thông số và máy đang có tại shop.',
+    lead: 'Màn hình 6,9 inch lớn nhất từng có trên iPhone lúc ra mắt.<br>Pin xem video tới 33 giờ, camera tele 5x.',
+    highlights: [
+      ['6,9 inch', 'Màn OLED ProMotion 120Hz, luôn bật, xem phim và đọc chữ rất sướng.'],
+      ['33 giờ', 'Thời gian xem video theo Apple công bố, dùng nặng vẫn qua một ngày.'],
+      ['5x', 'Tele 12MP zoom quang học 5x, chụp xa, chụp chân dung rõ nét.'],
+      ['A18 Pro', 'Chip 3 nm, RAM 8 GB, chạy được Apple Intelligence.'],
+      ['4K 120fps', 'Quay video 4K Dolby Vision 120 khung hình, có 4 micrô chuẩn phòng thu.'],
+      ['Titan', 'Khung titan, mặt trước Ceramic Shield thế hệ mới, chống nước IP68.'],
+    ],
+    design: {
+      title: 'Màn hình lớn nhất, khung titan',
+      text: 'Màn 6,9 inch, khung titan, mặt lưng kính nhám. Thân máy dày 8,25 mm, nặng 227 g. Có thêm nút Điều khiển Camera để chụp nhanh và nút Tác vụ tuỳ chỉnh.',
+      colors: [['#c4ab94', 'Titan Sa Mạc'], ['#c2bcb2', 'Titan Tự Nhiên'], ['#f2f1ed', 'Titan Trắng'], ['#3c3c3d', 'Titan Đen']],
+      compare: {
+        title: 'Kích thước màn hình',
+        unit: 'inch',
+        rows: [['iPhone 16 Pro Max', 6.9], ['iPhone 15 Pro Max', 6.7], ['iPhone Air', 6.5], ['Xiaomi 17', 6.3]],
+      },
+    },
+    sections: [
+      {
+        id: 'camera',
+        nav: 'Camera',
+        title: 'Ba camera, chụp gần chụp xa đều đẹp',
+        facts: [
+          ['Fusion 48MP', 'Camera chính 24 mm, khẩu f/1.78, chống rung dịch chuyển cảm biến. Chụp đêm, chụp người rõ nét.'],
+          ['Góc siêu rộng 48MP', 'Góc nhìn 120°, chụp phong cảnh, nhóm đông người. Độ phân giải lên 48MP như camera chính.'],
+          ['Tele 5x', 'Ống kính 120 mm, khẩu f/2.8, chống rung 3D. Camera trước 12MP có tự lấy nét.'],
+        ],
+      },
+      {
+        id: 'hieu-nang',
+        nav: 'Hiệu năng và pin',
+        title: 'Mạnh cho game, bền cho cả ngày dài',
+        facts: [
+          ['Chip A18 Pro', 'CPU 6 nhân, GPU 6 nhân, Neural Engine 16 nhân. Chơi game nặng, quay dựng video mượt.'],
+          ['Pin 4.685 mAh', 'Xem video tới 33 giờ, xem video trực tuyến tới 29 giờ theo công bố của Apple.'],
+          ['Sạc MagSafe 25W', 'Sạc không dây MagSafe tới 25W khi dùng củ 30W. Sạc dây đạt 50% trong khoảng 30 phút với củ 20W trở lên.'],
+        ],
+      },
+    ],
+    caveats: {
+      note: 'Máy lớn và đầy đủ tính năng, nhưng có vài điều shop nói trước để bạn khỏi bất ngờ.',
+      facts: [
+        ['Nặng 227 g', 'Máy to và nặng, cầm một tay lâu sẽ mỏi. Tay nhỏ nên cầm thử trước khi mua.'],
+        ['Bản Mỹ chỉ eSIM', 'Máy bản Mỹ không có khe SIM, chỉ dùng eSIM. Bản Việt Nam có 1 nano SIM và eSIM.'],
+        ['Hộp không có củ sạc', 'Apple chỉ kèm cáp USB‑C. Muốn sạc nhanh cần củ 20W trở lên, sạc MagSafe 25W cần củ 30W.'],
+        ['Thiết kế giống đời trước', 'Nhìn bên ngoài khá giống iPhone 15 Pro Max, khác rõ nhất là màn lớn hơn và nút Điều khiển Camera.'],
+      ],
+    },
+    faq: [
+      ['iPhone 16 Pro Max khác iPhone 15 Pro Max thế nào?', 'Màn lớn hơn (6,9 so với 6,7 inch), pin xem video lâu hơn (33 so với 29 giờ), chip A18 Pro, camera góc rộng lên 48MP, quay 4K 120fps, thêm nút Điều khiển Camera và Wi‑Fi 7.'],
+      ['Máy có dùng Apple Intelligence không?', 'Có, Apple ghi iPhone 16 Pro Max hỗ trợ Apple Intelligence. Các tính năng có tiếng Việt hay chưa tuỳ theo Apple cập nhật.'],
+      ['Máy có chống nước không?', 'Có, đạt chuẩn IP68: ngâm ở độ sâu tối đa 6 m trong 30 phút. Bạn vẫn không nên cố ý ngâm máy hay mang đi bơi, vì nước vào máy không được bảo hành.'],
+      ['Máy dùng được 2 SIM không?', 'Bản Việt Nam dùng 1 nano SIM và 1 eSIM cùng lúc. Bản Mỹ chỉ dùng eSIM, tối đa 2 eSIM. Máy tại shop là bản nào thì ghi ở trang của từng máy.'],
+    ],
+    source: 'Thông số theo trang thông số kỹ thuật của Apple Việt Nam và Wikipedia, cập nhật ngày 19/12/2026.',
+  },
+  {
+    path: '/iphone-15-pro-max',
+    model: 'iPhone 15 Pro Max',
+    match: /^iphone 15 pro max\b/i,
+    description: 'iPhone 15 Pro Max màn 6,7 inch, khung titan, chip A17 Pro, camera 48MP và tele 5x, cổng USB‑C. Thông số, điểm cần lưu ý trước khi mua và máy đang có tại Happyphone, xã Hàm Tân.',
+    share: 'Khung titan, chip A17 Pro, tele 5x, cổng USB‑C. Xem thông số và máy đang có tại shop.',
+    lead: 'Đời iPhone Pro đầu tiên có khung titan và cổng USB‑C.<br>Camera tele 5x, chip A17 Pro.',
+    highlights: [
+      ['Titan', 'Khung titan nhẹ và bền, mặt trước Ceramic Shield.'],
+      ['5x', 'Tele 12MP zoom quang học 5x, chụp xa, chụp chân dung rõ nét.'],
+      ['6,7 inch', 'Màn OLED ProMotion 120Hz, luôn bật, sáng tới 2.000 nit ngoài trời.'],
+      ['A17 Pro', 'Chip 3 nm, RAM 8 GB, chơi game nặng mượt.'],
+      ['USB‑C', 'Dùng chung dây sạc với máy Android, chép dữ liệu nhanh tới 10Gb/s.'],
+      ['29 giờ', 'Thời gian xem video theo Apple công bố, dùng thoải mái cả ngày.'],
+    ],
+    design: {
+      title: 'Khung titan, nút Tác vụ mới',
+      text: 'Khung titan, mặt lưng kính nhám, thân máy dày 8,25 mm, nặng 221 g. Gạt rung được thay bằng nút Tác vụ: tuỳ chỉnh để bật đèn pin, mở camera, ghi âm…',
+      colors: [['#3c3c3d', 'Titan Đen'], ['#f2f1ed', 'Titan Trắng'], ['#2f4452', 'Titan Xanh'], ['#bab4a9', 'Titan Tự Nhiên']],
+      compare: {
+        title: 'Thời gian xem video',
+        unit: 'giờ',
+        rows: [['iPhone 15 Pro Max', 29], ['iPhone 16 Pro Max', 33], ['iPhone Air', 27]],
+      },
+    },
+    sections: [
+      {
+        id: 'camera',
+        nav: 'Camera',
+        title: 'Camera tele 5x đầu tiên trên iPhone',
+        facts: [
+          ['Chính 48MP', 'Ống kính 24 mm, khẩu f/1.78, chống rung dịch chuyển cảm biến. Có thêm mức zoom 2x chất lượng cao.'],
+          ['Tele 5x', 'Ống kính 120 mm, khẩu f/2.8, chống rung 3D. Chụp xa, chụp chân dung không vỡ ảnh.'],
+          ['Góc siêu rộng 12MP', 'Góc nhìn 120°, chụp phong cảnh, nhóm đông người. Camera trước 12MP có tự lấy nét.'],
+        ],
+      },
+      {
+        id: 'hieu-nang',
+        nav: 'Hiệu năng và pin',
+        title: 'Vẫn mạnh, pin đủ cả ngày',
+        facts: [
+          ['Chip A17 Pro', 'CPU 6 nhân, GPU 6 nhân, Neural Engine 16 nhân. Chơi game nặng, quay 4K 60fps mượt.'],
+          ['Pin 4.422 mAh', 'Xem video tới 29 giờ, xem video trực tuyến tới 25 giờ theo công bố của Apple.'],
+          ['Sạc 50% trong 30 phút', 'Sạc dây bằng củ 20W trở lên. Sạc không dây MagSafe và Qi2 tới 15W.'],
+        ],
+      },
+    ],
+    caveats: {
+      note: 'Đây là máy ra mắt năm 2023. Shop ghi rõ vài điều để bạn chọn đúng máy.',
+      facts: [
+        ['Bản Mỹ chỉ eSIM', 'Máy bản Mỹ không có khe SIM, chỉ dùng eSIM. Bạn mang CCCD ra cửa hàng nhà mạng để đổi sang eSIM, giữ nguyên số.'],
+        ['Nặng 221 g', 'Máy to và nặng, cầm một tay lâu sẽ mỏi.'],
+        ['Hộp không có củ sạc', 'Apple chỉ kèm cáp USB‑C. Muốn sạc nhanh cần củ 20W trở lên.'],
+        ['Từng bị nóng lúc ra mắt', 'Đợt đầu một số máy nóng nhiều, Apple đã sửa bằng bản cập nhật iOS 17.0.3. Bạn nhớ cập nhật iOS mới.'],
+      ],
+    },
+    faq: [
+      ['Máy bản Mỹ dùng SIM thế nào?', 'iPhone 15 Pro Max bản Mỹ chỉ dùng eSIM (tối đa 2 eSIM). Bạn mang CCCD ra cửa hàng của nhà mạng (Viettel, VinaPhone, MobiFone…) để đổi sang eSIM, giữ nguyên số điện thoại. Bản bán ở Việt Nam có 1 khe nano SIM và eSIM.'],
+      ['Máy có chống nước không?', 'Có, đạt chuẩn IP68: ngâm ở độ sâu tối đa 6 m trong 30 phút. Bạn vẫn không nên cố ý ngâm máy hay mang đi bơi, vì nước vào máy không được bảo hành.'],
+      ['Có dùng chung sạc với điện thoại Android được không?', 'Được. Máy dùng cổng USB‑C nên sạc được bằng dây và củ USB‑C của máy Android. Muốn sạc nhanh nên dùng củ 20W trở lên.'],
+      ['Nên mua 15 Pro Max hay 16 Pro Max?', 'Bản 16 Pro Max màn lớn hơn, pin lâu hơn, có nút Điều khiển Camera. Bản 15 Pro Max vẫn có khung titan, tele 5x và chip mạnh, giá mềm hơn. Bạn nhắn Zalo để shop tư vấn theo nhu cầu.'],
+    ],
+    source: 'Thông số theo trang thông số kỹ thuật của Apple Việt Nam và Wikipedia, cập nhật ngày 19/12/2026.',
+  },
 ];
 
 export const guideFor = (name) => GUIDES.find((guide) => guide.match.test(name.trim()));
