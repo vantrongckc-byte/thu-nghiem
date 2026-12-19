@@ -20,7 +20,7 @@ import * as leads from './leads.js';
 import * as push from './push.js';
 import * as reactions from './reactions.js';
 import { organize } from './organize.js';
-import { fillModelPage, fillProductPage, productPath, renderProducts, renderStrip } from './product-list.js';
+import { fillModelPage, fillProductPage, productPath, renderProducts, renderShowcase, renderStrip } from './product-list.js';
 import { addHeadTags, productTags, sitemap } from './seo.js';
 import { privateNumbers } from './photo-check.js';
 import * as prices from './prices.js';
@@ -166,7 +166,12 @@ async function handle(request, env, ctx) {
       }),
       renderTrust(env),
     ]);
-    return html(addHeadTags(homePage, '/', url.origin).replace('<!-- CON_SO -->', () => trust).replace('<!-- MAY_DANG_BAN -->\n', () => renderStrip(products, undefined, undefined, true)));
+    return html(addHeadTags(homePage, '/', url.origin).replace('<!-- CON_SO -->', () => trust).replace('<!-- MAY_DANG_BAN -->\n', () => {
+      // Ô máy lớn cho dòng có trang tìm hiểu, máy còn lại vẫn nằm ở dải thẻ nhỏ bên dưới
+      const showcase = renderShowcase(products);
+      const rest = products.filter((p) => !showcase.shown.has(p.id));
+      return showcase.html + renderStrip(rest, showcase.html ? 'Máy khác đang bán' : undefined, undefined, true);
+    }));
   }
   if (path === '/sua-chua') {
     const list = await prices.read(env).catch((error) => {

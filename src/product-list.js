@@ -143,6 +143,44 @@ export function renderProducts(products) {
   return none + (available.length >= 4 ? filterBar : '') + shelves + (sold.length ? shelf('da-ban', 'Đã bán gần đây', sold) : '');
 }
 
+// Ô máy lớn kiểu trang chủ Apple: mỗi dòng máy đang bán có trang tìm hiểu (src/guides.js) được một ô,
+// tên máy chữ to, một câu điểm mạnh, ảnh máy thật của shop và hai nút Tìm hiểu, Xem máy.
+// Máy bán hết thì ô tự ẩn. Trên máy tính 2 ô một hàng, màu nền xen kẽ sáng tối như bàn cờ.
+function showcaseItems(products) {
+  const seen = new Set();
+  return products.filter((p) => !p.sold && p.images.length).flatMap((p) => {
+    const guide = guideFor(p.name);
+    if (!guide || seen.has(guide.path)) return [];
+    seen.add(guide.path);
+    // Cùng dòng có nhiều máy thì ô dẫn tới máy rẻ nhất
+    const same = products.filter((o) => !o.sold && o.images.length && guideFor(o.name) === guide);
+    const pick = same.filter((o) => o.price !== null).sort((a, b) => a.price - b.price)[0] ?? p;
+    return [{ guide, p: pick, count: same.length }];
+  });
+}
+
+export function renderShowcase(products) {
+  const items = showcaseItems(products);
+  if (!items.length) return { html: '', shown: new Set() };
+  const shown = new Set(items.flatMap(({ guide }) => products.filter((o) => guideFor(o.name) === guide).map((o) => o.id)));
+  const html = `    <section class="showcase" aria-label="Máy đang có tại shop">
+      <ul>${items.map(({ guide, p, count }, i) => `
+        <li class="${[0, 3].includes(i % 4) ? 'tone-light' : 'tone-dark'}">
+          <p class="eyebrow">Có tại Happyphone${count > 1 ? ` · ${count} máy` : ''}</p>
+          <h2>${esc(guide.model)}</h2>
+          <p class="showcase-line">${guide.share.split('. ')[0]}.</p>
+          <div class="showcase-cta">
+            <a class="btn" href="${productPath(p)}">Xem máy${p.price === null ? '' : ` · ${price(p)}`}</a>
+            <a class="btn btn-outline" href="${guide.path}">Tìm hiểu</a>
+          </div>
+          <a class="showcase-photo" href="${productPath(p)}" tabindex="-1" aria-hidden="true">${framed(p.images[0], '', i > 1, p.focus?.[p.images[0]], 4 / 3)}</a>
+        </li>`).join('')}
+      </ul>
+    </section>
+`;
+  return { html, shown };
+}
+
 // Dải máy còn hàng, vuốt ngang để xem. Không còn máy nào thì ẩn cả phần này.
 export function renderStrip(products, title = 'Máy đang bán', className = 'now', slides = false) {
   const available = products.filter((p) => !p.sold).slice(0, 8);
