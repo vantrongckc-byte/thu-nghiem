@@ -4633,3 +4633,10 @@ body:has(.model-nav) header {
     font-size: 14px;
   }
 }
+
+/* Menu "Chia sẻ kiến thức": điện thoại nhỏ chỉ hiện "Chia sẻ" cho vừa một hàng */
+@media (max-width: 480px) {
+  .menu-more {
+    display: none;
+  }
+}

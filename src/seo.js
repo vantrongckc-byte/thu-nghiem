@@ -39,7 +39,7 @@ const PAGES = {
   '/': { title: 'Happyphone – Sửa iPhone, bán điện thoại tại Hàm Tân', image: '/images/trong-2.jpg', store: true },
   '/sua-chua': { title: 'Thay pin, thay màn hình iPhone tại Hàm Tân – Happyphone', image: '/images/molithor.jpg', store: true },
   '/san-pham': { title: 'iPhone, điện thoại đang bán tại Hàm Tân – Happyphone', image: '/images/trong-2.jpg' },
-  '/kien-thuc': { title: 'Kiến thức iPhone: mua máy cũ, pin, sửa lỗi – Happyphone', image: '/images/trong-2.jpg' },
+  '/kien-thuc': { title: 'Chia sẻ kiến thức iPhone: mua máy cũ, pin, sửa lỗi – Happyphone', image: '/images/trong-2.jpg' },
   '/quyen-rieng-tu': { title: 'Quyền riêng tư – Happyphone', image: '/images/logo.png' },
 };
 

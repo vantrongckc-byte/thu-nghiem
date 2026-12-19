@@ -1,4 +1,4 @@
-// Bài viết Kiến thức (/kien-thuc): trả lời đúng câu khách hay gõ trên Google và hỏi trên diễn đàn VOZ.
+// Bài viết mục Chia sẻ kiến thức (/kien-thuc): trả lời đúng câu khách hay gõ trên Google và hỏi trên diễn đàn VOZ.
 // Mỗi bài thuộc một trong 5 dạng (TYPES). Thông tin kỹ thuật lấy từ trang hỗ trợ của Apple, ghi nguồn ở `sources`.
 // Ý kiến từ diễn đàn chỉ ghi là kinh nghiệm người dùng, không ghi như sự thật.
 // Chữ trong các bài do mình viết sẵn (không lấy từ người dùng) nên được phép chứa thẻ HTML đơn giản.
