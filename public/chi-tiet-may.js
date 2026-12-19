@@ -35,7 +35,7 @@ document.addEventListener('click', async (event) => {
   const say = (text) => { if (note) note.textContent = text; };
   if (navigator.share) {
     try {
-      await navigator.share({ title, text: `${title} tại Happyphone`, url });
+      await navigator.share({ title, url });
       return;
     } catch (error) {
       if (error.name === 'AbortError') return;

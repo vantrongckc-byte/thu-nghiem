@@ -417,7 +417,7 @@ const NUMBERS = ['battery', 'cycles'];
 const POST_HINT = 'Dán nguyên bài bạn đăng Facebook hay Zalo, hệ thống tự chia vào các ô ở bước 3.';
 
 // Những thông tin khách hay hỏi, thiếu thì nhắc
-const IMPORTANT = [['name', 'tên máy'], ['price', 'giá'], ['storage', 'dung lượng'], ['color', 'màu'], ['origin', 'xuất xứ'], ['condition', 'ngoại hình'], ['battery', 'pin'], ['warranty', 'bảo hành']];
+const IMPORTANT = [['name', 'tên máy'], ['price', 'giá'], ['storage', 'dung lượng'], ['color', 'màu'], ['origin', 'xuất xứ'], ['condition', 'ngoại hình'], ['battery', 'pin']];
 
 function markMissing(fields) {
   for (const [field] of IMPORTANT) $(field).classList.toggle('missing', fields.includes(field));

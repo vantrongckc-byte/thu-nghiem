@@ -2298,6 +2298,18 @@ section h2 {
   list-style: none;
 }
 
+/* Thông số dòng máy: rộng hết khung, hai cột trên máy tính */
+.detail-more .wide {
+  grid-column: 1 / -1;
+}
+
+.model-specs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0 36px;
+  margin-bottom: 8px;
+}
+
 .detail-more li {
   position: relative;
   line-height: 1.45;

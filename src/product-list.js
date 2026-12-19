@@ -185,14 +185,29 @@ const benefits = (p) => `<ul class="benefits">
             <li>${icon('warranty')}<span><b>Bảo hành ${esc(p.warranty)}</b>Bảo hành tại Happyphone</span></li>` : ''}
           </ul>`;
 
+// Điều khách cần biết suy ra từ đời máy và xuất xứ, để chủ cửa hàng không phải tự ghi.
+// iPhone 14 trở về sau bản Mỹ không có khe SIM (theo trang thông số của Apple); iPhone Air thì bản nào cũng chỉ eSIM.
+function modelNotes(p) {
+  const notes = [];
+  const usOnlyEsim = /^iphone (1[4-9]|[2-9]\d)\b/i.test(p.name) && /(^|\s)mỹ(\s|$)|\bLL\/A\b|\bUSA?\b/i.test(p.origin ?? '');
+  if (usOnlyEsim) notes.push('Máy bản Mỹ không có khe SIM, chỉ dùng eSIM (tối đa 2 eSIM). Bạn mang CCCD ra cửa hàng nhà mạng để đổi sang eSIM, giữ nguyên số.');
+  return notes;
+}
+
 // Nội dung trang từng máy, `others` là các máy khác để khách xem tiếp
 function renderProduct(p, others, link) {
   const bullets = (text, className = '') => `<ul class="${className}">${text.split('\n').filter((line) => line.trim()).map((line) => `<li>${esc(line)}</li>`).join('')}</ul>`;
+  const guide = guideFor(p.name);
+  const notes = modelNotes(p);
   // Bố cục cố định cho mọi máy, mục nào chưa có thông tin thì ẩn
   const blocks = [
     p.features && ['Tình trạng máy', bullets(p.features)],
     p.included && ['Kèm theo máy', bullets(p.included, 'ticks')],
     !p.sold && ['Nhận máy', `${p.delivery ? bullets(p.delivery) : ''}<p>Xem máy tại thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng, 9h30 – 20h00.</p>`],
+    notes.length && ['Cần biết', `<ul>${notes.map((note) => `<li>${note}</li>`).join('')}</ul>`],
+    // Thông số chung của dòng máy, lấy từ trang tìm hiểu (src/guides.js) nên chủ cửa hàng không phải nhập
+    guide && [`Thông số ${esc(guide.model)}`, `<ul class="model-specs">${guide.highlights.map(([big, text]) => `<li><b>${big}</b> ${text}</li>`).join('')}</ul>
+              <a class="go" href="${guide.path}">Xem đầy đủ thông số</a>`, true],
     p.description && ['Thông tin thêm', `<p class="description">${esc(p.description)}</p>`],
   ].filter(Boolean);
 
@@ -230,8 +245,8 @@ function renderProduct(p, others, link) {
             </form>
           </div>
           ${benefits(p)}
-          ${blocks.length ? `<div class="detail-more">${blocks.map(([title, body]) => `
-            <div><h2>${title}</h2>${body}</div>`).join('')}
+          ${blocks.length ? `<div class="detail-more">${blocks.map(([title, body, wide]) => `
+            <div${wide ? ' class="wide"' : ''}><h2>${title}</h2>${body}</div>`).join('')}
           </div>` : ''}
         </article>
       </div>
@@ -263,7 +278,7 @@ export function fillModelPage(page, { model, match }, products, origin) {
 // Ghép vào khung trang. Phần đầu trang có ảnh và giá để khi gửi link qua Zalo, Facebook sẽ hiện ảnh máy.
 export function fillProductPage(page, p, products, origin) {
   const title = [p.name, p.storage, p.color].filter(Boolean).join(' ');
-  const summary = p.sold ? 'Máy này đã bán. Xem các máy khác tại Happyphone.' : [`Giá ${price(p)}`, p.condition, p.battery !== null && `pin ${p.battery}%`, p.origin].filter(Boolean).join(', ');
+  const summary = p.sold ? 'Máy này đã bán. Xem các máy khác tại Happyphone.' : [`Giá ${price(p)}`, p.condition, p.battery !== null && `pin ${p.battery}%`, p.origin].filter(Boolean).join(', ') + (p.warranty ? `. Bảo hành ${p.warranty}` : '');
   const values = {
     TIEU_DE: esc(title),
     TOM_TAT: esc(summary),

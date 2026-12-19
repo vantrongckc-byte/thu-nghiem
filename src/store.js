@@ -1,6 +1,7 @@
 // Kiểm tra và lưu sản phẩm (thông tin trong shop.js, ảnh trong kho KV của Cloudflare)
 import crypto from 'node:crypto';
 import { upgrade } from './organize.js';
+import { withDefaults } from './defaults.js';
 import { shop } from './shop.js';
 
 const MAX_IMAGES = 8;
@@ -56,7 +57,7 @@ async function deleteImages(env, urls) {
   if (urls.length) await shop(env).removeFocus(urls);
 }
 
-export const list = async (env) => (await shop(env).list()).map(upgrade);
+export const list = async (env) => (await shop(env).list()).map(upgrade).map(withDefaults);
 
 // Các máy đã đăng fanpage, theo mã máy
 export const posts = async (env) => new Map((await shop(env).posts()).map(({ id, ...post }) => [id, post]));
