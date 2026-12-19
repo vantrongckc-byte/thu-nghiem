@@ -468,6 +468,73 @@ export const GUIDES = [
     ],
     source: 'Thông số theo trang thông số kỹ thuật của Apple Việt Nam và Wikipedia, cập nhật ngày 19/12/2026.',
   },
+  {
+    path: '/vivo-v60-lite',
+    showcaseImage: '/images/may/vivo-v60-lite.jpg', // ảnh minh hoạ cho ô máy ở trang chủ (Gemini vẽ)
+    compare: { man: ['6,77 inch', 'AMOLED 120Hz'], chip: ['Dimensity 7360-Turbo', 'RAM 8 GB hoặc 12 GB'], camera: ['50MP', 'Sony, chống rung OIS, góc rộng 8MP'], pin: ['6.500 mAh', 'Sạc nhanh 90W'], nang: ['194 g', 'Dày 7,59 mm'], nuoc: ['IP65', 'Chịu tia nước, mưa'] },
+    model: 'Vivo V60 Lite',
+    match: /^vivo v60 lite\b(?!\s*4g)/i,
+    description: 'Vivo V60 Lite 5G pin 6.500 mAh sạc 90W, màn 6,77 inch AMOLED 120Hz, camera Sony 50MP, mỏng 7,59 mm. Thông số, điểm cần lưu ý và máy đang có tại Happyphone, xã Hàm Tân.',
+    share: 'Pin 6.500 mAh sạc 90W, màn 6,77 inch AMOLED 120Hz, camera Sony 50MP. Xem thông số và máy đang có tại shop.',
+    lead: 'Pin 6.500 mAh trong thân máy chỉ 7,59 mm.<br>Sạc nhanh 90W, màn AMOLED 120Hz.',
+    highlights: [
+      ['6.500 mAh', 'Pin lớn, dùng thoải mái cả ngày dài.'],
+      ['90W', 'Sạc nhanh 90W, ít phải chờ sạc.'],
+      ['6,77 inch', 'Màn AMOLED 120Hz, sáng tới 3.000 nit, đứng ngoài nắng vẫn nhìn rõ.'],
+      ['50MP Sony', 'Camera chính có chống rung quang học, chụp đêm, quay video ổn định.'],
+      ['7,59 mm', 'Thân máy mỏng, nặng 194 g, cầm gọn tay.'],
+      ['5G · NFC', 'Hai SIM 5G, có NFC để quét CCCD gắn chip, thanh toán.'],
+    ],
+    design: {
+      title: 'Pin lớn trong thân máy mỏng',
+      text: 'Màn hình 6,77 inch, thân máy dày 7,59 mm (bản Hồng Candy 7,69 mm), nặng 194 g. Mở khóa bằng vân tay dưới màn hình. Chống bụi, chống tia nước chuẩn IP65.',
+      colors: [['#f3c9d6', 'Hồng Candy'], ['#9fb3b6', 'Xanh Titan'], ['#1d1d22', 'Đen Phantom']],
+      compare: {
+        title: 'Dung lượng pin',
+        unit: 'mAh',
+        rows: [['Vivo V60 Lite', 6500], ['Xiaomi 17', 6330], ['Galaxy A16 5G', 5000]],
+      },
+    },
+    sections: [
+      {
+        id: 'camera',
+        nav: 'Camera',
+        title: 'Camera Sony 50MP có chống rung',
+        facts: [
+          ['Chính 50MP Sony', 'Khẩu f/1.79, lấy nét tự động, chống rung quang học OIS.'],
+          ['Góc rộng 8MP', 'Góc nhìn 120°, chụp phong cảnh, nhóm đông người.'],
+          ['Camera trước 32MP', 'Selfie, gọi video rõ nét.'],
+        ],
+      },
+      {
+        id: 'hieu-nang',
+        nav: 'Hiệu năng và pin',
+        title: 'Đủ mạnh, pin bền, sạc rất nhanh',
+        facts: [
+          ['Dimensity 7360-Turbo', 'Chip 4 nm 8 nhân, lướt mạng, xem video, Zalo, Facebook mượt, chơi game ở mức khá.'],
+          ['RAM 8 GB hoặc 12 GB', 'Bộ nhớ 256 GB hoặc 512 GB (UFS 3.1).'],
+          ['Pin 6.500 mAh', 'Sạc nhanh 90W. Funtouch OS 15 chạy Android 15, Bluetooth 5.4.'],
+        ],
+      },
+    ],
+    caveats: {
+      note: 'Máy tầm trung nên có vài giới hạn. Shop ghi rõ để bạn chọn đúng máy.',
+      facts: [
+        ['2 camera sau', 'Không có camera tele, chụp xa phải zoom số nên kém nét hơn.'],
+        ['Chống nước IP65', 'Chịu được tia nước và mưa, không ngâm nước được.'],
+        ['Không có thẻ nhớ', 'Không gắn thêm thẻ microSD, nên chọn bộ nhớ đủ dùng.'],
+        ['Cổng USB 2.0', 'Chép dữ liệu bằng dây chậm hơn máy cao cấp, sạc vẫn nhanh.'],
+        ['Bản 4G là máy khác', 'Có tin nhắc tới bản V60 Lite 4G dùng chip Snapdragon. Trang này nói về bản 5G chip Dimensity 7360-Turbo, bản bán chính hãng ở Việt Nam.'],
+      ],
+    },
+    faq: [
+      ['Vivo V60 Lite có NFC không?', 'Có. Dùng được để quét CCCD gắn chip khi cài VNeID, mở tài khoản ngân hàng hay thanh toán.'],
+      ['Máy dùng được 2 SIM không?', 'Được. Máy có 2 khe nano SIM, cả hai đều bắt được 5G.'],
+      ['Máy có chống nước không?', 'Đạt chuẩn IP65: chịu được tia nước, mưa. Bạn tránh để máy rơi xuống nước hay ngâm nước.'],
+      ['"AI bốn mùa" là gì?', 'Là tính năng dùng AI đổi khung cảnh ảnh chân dung theo các mùa. Theo VnExpress, ảnh được xử lý qua mạng nên cần kết nối Internet, mỗi ảnh mất khoảng 5–10 giây.'],
+    ],
+    source: 'Thông số theo trang thông số và cửa hàng chính hãng vivo Việt Nam, bài viết của VnExpress, cập nhật ngày 20/12/2026.',
+  },
 ];
 
 export const guideFor = (name) => GUIDES.find((guide) => guide.match.test(name.trim()));
