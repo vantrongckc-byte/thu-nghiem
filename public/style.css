@@ -4640,3 +4640,39 @@ body:has(.model-nav) header {
     display: none;
   }
 }
+
+/* Ảnh trong bài: chú thích nguồn ảnh và nhóm ảnh dọc */
+.post-credit,
+.post-gallery figcaption {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.post-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 16px 0 8px;
+}
+
+.post-gallery img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.post-gallery figcaption {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 480px) {
+  .post-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .post-gallery figure:nth-child(3) {
+    display: none;
+  }
+}

@@ -3,6 +3,7 @@
 // Ý kiến từ diễn đàn chỉ ghi là kinh nghiệm người dùng, không ghi như sự thật.
 // Chữ trong các bài do mình viết sẵn (không lấy từ người dùng) nên được phép chứa thẻ HTML đơn giản.
 // Thêm ảnh: đặt file vào public/images/kien-thuc/ rồi ghi `image`; bài chưa có ảnh vẫn hiện bình thường.
+// Ảnh lấy của người khác (đã xin phép) thì ghi `imageCredit` và ghi tên tác giả dưới ảnh trong bài.
 
 export const TYPES = {
   'kiem-tra': 'Kiểm tra trước khi mua',
@@ -13,6 +14,72 @@ export const TYPES = {
 };
 
 export const ARTICLES = [
+  {
+    slug: 'huawei-pura-x-view-dung-o-viet-nam',
+    type: 'nen-mua',
+    date: '2026-12-19',
+    image: '/images/kien-thuc/huawei-pura-x-view-dung-o-viet-nam.jpg',
+    imageAlt: 'Mặt lưng Huawei Pura X View màu trắng với cụm camera hình viên thuốc. Ảnh: Nguyễn Quang Thái',
+    imageCredit: 'Ảnh: <a href="https://www.facebook.com/nqthai.itshop" target="_blank" rel="noopener">Nguyễn Quang Thái</a>',
+    title: 'Huawei Pura X View: máy đẹp, pin 7.000 mAh, nhưng dùng ở Việt Nam có tiện không?',
+    description: 'Huawei Pura X View màn hình rộng 6,39 inch, pin 7.000 mAh, mỏng 6,68 mm. Chạy HarmonyOS 7 không cài thẳng ứng dụng Android: Zalo, Facebook, ngân hàng nào dùng được, nào chưa.',
+    lead: 'Huawei Pura X View gây chú ý vì màn hình gần vuông, thân mỏng mà pin rất lớn. Nhưng câu người Việt hỏi nhiều nhất không phải cấu hình, mà là: mua về có dùng được Zalo, Facebook, app ngân hàng không? Bài này trả lời thẳng câu đó.',
+    body: `
+      <h2>Máy này đặc biệt ở đâu?</h2>
+      <p>Đa số điện thoại bây giờ màn hình dài và hẹp. Pura X View thì ngược lại: màn hình <b>6,39 inch</b> độ phân giải 2232 × 1320, rộng và ngắn hơn hẳn, cầm trên tay nhìn gần vuông. Xem ảnh, đọc báo, xem video thấy thoáng hơn, máy lại gọn.</p>
+      <div class="post-gallery">
+        <figure><img src="/images/kien-thuc/huawei-pura-x-view-1.jpg" alt="Huawei Pura X View đặt trên bàn gỗ" width="720" height="956" loading="lazy"></figure>
+        <figure><img src="/images/kien-thuc/huawei-pura-x-view-2.jpg" alt="Mặt lưng trắng có vân của Huawei Pura X View" width="720" height="956" loading="lazy"></figure>
+        <figure><img src="/images/kien-thuc/huawei-pura-x-view-3.jpg" alt="Cầm Huawei Pura X View trên tay" width="720" height="960" loading="lazy"></figure>
+        <figcaption>Ảnh: <a href="https://www.facebook.com/nqthai.itshop" target="_blank" rel="noopener">Nguyễn Quang Thái</a>, dùng với sự đồng ý của tác giả.</figcaption>
+      </div>
+
+      <h2>Thông số chính (theo Huawei)</h2>
+      <table class="compare-table">
+        <tbody>
+          <tr><td>Màn hình</td><td>OLED 6,39 inch, 2232 × 1320, 120Hz, kính Kunlun</td></tr>
+          <tr><td>Chip</td><td>Kirin 9030S, RAM 12 GB, bộ nhớ 256 GB, 512 GB hoặc 1 TB</td></tr>
+          <tr><td>Camera sau</td><td>Chính 200MP có chống rung, tele tiềm vọng 50MP zoom quang khoảng 3,7x, góc rộng 8MP</td></tr>
+          <tr><td>Camera trước</td><td>50MP</td></tr>
+          <tr><td>Pin, sạc</td><td>7.000 mAh, sạc dây 66W, sạc không dây 50W</td></tr>
+          <tr><td>Thân máy</td><td>Mỏng 6,68 mm, nặng khoảng 201 g, chống nước IP68 và IP69</td></tr>
+          <tr><td>SIM</td><td>2 nano SIM và eSIM</td></tr>
+          <tr><td>Mở khóa</td><td>Vân tay ở cạnh bên</td></tr>
+          <tr><td>Hệ điều hành</td><td>HarmonyOS 7</td></tr>
+        </tbody>
+      </table>
+      <p>Điểm đáng nói nhất là pin 7.000 mAh trong thân máy chỉ 6,68 mm. Anh Nguyễn Quang Thái, người dùng máy hằng ngày, nhận xét pin tụt rất chậm, dùng thoải mái cả ngày.</p>
+
+      <h2>Vấn đề lớn nhất: ứng dụng</h2>
+      <p>HarmonyOS 7 không còn chạy ứng dụng Android như các máy Huawei đời cũ. Máy <b>không cài thẳng được file APK</b> và không có Google Play. Muốn dùng ứng dụng Android phải qua một ứng dụng trung gian (như ZhuoyiTong hay EasyAbroad), và không phải ứng dụng nào cũng chạy.</p>
+      <p>Anh Nguyễn Quang Thái thử trên máy của mình và chia sẻ kết quả:</p>
+      <ul>
+        <li><b>Dùng được:</b> Facebook, Messenger, Instagram, Zalo, Telegram, Google Maps, YouTube, Gmail, VPBank NEO, VNeID, eTax Mobile, Shopee, ChatGPT…</li>
+        <li><b>Chưa dùng được:</b> một số app ngân hàng bảo mật cao như VCB Digibank, Sacombank Pay.</li>
+        <li><b>Bàn phím:</b> Gboard, Laban Key cài được nhưng không đặt làm bàn phím chính được. Có bàn phím VietKey trong kho AppGallery gõ Telex tốt.</li>
+        <li><b>Dùng được nhưng chưa trọn vẹn:</b> lướt Facebook không mượt bằng ứng dụng gốc của máy; YouTube chỉ chọn được tối đa 1080p.</li>
+      </ul>
+      <p>Kết quả này còn tùy phiên bản ứng dụng và bản cập nhật của máy, nên có thể khác theo thời gian.</p>
+
+      <h2>Có nên mua không?</h2>
+      <ul>
+        <li><b>Nên mua nếu</b> bạn thích máy lạ, đẹp, pin trâu, và có sẵn một chiếc iPhone hoặc Android khác để dùng app ngân hàng hay app công việc.</li>
+        <li><b>Chưa nên mua nếu</b> đây là chiếc điện thoại duy nhất của bạn, hoặc bạn cần chắc chắn mọi app ngân hàng đều chạy.</li>
+      </ul>
+      <p>Bạn đang dùng ngân hàng nào, app công việc nào thì nhắn shop trước. Shop kiểm tra giúp bạn trước khi quyết định.</p>
+    `,
+    faq: [
+      ['Huawei Pura X View có cài được Zalo, Facebook không?', 'Theo người dùng thử thực tế, Zalo, Facebook, Messenger đều chạy được qua ứng dụng trung gian. Facebook lướt chưa mượt bằng ứng dụng gốc của máy.'],
+      ['Máy có Google Play không?', 'Không. Máy chạy HarmonyOS 7, không có Google Play và không cài thẳng file APK. Ứng dụng Android phải chạy qua ứng dụng trung gian.'],
+      ['Máy có tiếng Việt, gõ tiếng Việt được không?', 'Gõ tiếng Việt được bằng bàn phím VietKey trong kho AppGallery của Huawei. Gboard và Laban Key không đặt làm bàn phím chính được.'],
+      ['Máy có dùng 2 SIM không?', 'Có. Máy có 2 khe nano SIM và hỗ trợ eSIM, dùng cùng lúc tối đa 2 số.'],
+    ],
+    sources: [
+      ['Huawei: Thông số Pura X View', 'https://consumer.huawei.com/cn/phones/pura-x-view/specs/'],
+      ['Nguyễn Quang Thái: Review Huawei Pura X View (bài viết và ảnh)', 'https://www.facebook.com/share/p/1CbfNxYo6K/'],
+    ],
+    related: ['/san-pham'],
+  },
   {
     slug: 'kiem-tra-iphone-cu-truoc-khi-mua',
     image: '/images/kien-thuc/kiem-tra-iphone-cu-truoc-khi-mua.jpg',
@@ -332,6 +399,7 @@ export function renderArticle(template, a, origin) {
         <p class="post-meta">Happyphone · ${date(a.updated ?? a.date)}</p>
         <p class="post-lead">${a.lead}</p>
         ${a.image ? `<img class="post-image" src="${a.image}" alt="${a.imageAlt ?? ''}" width="1344" height="756">` : ''}
+        ${a.imageCredit ? `<p class="post-credit">${a.imageCredit}</p>` : ''}
         ${a.body}
         <h2>Hỏi đáp</h2>
         <div class="faq">${a.faq.map(([q, ans]) => `
