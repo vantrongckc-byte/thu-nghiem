@@ -114,18 +114,24 @@ export const ARTICLES = [
     imageAlt: 'Hai iPhone úp mặt, khay SIM và que chọc SIM trên bàn gỗ',
     type: 'la-gi',
     date: '2026-12-19',
-    title: 'iPhone bản Mỹ LL/A, VN/A, ZP/A khác gì nhau? Máy lock, máy quốc tế là sao?',
-    description: 'Giải thích các ký hiệu LL/A, VN/A, ZP/A, J/A trên iPhone, máy lock và máy quốc tế khác nhau thế nào, bản Mỹ có khe SIM không. Cách tự xem máy của bạn là bản nào.',
+    title: 'iPhone bản Mỹ LL/A, VN/A, ZP/A, X/A khác gì nhau? Máy lock, máy quốc tế là sao?',
+    updated: '2026-12-19',
+    description: 'Giải thích các ký hiệu LL/A, VN/A, ZP/A, X/A trên iPhone (cả iPhone 17, iPhone 18 chính hãng Việt Nam), máy lock và máy quốc tế khác nhau thế nào, bản Mỹ có khe SIM không. Cách tự xem máy của bạn là bản nào.',
     lead: 'Đi mua iPhone cũ sẽ nghe người bán nói "bản Mỹ quốc tế", "VN/A", "lock ghép SIM". Bài này giải thích từng từ, và chỉ cách tự xem máy bạn là bản gì trong 1 phút.',
     body: `
       <h2>Xem máy là bản nước nào</h2>
       <p>Vào <b>Cài đặt &gt; Cài đặt chung &gt; Giới thiệu</b>, bấm một lần vào dòng "Số kiểu máy" để nó đổi sang mã bắt đầu bằng chữ M (ví dụ MYxx3<b>VN/A</b>). Hai chữ trước "/A" cho biết máy bán ở đâu:</p>
       <ul>
-        <li><b>VN/A:</b> máy bán chính hãng tại Việt Nam.</li>
         <li><b>LL/A:</b> máy bán ở Mỹ.</li>
-        <li><b>ZP/A:</b> trước đây là máy Hồng Kông. Từ đời iPhone 17 và iPhone Air, máy chính hãng bán ở Việt Nam cũng mang mã ZP/A.</li>
         <li><b>J/A:</b> Nhật, <b>KH/A:</b> Hàn Quốc, <b>CH/A:</b> Trung Quốc.</li>
       </ul>
+      <p><b>Máy chính hãng Việt Nam đổi mã theo từng đời</b>, nên đừng chỉ nhìn "có VN/A hay không":</p>
+      <ul>
+        <li><b>Đến iPhone 16:</b> mã <b>VN/A</b>.</li>
+        <li><b>iPhone 17 và iPhone Air:</b> mã <b>ZP/A</b> (trước đây ZP/A là mã máy Hồng Kông).</li>
+        <li><b>iPhone 18:</b> mã <b>X/A</b>. Mã này dùng chung với máy bán ở Úc, New Zealand và Singapore.</li>
+      </ul>
+      <p>Vì ZP/A và X/A dùng chung với nước khác, chỉ nhìn mã thì chưa chắc là máy Việt Nam. Muốn chắc, bạn xem thêm tem nhập khẩu và hoá đơn của nơi bán.</p>
 
       <h2>Bản Mỹ có khe SIM không?</h2>
       <p>Theo trang thông số của Apple, iPhone 14 trở về sau mua ở Mỹ <b>không có khe SIM</b>, chỉ dùng eSIM. Ở Việt Nam, Viettel, VinaPhone, MobiFone đều đổi được sang eSIM: bạn mang CCCD ra cửa hàng nhà mạng, giữ nguyên số. Bấm *#06#, thấy dòng EID là máy có eSIM.</p>
@@ -145,6 +151,7 @@ export const ARTICLES = [
       <p>Cấu hình như nhau. Bản Mỹ thường rẻ hơn, nhưng đời 14 trở đi chỉ dùng eSIM. Bạn quen dùng 2 SIM vật lý hoặc hay tháo SIM ra lắp máy khác thì chọn VN/A cho tiện.</p>
     `,
     faq: [
+      ['iPhone 18 mã X/A có phải hàng chính hãng Việt Nam không?', 'iPhone 18 bán chính hãng ở Việt Nam mang mã X/A. Nhưng mã X/A cũng dùng cho máy Úc, New Zealand, Singapore, nên bạn xem thêm tem nhập khẩu, hoá đơn để chắc máy phân phối ở Việt Nam.'],
       ['iPhone bản Mỹ có tiếng Việt không?', 'Có. Mọi iPhone đều chọn được tiếng Việt trong Cài đặt, không phân biệt bản nước nào.'],
       ['Máy bản Mỹ dùng được 2 số không?', 'Được, bằng 2 eSIM cùng lúc.'],
       ['Máy lock có cập nhật iOS được không?', 'Cập nhật được, nhưng nhiều người dùng kể sau khi cập nhật phải ghép SIM lại, có lúc mất sóng. Bạn nên hỏi người bán loại SIM ghép đang dùng trước khi cập nhật.'],
@@ -152,6 +159,7 @@ export const ARTICLES = [
     sources: [
       ['Apple: Thông số kỹ thuật iPhone 15 Pro Max (mục SIM)', 'https://support.apple.com/vi-vn/111828'],
       ['VOZ: Tổng hợp các vấn đề trên iPhone lock', 'https://voz.vn/t/tong-hop-cac-van-de-tren-iphone-lock.728535/'],
+      ['Genk: Mở hộp iPhone 18 Pro chính hãng Việt Nam (mã X/A)', 'https://genk.vn/mo-hop-iphone-18-pro-va-iphone-18-pro-max-chinh-hang-viet-nam-truoc-gio-mo-ban-silver-da-dep-hon-burgundy-nhu-mot-ly-vang-hao-hang-165260917193626724.chn'],
     ],
     related: ['/iphone-15-pro-max', '/kien-thuc/kiem-tra-iphone-cu-truoc-khi-mua'],
   },
