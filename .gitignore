@@ -2,3 +2,5 @@ node_modules/
 .wrangler/
 .DS_Store
 .env
+# Ảnh nhà của chủ cửa hàng gửi làm mẫu cho Gemini, không đưa lên GitHub
+anh-boi-canh/

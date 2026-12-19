@@ -7,6 +7,9 @@ import productsPage from '../views/san-pham.html';
 import repairPage from '../views/sua-chua.html';
 import homePage from '../views/trang-chu.html';
 import modelPage from '../views/dong-may.html';
+import listPage from '../views/kien-thuc.html';
+import articlePage from '../views/bai-viet.html';
+import { findArticle, renderArticle, renderList } from './articles.js';
 import { GUIDES, renderGuide } from './guides.js';
 import { attachFocus, saveFocus } from './focus.js';
 import * as auth from './auth.js';
@@ -192,6 +195,9 @@ async function handle(request, env, ctx) {
     });
     return html(fillModelPage(renderGuide(modelPage, guide), guide, products, url.origin).replace('</head>', `  <link rel="canonical" href="${url.origin}${guide.path}">\n</head>`));
   }
+  if (path === '/kien-thuc') return html(addHeadTags(renderList(listPage), path, url.origin));
+  const article = findArticle(path);
+  if (article) return html(renderArticle(articlePage, article, url.origin));
   if (path === '/quyen-rieng-tu') return html(addHeadTags(privacyPage, path, url.origin));
   if (path === '/sitemap.xml') {
     const products = await listWithReactions(env, ctx).catch(() => []);

@@ -1,6 +1,7 @@
 // Phần dành cho Google: sơ đồ trang (sitemap.xml), thẻ địa chỉ chuẩn của từng trang và thông tin cửa hàng,
 // thông tin máy viết theo chuẩn schema.org để Google hiểu đây là cửa hàng nào, ở đâu, mở cửa giờ nào, máy giá bao nhiêu.
 import { GUIDES } from './guides.js';
+import { ARTICLES, articlePath } from './articles.js';
 import { productPath } from './product-list.js';
 
 const json = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`;
@@ -38,6 +39,7 @@ const PAGES = {
   '/': { title: 'Happyphone – Sửa iPhone, bán điện thoại tại Hàm Tân', image: '/images/trong-2.jpg', store: true },
   '/sua-chua': { title: 'Thay pin, thay màn hình iPhone tại Hàm Tân – Happyphone', image: '/images/molithor.jpg', store: true },
   '/san-pham': { title: 'iPhone, điện thoại đang bán tại Hàm Tân – Happyphone', image: '/images/trong-2.jpg' },
+  '/kien-thuc': { title: 'Kiến thức iPhone: mua máy cũ, pin, sửa lỗi – Happyphone', image: '/images/trong-2.jpg' },
   '/quyen-rieng-tu': { title: 'Quyền riêng tư – Happyphone', image: '/images/logo.png' },
 };
 
@@ -80,7 +82,7 @@ export function productTags(page, p, origin) {
 
 // Sơ đồ trang: các trang chính, trang tìm hiểu từng dòng máy và trang từng máy còn bán
 export function sitemap(products, origin) {
-  const paths = ['/', '/sua-chua', '/san-pham', ...GUIDES.map((g) => g.path), ...products.filter((p) => !p.sold).map(productPath)];
+  const paths = ['/', '/sua-chua', '/san-pham', ...GUIDES.map((g) => g.path), '/kien-thuc', ...ARTICLES.map(articlePath), ...products.filter((p) => !p.sold).map(productPath)];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map((path) => `  <url><loc>${origin}${path}</loc></url>`).join('\n')}
