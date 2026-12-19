@@ -159,10 +159,24 @@ function showcaseItems(products) {
   });
 }
 
+// Trang chủ chỉ là bộ mặt: tối đa 4 ô tiêu biểu, ưu tiên mỗi loại máy (iPhone, Android, máy tính bảng) một ô,
+// còn chỗ thì lấy máy mới về. Máy còn lại xem ở trang Sản phẩm qua nút bên dưới.
+const SHOWCASE_MAX = 4;
+function featured(items) {
+  const picked = new Set();
+  for (const key of ['iphone', 'android', 'tablet']) {
+    const first = items.find((item) => kindOf(item.p) === key);
+    if (first) picked.add(first);
+  }
+  for (const item of items) if (picked.size < SHOWCASE_MAX) picked.add(item);
+  return items.filter((item) => picked.has(item)).slice(0, SHOWCASE_MAX);
+}
+
 export function renderShowcase(products) {
-  const items = showcaseItems(products);
+  const items = featured(showcaseItems(products));
   if (!items.length) return { html: '', shown: new Set() };
-  const shown = new Set(items.flatMap(({ guide }) => products.filter((o) => guideFor(o.name) === guide).map((o) => o.id)));
+  const total = products.filter((p) => !p.sold).length;
+  const shown = new Set(products.map((o) => o.id));
   const html = `    <section class="showcase" aria-label="Máy đang có tại shop">
       <ul>${items.map(({ guide, p, count }, i) => `
         <li class="${[0, 3].includes(i % 4) ? 'tone-light' : 'tone-dark'}">
@@ -178,6 +192,7 @@ export function renderShowcase(products) {
     : framed(p.images[0], '', i > 1, p.focus?.[p.images[0]], 4 / 3)}</a>
         </li>`).join('')}
       </ul>
+      <p class="showcase-all"><a class="go" href="/san-pham">Xem tất cả ${total} máy đang bán</a></p>
     </section>
 `;
   return { html, shown };

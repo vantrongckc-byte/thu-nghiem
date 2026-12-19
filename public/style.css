@@ -5021,3 +5021,10 @@ body:has(.model-nav) header {
   color: #fff;
   font-size: 11px;
 }
+
+.showcase-all {
+  margin: 24px 0 12px;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 600;
+}
