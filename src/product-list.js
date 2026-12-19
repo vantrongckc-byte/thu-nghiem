@@ -292,7 +292,9 @@ function sameRange(p, others) {
 
 const money = (vnd) => (vnd >= 1e6 ? `${(vnd / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} triệu` : `${Math.round(vnd / 1e3).toLocaleString('vi-VN')} nghìn`);
 
-function similarItem({ o, diff }) {
+const comparePath = (a, b) => `/so-sanh?may=${a.id},${b.id}`;
+
+function similarItem(p, { o, diff }) {
   const gap = diff === 0 ? 'Cùng giá' : diff > 0 ? `Thêm ${money(diff)}` : `Rẻ hơn ${money(-diff)}`;
   const point = guideFor(o.name)?.share.split('. ')[0];
   const facts = [o.battery !== null && o.battery !== undefined && `pin ${o.battery}%`, o.condition].filter(Boolean).map(esc).join(', ');
@@ -300,7 +302,58 @@ function similarItem({ o, diff }) {
                 <span class="similar-name">${esc([o.name, o.storage].filter(Boolean).join(' '))}</span>
                 <span class="similar-price">${price(o)} <b>${gap}</b></span>
                 ${point ? `<span>${point}.</span>` : ''}${facts ? `<span class="similar-facts">${facts}</span>` : ''}
-              </a></li>`;
+              </a><a class="similar-compare" href="${comparePath(p, o)}">So sánh với máy đang xem</a></li>`;
+}
+
+// Trang So sánh 2 máy (/so-sanh?may=ma1,ma2): hai máy đặt cạnh nhau, từng dòng một.
+// Phần riêng của từng máy lấy từ trang quản lý, phần chung của dòng máy lấy từ trang tìm hiểu (src/guides.js).
+export function renderCompare(a, b) {
+  const both = [a, b];
+  const cell = (fn) => both.map((p) => `<div>${fn(p) || '<span class="compare-none">Không ghi</span>'}</div>`).join('');
+  const lines = (text) => text ? `<ul>${text.split('\n').filter((l) => l.trim()).map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : '';
+  const cheaper = a.price !== null && b.price !== null && a.price !== b.price ? (a.price < b.price ? a : b) : null;
+  const rows = [
+    ['Giá', (p) => `<b class="compare-price">${price(p)}</b>${cheaper === p ? `<span class="compare-tag">Rẻ hơn ${money(Math.abs(a.price - b.price))}</span>` : ''}`],
+    ['Dung lượng, màu', (p) => esc([p.storage, p.color].filter(Boolean).join(' · '))],
+    ['Xuất xứ', (p) => esc(p.origin || '')],
+    ['Ngoại hình', (p) => esc(p.condition || '')],
+    ['Pin', (p) => esc([p.battery !== null && p.battery !== undefined && `${p.battery}%`, p.cycles !== null && p.cycles !== undefined && `đã sạc ${p.cycles} lần`].filter(Boolean).join(', '))],
+    ['Bảo hành', (p) => esc(p.warranty || '')],
+    ['Kèm theo', (p) => lines(p.included)],
+    ['Tình trạng máy', (p) => lines(p.features)],
+    ['Điểm nổi bật của dòng máy', (p) => {
+      const g = guideFor(p.name);
+      return g ? `<ul>${g.highlights.map(([big, text]) => `<li><b>${big}</b> ${text}</li>`).join('')}</ul>` : '';
+    }],
+    ['Cần biết trước khi mua', (p) => {
+      const g = guideFor(p.name);
+      return g ? `<ul>${g.caveats.facts.map(([big, text]) => `<li><b>${big}:</b> ${text}</li>`).join('')}</ul>` : '';
+    }],
+  ];
+  const head = both.map((p) => `<div class="compare-head">
+            <a href="${productPath(p)}">${p.images.length ? framed(p.images[0], '', false, p.focus?.[p.images[0]]) : '<img class="no-photo" src="/images/iphone-back.svg" alt="">'}</a>
+            <h2>${esc(p.name)}</h2>
+            <a class="btn" href="${productPath(p)}">Xem máy</a>
+          </div>`).join('');
+  const ask = `Chào shop, mình đang phân vân giữa ${[a, b].map((p) => [p.name, p.storage].filter(Boolean).join(' ')).join(' và ')}. Shop tư vấn giúp mình nhé.`;
+  return `<div class="container page-head">
+      <a href="${productPath(a)}" class="back">Quay lại máy đang xem</a>
+      <h1>So sánh 2 máy</h1>
+      <p>${esc(a.name)} và ${esc(b.name)}, đều đang có tại Happyphone.</p>
+    </div>
+    <section class="compare-page">
+      <div class="container">
+        <div class="compare-grid">
+          ${head}
+        </div>${rows.map(([label, fn]) => `
+        <h3 class="compare-label">${label}</h3>
+        <div class="compare-grid">${cell(fn)}</div>`).join('')}
+        <div class="compare-ask">
+          <p><b>Vẫn phân vân?</b> Nhắn Zalo, shop tư vấn theo nhu cầu của bạn và để sẵn cả hai máy cho bạn xem.</p>
+          <div class="actions contact-actions">${chatButtons(ask)}</div>
+        </div>
+      </div>
+    </section>`;
 }
 
 // Điều khách cần biết suy ra từ đời máy và xuất xứ, để chủ cửa hàng không phải tự ghi.
@@ -325,7 +378,7 @@ function renderProduct(p, others, link) {
     !p.sold && ['Nhận máy', `${p.delivery ? bullets(p.delivery) : ''}<p>Xem máy tại thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng, 9h30 – 20h00.</p>`],
     notes.length && ['Cần biết', `<ul>${notes.map((note) => `<li>${note}</li>`).join('')}</ul>`],
     !p.sold && ['Khi nhận máy nên kiểm', `${bullets(checklist(p).join('\n'), 'ticks')}${kindOf(p) === 'iphone' ? '<a class="go" href="/kien-thuc/kiem-tra-iphone-cu-truoc-khi-mua">Cách kiểm tra từng bước</a>' : ''}`],
-    similar.length && ['Cùng tầm giá tại shop', `<ul class="similar">${similar.map(similarItem).join('')}</ul>`, true],
+    similar.length && ['Cùng tầm giá tại shop', `<ul class="similar">${similar.map((item) => similarItem(p, item)).join('')}</ul>`, true],
     // Thông số chung của dòng máy, lấy từ trang tìm hiểu (src/guides.js) nên chủ cửa hàng không phải nhập
     guide && [`Thông số ${esc(guide.model)}`, `<ul class="model-specs">${guide.highlights.map(([big, text]) => `<li><b>${big}</b> ${text}</li>`).join('')}</ul>
               <a class="go" href="${guide.path}">Xem đầy đủ thông số</a>`, true],

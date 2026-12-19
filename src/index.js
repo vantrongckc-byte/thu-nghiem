@@ -4,6 +4,7 @@ import notFoundPage from '../views/404.html';
 import productPage from '../views/chi-tiet-may.html';
 import privacyPage from '../views/quyen-rieng-tu.html';
 import warrantyPage from '../views/bao-hanh.html';
+import comparePage from '../views/so-sanh.html';
 import productsPage from '../views/san-pham.html';
 import repairPage from '../views/sua-chua.html';
 import homePage from '../views/trang-chu.html';
@@ -20,7 +21,7 @@ import * as leads from './leads.js';
 import * as push from './push.js';
 import * as reactions from './reactions.js';
 import { organize } from './organize.js';
-import { fillModelPage, fillProductPage, productPath, renderProducts, renderShowcase, renderStrip } from './product-list.js';
+import { fillModelPage, fillProductPage, productPath, renderCompare, renderProducts, renderShowcase, renderStrip } from './product-list.js';
 import { addHeadTags, productTags, sitemap } from './seo.js';
 import { privateNumbers } from './photo-check.js';
 import * as prices from './prices.js';
@@ -206,6 +207,15 @@ async function handle(request, env, ctx) {
   if (article) return html(renderArticle(articlePage, article, url.origin));
   if (path === '/quyen-rieng-tu') return html(addHeadTags(privacyPage, path, url.origin));
   if (path === '/bao-hanh') return html(addHeadTags(warrantyPage, path, url.origin));
+  if (path === '/so-sanh') {
+    // Hai mã máy cách nhau dấu phẩy; thiếu máy nào (đã xoá) thì về danh sách máy
+    const ids = (url.searchParams.get('may') ?? '').split(',').filter((id) => /^[a-f0-9]{12}$/.test(id)).slice(0, 2);
+    const products = await listWithReactions(env, ctx);
+    const pair = ids.map((id) => products.find((p) => p.id === id)).filter(Boolean);
+    if (pair.length < 2 || pair[0] === pair[1]) return Response.redirect(new URL('/san-pham', url).href, 302);
+    const title = pair.map((p) => p.name).join(' và ');
+    return html(comparePage.replaceAll('{{TIEU_DE}}', () => title.replace(/[<>&"]/g, '')).replace('<!-- SO_SANH -->', () => renderCompare(...pair)));
+  }
   if (path === '/sitemap.xml') {
     const products = await listWithReactions(env, ctx).catch(() => []);
     return new Response(sitemap(products, url.origin), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
