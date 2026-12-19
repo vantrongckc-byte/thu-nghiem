@@ -173,7 +173,9 @@ export function renderShowcase(products) {
             <a class="btn" href="${productPath(p)}">Xem máy${p.price === null ? '' : ` · ${price(p)}`}</a>
             <a class="btn btn-outline" href="${guide.path}">Tìm hiểu</a>
           </div>
-          <a class="showcase-photo" href="${productPath(p)}" tabindex="-1" aria-hidden="true">${framed(p.images[0], '', i > 1, p.focus?.[p.images[0]], 4 / 3)}</a>
+          <a class="showcase-photo" href="${productPath(p)}" tabindex="-1" aria-hidden="true">${guide.showcaseImage
+    ? `<span class="photo"><img src="${guide.showcaseImage}" alt=""${i > 1 ? ' loading="lazy"' : ''}></span><span class="showcase-note">Ảnh minh hoạ</span>`
+    : framed(p.images[0], '', i > 1, p.focus?.[p.images[0]], 4 / 3)}</a>
         </li>`).join('')}
       </ul>
     </section>

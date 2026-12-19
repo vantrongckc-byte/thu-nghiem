@@ -5005,3 +5005,19 @@ body:has(.model-nav) header {
     font-size: 30px;
   }
 }
+
+/* Ô máy dùng ảnh minh hoạ: ghi rõ ở góc ảnh */
+.showcase-photo {
+  position: relative;
+}
+
+.showcase-note {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 11px;
+}

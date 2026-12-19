@@ -1,5 +1,6 @@
 // Trang tìm hiểu từng dòng máy, bố cục giống trang giới thiệu sản phẩm của hãng (views/dong-may.html).
-// Thêm dòng máy mới: thêm một mục vào GUIDES. Thông số phải lấy từ trang của hãng hoặc Wikipedia, ghi nguồn ở `source`.
+// Thêm dòng máy mới: thêm một mục vào GUIDES. `showcaseImage` (tuỳ chọn): ảnh minh hoạ cho ô máy ở trang chủ,
+// không có thì ô dùng ảnh máy thật của shop. Thông số phải lấy từ trang của hãng hoặc Wikipedia, ghi nguồn ở `source`.
 // Chữ trong các mục do mình viết sẵn (không lấy từ người dùng) nên được phép chứa thẻ HTML đơn giản như <br>.
 
 const ZALO = 'https://zalo.me/0933309192';
@@ -7,6 +8,7 @@ const ZALO = 'https://zalo.me/0933309192';
 export const GUIDES = [
   {
     path: '/iphone-air',
+    showcaseImage: '/images/may/iphone-air.jpg', // ảnh minh hoạ cho ô máy ở trang chủ (Gemini vẽ)
     model: 'iPhone Air',
     match: /^iphone air\b/i,
     description: 'iPhone Air mỏng 5,64 mm, nặng 165 g, chip A19 Pro, màn 6,5 inch 120Hz. Thông số, điểm cần lưu ý trước khi mua và máy đang có tại Happyphone, xã Hàm Tân.',
@@ -328,6 +330,7 @@ export const GUIDES = [
   },
   {
     path: '/iphone-16-pro-max',
+    showcaseImage: '/images/may/iphone-16-pro-max.jpg', // ảnh minh hoạ cho ô máy ở trang chủ (Gemini vẽ)
     model: 'iPhone 16 Pro Max',
     match: /^iphone 16 pro max\b/i,
     description: 'iPhone 16 Pro Max màn 6,9 inch, chip A18 Pro, camera 48MP và tele 5x, xem video tới 33 giờ. Thông số, điểm cần lưu ý trước khi mua và máy đang có tại Happyphone, xã Hàm Tân.',
@@ -392,6 +395,7 @@ export const GUIDES = [
   },
   {
     path: '/iphone-15-pro-max',
+    showcaseImage: '/images/may/iphone-15-pro-max.jpg', // ảnh minh hoạ cho ô máy ở trang chủ (Gemini vẽ)
     model: 'iPhone 15 Pro Max',
     match: /^iphone 15 pro max\b/i,
     description: 'iPhone 15 Pro Max màn 6,7 inch, khung titan, chip A17 Pro, camera 48MP và tele 5x, cổng USB‑C. Thông số, điểm cần lưu ý trước khi mua và máy đang có tại Happyphone, xã Hàm Tân.',
