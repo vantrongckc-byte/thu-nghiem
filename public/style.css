@@ -4794,3 +4794,14 @@ body:has(.model-nav) header {
 .shelf[hidden] {
   display: none;
 }
+
+/* Trang Chính sách bảo hành: danh sách và đoạn liền nhau */
+.policy ul {
+  padding-left: 22px;
+  display: grid;
+  gap: 6px;
+}
+
+.policy p + p {
+  margin-top: 8px;
+}

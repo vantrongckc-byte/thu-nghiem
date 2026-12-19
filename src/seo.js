@@ -40,6 +40,7 @@ const PAGES = {
   '/sua-chua': { title: 'Thay pin, thay màn hình iPhone tại Hàm Tân – Happyphone', image: '/images/molithor.jpg', store: true },
   '/san-pham': { title: 'iPhone, điện thoại đang bán tại Hàm Tân – Happyphone', image: '/images/trong-2.jpg' },
   '/kien-thuc': { title: 'Chia sẻ kiến thức iPhone: mua máy cũ, pin, sửa lỗi – Happyphone', image: '/images/trong-2.jpg' },
+  '/bao-hanh': { title: 'Chính sách bảo hành – Happyphone', image: '/images/logo.png', store: true },
   '/quyen-rieng-tu': { title: 'Quyền riêng tư – Happyphone', image: '/images/logo.png' },
 };
 
@@ -82,7 +83,7 @@ export function productTags(page, p, origin) {
 
 // Sơ đồ trang: các trang chính, trang tìm hiểu từng dòng máy và trang từng máy còn bán
 export function sitemap(products, origin) {
-  const paths = ['/', '/sua-chua', '/san-pham', ...GUIDES.map((g) => g.path), '/kien-thuc', ...ARTICLES.map(articlePath), ...products.filter((p) => !p.sold).map(productPath)];
+  const paths = ['/', '/sua-chua', '/san-pham', ...GUIDES.map((g) => g.path), '/kien-thuc', ...ARTICLES.map(articlePath), '/bao-hanh', ...products.filter((p) => !p.sold).map(productPath)];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map((path) => `  <url><loc>${origin}${path}</loc></url>`).join('\n')}

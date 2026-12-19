@@ -3,6 +3,7 @@
 import notFoundPage from '../views/404.html';
 import productPage from '../views/chi-tiet-may.html';
 import privacyPage from '../views/quyen-rieng-tu.html';
+import warrantyPage from '../views/bao-hanh.html';
 import productsPage from '../views/san-pham.html';
 import repairPage from '../views/sua-chua.html';
 import homePage from '../views/trang-chu.html';
@@ -199,6 +200,7 @@ async function handle(request, env, ctx) {
   const article = findArticle(path);
   if (article) return html(renderArticle(articlePage, article, url.origin));
   if (path === '/quyen-rieng-tu') return html(addHeadTags(privacyPage, path, url.origin));
+  if (path === '/bao-hanh') return html(addHeadTags(warrantyPage, path, url.origin));
   if (path === '/sitemap.xml') {
     const products = await listWithReactions(env, ctx).catch(() => []);
     return new Response(sitemap(products, url.origin), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });

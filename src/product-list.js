@@ -206,14 +206,14 @@ function features(p) {
 const benefits = (p) => `<ul class="benefits">
             <li>${icon('store')}<span><b>Xem máy tại shop</b>Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00</span></li>
             <li>${icon('chat')}<span><b>Hỏi nhanh qua Zalo</b>09 3330 9192 (Trọng)</span></li>${p.warranty ? `
-            <li>${icon('warranty')}<span><b>Bảo hành ${esc(p.warranty)}</b>Bảo hành tại Happyphone</span></li>` : ''}
+            <li>${icon('warranty')}<span><b>Bảo hành ${esc(p.warranty)}</b><a href="/bao-hanh">Xem chính sách bảo hành</a></span></li>` : ''}
           </ul>`;
 
 // Danh sách tự kiểm khi nhận máy, theo loại máy. Máy nào cũng bao test 7 ngày (src/defaults.js).
 function checklist(p) {
   const kind = kindOf(p);
   if (kind === 'tablet') {
-    return ['Đăng nhập tài khoản của bạn để chắc máy không còn dính tài khoản cũ', 'Mở ảnh nền trắng, soi điểm chết và vùng ám màu trên màn hình', 'Bật nhạc thử loa, gọi video thử camera và micrô', 'Cắm sạc xem máy nhận sạc', 'Máy được bao test 7 ngày, có lỗi bạn mang ra shop'];
+    return ['Đăng nhập tài khoản của bạn để chắc máy không còn dính tài khoản cũ', 'Mở ảnh nền trắng, soi điểm chết và vùng ám màu trên màn hình', 'Bật nhạc thử loa, gọi video thử camera và micrô', 'Cắm sạc xem máy nhận sạc', 'Máy được bao test 7 ngày: có lỗi gì cũng trả máy, hoàn tiền (trừ rơi rớt, vào nước)'];
   }
   return [
     kind === 'iphone' ? 'Máy không còn iCloud của chủ cũ, cài đặt tới màn hình "Xin chào"' : 'Máy không còn tài khoản Google của chủ cũ',
@@ -221,7 +221,7 @@ function checklist(p) {
     'Bấm *#06#, số IMEI khớp với số trong Cài đặt',
     'Gắn SIM gọi thử, nghe loa, thử micrô và cả hai camera',
     'Mở ảnh nền trắng, soi điểm chết trên màn hình',
-    'Máy được bao test 7 ngày, có lỗi bạn mang ra shop',
+    'Máy được bao test 7 ngày: có lỗi gì cũng trả máy, hoàn tiền (trừ rơi rớt, vào nước)',
   ];
 }
 
