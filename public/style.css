@@ -3940,6 +3940,44 @@ html:has(.quick[open]) {
   font-weight: 600;
 }
 
+/* Nút gửi link máy cho người khác, ở trang từng máy và khung xem nhanh */
+.share-row {
+  margin-top: 14px;
+}
+
+.share-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.share-link::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 8l5-5 5 5M5 13v6.5h14V13'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12M7 8l5-5 5 5M5 13v6.5h14V13'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.share-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.share-note:empty {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .quick[open] {
     animation: quick-in 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);

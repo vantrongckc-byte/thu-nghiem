@@ -214,6 +214,10 @@ function renderProduct(p, others, link) {
             ${chatButtons(askAbout(p, link))}
             <a class="btn btn-soft" href="tel:0933309192">Gọi ngay</a>
             </div>
+            <div class="share-row">
+              <button type="button" class="share-link" data-url="${esc(link)}" data-title="${esc(p.name)}">Gửi máy này cho người khác</button>
+              <p class="share-note" role="status"></p>
+            </div>
             ${guideFor(p.name) ? `<a class="go guide-link" href="${guideFor(p.name).path}">Tìm hiểu thêm về dòng ${guideFor(p.name).model}</a>` : ''}
             <form class="callback">
               <label for="so-goi-lai">Hoặc để lại số, shop gọi lại cho bạn</label>

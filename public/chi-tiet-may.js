@@ -24,3 +24,27 @@ window.initGallery = (root) => {
 };
 
 document.querySelectorAll('.detail-photos').forEach((root) => window.initGallery(root));
+
+// Nút "Gửi máy này": điện thoại mở bảng chia sẻ (Zalo, Messenger...), máy tính chép link để dán vào Zalo.
+// Bắt sự kiện ở cả trang nên chạy được cả trong khung xem nhanh của danh sách máy.
+document.addEventListener('click', async (event) => {
+  const button = event.target.closest('.share-link');
+  if (!button) return;
+  const note = button.parentElement.querySelector('.share-note');
+  const { url, title } = button.dataset;
+  const say = (text) => { if (note) note.textContent = text; };
+  if (navigator.share) {
+    try {
+      await navigator.share({ title, text: `${title} tại Happyphone`, url });
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    say('Đã chép link. Bạn dán vào Zalo hoặc Messenger để gửi.');
+  } catch {
+    say(`Link của máy: ${url}`);
+  }
+});
