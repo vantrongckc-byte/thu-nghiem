@@ -5175,3 +5175,173 @@ body:has(.model-nav) header {
   background: var(--accent);
   color: #fff;
 }
+
+/* ---------- Trang So sánh kiểu Apple (bản 2) ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.compare-top {
+  padding-top: clamp(40px, 6vw, 80px);
+  padding-bottom: 32px;
+  text-align: center;
+}
+
+.compare-top h1 {
+  font-size: clamp(36px, 6vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 18px;
+}
+
+.compare-top p {
+  font-size: clamp(16px, 1.6vw, 20px);
+  margin-top: 8px;
+}
+
+.compare-page .container {
+  max-width: 1040px;
+}
+
+.compare-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 clamp(16px, 4vw, 56px);
+  text-align: center;
+}
+
+.compare-cols > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(14px, 1.5vw, 17px);
+  line-height: 1.5;
+}
+
+.compare-pick {
+  width: 100%;
+}
+
+.compare-pick select {
+  width: 100%;
+  padding: 14px 40px 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230071e3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 16px;
+  color: var(--text);
+  font: inherit;
+  font-size: clamp(15px, 1.6vw, 19px);
+  font-weight: 600;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.compare-photo {
+  position: relative;
+  display: block;
+  width: min(100%, 380px);
+  margin: 28px auto 8px;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.compare-photo img,
+.compare-photo .photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: auto;
+}
+
+.compare-sub {
+  color: var(--muted);
+}
+
+.compare-heads .compare-price {
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 600;
+}
+
+.compare-heads .compare-tag {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--green);
+  font-weight: 600;
+}
+
+.compare-heads .btn {
+  margin-top: 8px;
+  border-radius: 999px;
+}
+
+.compare-heads .go {
+  margin-top: 8px;
+}
+
+.compare-section {
+  margin: clamp(48px, 7vw, 88px) 0 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: clamp(26px, 3vw, 36px);
+}
+
+.compare-page .compare-label {
+  margin: 36px 0 10px;
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.compare-big {
+  display: block;
+  font-size: clamp(30px, 5vw, 56px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+.compare-big.long {
+  font-size: clamp(20px, 3vw, 34px);
+}
+
+.compare-none {
+  color: var(--muted);
+  font-size: 24px;
+}
+
+.compare-cols p + p {
+  margin-top: 10px;
+}
+
+.compare-page .compare-ask {
+  margin-top: 56px;
+  text-align: center;
+}
+
+.compare-page .compare-ask .actions {
+  justify-content: center;
+}
+
+@media (max-width: 760px) {
+  .compare-pick select {
+    padding: 12px 30px 12px 10px;
+    background-position: right 8px center;
+    font-size: 13px;
+    text-overflow: ellipsis;
+  }
+}

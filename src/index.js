@@ -214,7 +214,7 @@ async function handle(request, env, ctx) {
     const pair = ids.map((id) => products.find((p) => p.id === id)).filter(Boolean);
     if (pair.length < 2 || pair[0] === pair[1]) return Response.redirect(new URL('/san-pham', url).href, 302);
     const title = pair.map((p) => p.name).join(' và ');
-    return html(comparePage.replaceAll('{{TIEU_DE}}', () => title.replace(/[<>&"]/g, '')).replace('<!-- SO_SANH -->', () => renderCompare(...pair)));
+    return html(comparePage.replaceAll('{{TIEU_DE}}', () => title.replace(/[<>&"]/g, '')).replace('<!-- SO_SANH -->', () => renderCompare(...pair, products.filter((p) => !p.sold || pair.includes(p)))));
   }
   if (path === '/sitemap.xml') {
     const products = await listWithReactions(env, ctx).catch(() => []);

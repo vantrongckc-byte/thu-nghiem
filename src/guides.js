@@ -1,6 +1,6 @@
 // Trang tìm hiểu từng dòng máy, bố cục giống trang giới thiệu sản phẩm của hãng (views/dong-may.html).
 // Thêm dòng máy mới: thêm một mục vào GUIDES. `showcaseImage` (tuỳ chọn): ảnh minh hoạ cho ô máy ở trang chủ,
-// không có thì ô dùng ảnh máy thật của shop. Thông số phải lấy từ trang của hãng hoặc Wikipedia, ghi nguồn ở `source`.
+// không có thì ô dùng ảnh máy thật của shop. `compare`: số liệu cho trang So sánh, lấy từ các ô bên dưới của chính mục đó. Thông số phải lấy từ trang của hãng hoặc Wikipedia, ghi nguồn ở `source`.
 // Chữ trong các mục do mình viết sẵn (không lấy từ người dùng) nên được phép chứa thẻ HTML đơn giản như <br>.
 
 const ZALO = 'https://zalo.me/0933309192';
@@ -8,6 +8,7 @@ const ZALO = 'https://zalo.me/0933309192';
 export const GUIDES = [
   {
     path: '/iphone-air',
+    compare: { man: ['6,5 inch', 'OLED ProMotion 120Hz'], chip: ['A19 Pro', 'RAM 12 GB'], camera: ['48MP', '1 camera sau, zoom 2x'], pin: ['3.149 mAh', 'Xem video tới 27 giờ'], nang: ['165 g', 'Mỏng 5,64 mm'], nuoc: ['IP68', 'Sâu 6 m trong 30 phút'] },
     showcaseImage: '/images/may/iphone-air.jpg', // ảnh minh hoạ cho ô máy ở trang chủ (Gemini vẽ)
     model: 'iPhone Air',
     match: /^iphone air\b/i,
@@ -74,6 +75,7 @@ export const GUIDES = [
   },
   {
     path: '/oppo-find-x9s',
+    compare: { man: ['6,59 inch', 'AMOLED 120Hz'], chip: ['Dimensity 9500s', 'RAM 12 GB'], camera: ['50MP', 'Ba camera, tele 3x'], pin: ['7.025 mAh', 'Sạc nhanh 80W'], nang: ['202 g', 'Dày 7,99 mm'], nuoc: ['IP68 · IP69', 'Chống bụi, nước'] },
     model: 'Oppo Find X9s',
     match: /^oppo find x9s\b(?!\s*pro)/i,
     description: 'Oppo Find X9s pin 7.025 mAh, sạc nhanh 80W, ba camera 50MP có zoom quang 3x, chip Dimensity 9500s. Thông số, điểm cần lưu ý và máy đang có tại Happyphone, xã Hàm Tân.',
@@ -138,6 +140,7 @@ export const GUIDES = [
   },
   {
     path: '/samsung-galaxy-a16-5g',
+    compare: { man: ['6,7 inch', 'Super AMOLED 90Hz'], chip: ['Dimensity 6300', 'Chip 5G 6 nm'], camera: ['50MP', 'Góc rộng 5MP, macro 2MP'], pin: ['5.000 mAh', 'Sạc nhanh 25W'], nang: ['200 g', 'Dày 7,9 mm'], nuoc: ['IP54', 'Chỉ chịu nước bắn'] },
     showcaseImage: '/images/may/samsung-galaxy-a16-5g.jpg', // ảnh minh hoạ cho ô máy ở trang chủ (Gemini vẽ)
     model: 'Samsung Galaxy A16 5G',
     match: /^samsung galaxy a16 5g\b/i,
@@ -203,6 +206,7 @@ export const GUIDES = [
   },
   {
     path: '/xiaomi-17',
+    compare: { man: ['6,3 inch', 'OLED 1–120Hz'], chip: ['Snapdragon 8 Elite Gen 5', 'RAM 12 GB'], camera: ['50MP', 'Ba camera Leica, tele 2,6x'], pin: ['6.330 mAh', 'Sạc nhanh 100W'], nang: ['191 g', 'Dày 8,06 mm'], nuoc: ['IP68', 'Kháng nước, bụi'] },
     showcaseImage: '/images/may/xiaomi-17.jpg', // ảnh minh hoạ cho ô máy ở trang chủ (Gemini vẽ)
     model: 'Xiaomi 17',
     match: /^xiaomi 17\b(?!\s*(pro|ultra|plus)\b)/i,
@@ -268,6 +272,7 @@ export const GUIDES = [
   },
   {
     path: '/honor-pad-x8a',
+    compare: { man: ['11 inch', 'Full HD+ 90Hz'], chip: ['Snapdragon 680', 'RAM 4 GB'], camera: ['5MP', 'Camera trước 5MP'], pin: ['8.300 mAh', 'Xem video tới 14 giờ'], nang: ['495 g', 'Dày 7,25 mm'], nuoc: null },
     showcaseImage: '/images/may/honor-pad-x8a.jpg', // ảnh minh hoạ cho ô máy ở trang chủ (Gemini vẽ)
     model: 'Honor Pad X8a',
     match: /^honor pad x8a\b/i,
@@ -333,6 +338,7 @@ export const GUIDES = [
   },
   {
     path: '/iphone-16-pro-max',
+    compare: { man: ['6,9 inch', 'OLED ProMotion 120Hz'], chip: ['A18 Pro', 'RAM 8 GB'], camera: ['48MP', 'Tele 5x, góc rộng 48MP'], pin: ['4.685 mAh', 'Xem video tới 33 giờ'], nang: ['227 g', 'Dày 8,25 mm'], nuoc: ['IP68', 'Sâu 6 m trong 30 phút'] },
     showcaseImage: '/images/may/iphone-16-pro-max.jpg', // ảnh minh hoạ cho ô máy ở trang chủ (Gemini vẽ)
     model: 'iPhone 16 Pro Max',
     match: /^iphone 16 pro max\b/i,
@@ -398,6 +404,7 @@ export const GUIDES = [
   },
   {
     path: '/iphone-15-pro-max',
+    compare: { man: ['6,7 inch', 'OLED ProMotion 120Hz'], chip: ['A17 Pro', 'RAM 8 GB'], camera: ['48MP', 'Tele 5x, góc rộng 12MP'], pin: ['4.422 mAh', 'Xem video tới 29 giờ'], nang: ['221 g', 'Dày 8,25 mm'], nuoc: ['IP68', 'Sâu 6 m trong 30 phút'] },
     showcaseImage: '/images/may/iphone-15-pro-max.jpg', // ảnh minh hoạ cho ô máy ở trang chủ (Gemini vẽ)
     model: 'iPhone 15 Pro Max',
     match: /^iphone 15 pro max\b/i,

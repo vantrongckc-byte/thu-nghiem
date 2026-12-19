@@ -305,49 +305,65 @@ function similarItem(p, { o, diff }) {
               </a><a class="similar-compare" href="${comparePath(p, o)}">So sánh với máy đang xem</a></li>`;
 }
 
-// Trang So sánh 2 máy (/so-sanh?may=ma1,ma2): hai máy đặt cạnh nhau, từng dòng một.
-// Phần riêng của từng máy lấy từ trang quản lý, phần chung của dòng máy lấy từ trang tìm hiểu (src/guides.js).
-export function renderCompare(a, b) {
+// Trang So sánh 2 máy (/so-sanh?may=ma1,ma2), bố cục kiểu trang so sánh của Apple:
+// tiêu đề lớn ở giữa, đầu mỗi cột có ô chọn máy (public/so-sanh.js đổi địa chỉ khi chọn), ảnh, giá, nút;
+// phần Tổng quan lấy số liệu dòng máy (`compare` trong src/guides.js), phần Máy tại shop lấy từ trang quản lý.
+const COMPARE_ROWS = [['man', 'Màn hình'], ['chip', 'Chip'], ['camera', 'Camera sau'], ['pin', 'Pin'], ['nang', 'Trọng lượng'], ['nuoc', 'Chống nước']];
+
+export function renderCompare(a, b, choices) {
   const both = [a, b];
-  const cell = (fn) => both.map((p) => `<div>${fn(p) || '<span class="compare-none">Không ghi</span>'}</div>`).join('');
-  const lines = (text) => text ? `<ul>${text.split('\n').filter((l) => l.trim()).map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : '';
+  const dash = '<span class="compare-none">–</span>';
+  const cols = (fn) => `<div class="compare-cols">${both.map((p) => `<div>${fn(p) || dash}</div>`).join('')}</div>`;
+  const lines = (text) => (text ? text.split('\n').filter((l) => l.trim()).map((l) => `<p>${esc(l)}</p>`).join('') : '');
+  const label = (title) => `<p class="compare-label">${title}</p>`;
   const cheaper = a.price !== null && b.price !== null && a.price !== b.price ? (a.price < b.price ? a : b) : null;
-  const rows = [
-    ['Giá', (p) => `<b class="compare-price">${price(p)}</b>${cheaper === p ? `<span class="compare-tag">Rẻ hơn ${money(Math.abs(a.price - b.price))}</span>` : ''}`],
-    ['Dung lượng, màu', (p) => esc([p.storage, p.color].filter(Boolean).join(' · '))],
-    ['Xuất xứ', (p) => esc(p.origin || '')],
-    ['Ngoại hình', (p) => esc(p.condition || '')],
-    ['Pin', (p) => esc([p.battery !== null && p.battery !== undefined && `${p.battery}%`, p.cycles !== null && p.cycles !== undefined && `đã sạc ${p.cycles} lần`].filter(Boolean).join(', '))],
-    ['Bảo hành', (p) => esc(p.warranty || '')],
-    ['Kèm theo', (p) => lines(p.included)],
-    ['Tình trạng máy', (p) => lines(p.features)],
-    ['Điểm nổi bật của dòng máy', (p) => {
-      const g = guideFor(p.name);
-      return g ? `<ul>${g.highlights.map(([big, text]) => `<li><b>${big}</b> ${text}</li>`).join('')}</ul>` : '';
-    }],
-    ['Cần biết trước khi mua', (p) => {
-      const g = guideFor(p.name);
-      return g ? `<ul>${g.caveats.facts.map(([big, text]) => `<li><b>${big}:</b> ${text}</li>`).join('')}</ul>` : '';
-    }],
-  ];
-  const head = both.map((p) => `<div class="compare-head">
-            <a href="${productPath(p)}">${p.images.length ? framed(p.images[0], '', false, p.focus?.[p.images[0]]) : '<img class="no-photo" src="/images/iphone-back.svg" alt="">'}</a>
-            <h2>${esc(p.name)}</h2>
-            <a class="btn" href="${productPath(p)}">Xem máy</a>
-          </div>`).join('');
-  const ask = `Chào shop, mình đang phân vân giữa ${[a, b].map((p) => [p.name, p.storage].filter(Boolean).join(' ')).join(' và ')}. Shop tư vấn giúp mình nhé.`;
-  return `<div class="container page-head">
-      <a href="${productPath(a)}" class="back">Quay lại máy đang xem</a>
-      <h1>So sánh 2 máy</h1>
-      <p>${esc(a.name)} và ${esc(b.name)}, đều đang có tại Happyphone.</p>
+  const option = (p, chosen) => `<option value="${esc(p.id)}"${p === chosen ? ' selected' : ''}>${esc([p.name, p.storage].filter(Boolean).join(' '))}</option>`;
+  const picker = (p, slot) => `<label class="compare-pick"><span class="sr-only">Chọn máy thứ ${slot + 1}</span>
+              <select data-slot="${slot}">${choices.map((o) => option(o, p)).join('')}</select></label>`;
+  const photo = (p) => {
+    const g = guideFor(p.name);
+    if (g?.showcaseImage) return `<span class="compare-photo"><img src="${g.showcaseImage}" alt="${esc(p.name)}"><span class="showcase-note">Ảnh minh hoạ</span></span>`;
+    if (p.images.length) return `<span class="compare-photo">${framed(p.images[0], esc(p.name), false, p.focus?.[p.images[0]])}</span>`;
+    return '<span class="compare-photo"><img class="no-photo" src="/images/iphone-back.svg" alt=""></span>';
+  };
+  const spec = (key) => (p) => {
+    const value = guideFor(p.name)?.compare?.[key];
+    return value ? `<b class="compare-big${key === 'chip' ? ' long' : ''}">${value[0]}</b><span>${value[1]}</span>` : '';
+  };
+  const ask = `Chào shop, mình đang phân vân giữa ${both.map((p) => [p.name, p.storage].filter(Boolean).join(' ')).join(' và ')}. Shop tư vấn giúp mình nhé.`;
+  return `<div class="container compare-top">
+      <h1>So sánh máy</h1>
+      <p><a class="go" href="/san-pham">Xem tất cả máy đang bán</a></p>
+      <p>Cần tư vấn chọn máy? <a class="go" href="https://zalo.me/0933309192" target="_blank" rel="noopener" data-message="${esc(ask)}">Nhắn Zalo</a></p>
     </div>
     <section class="compare-page">
       <div class="container">
-        <div class="compare-grid">
-          ${head}
-        </div>${rows.map(([label, fn]) => `
-        <h3 class="compare-label">${label}</h3>
-        <div class="compare-grid">${cell(fn)}</div>`).join('')}
+        <div class="compare-cols compare-heads">${both.map((p, slot) => `
+          <div>
+            ${picker(p, slot)}
+            <a href="${productPath(p)}" tabindex="-1">${photo(p)}</a>
+            <p class="compare-sub">${esc([p.storage, p.color].filter(Boolean).join(' · '))}</p>
+            <p class="compare-price">${price(p)}</p>
+            ${cheaper === p ? `<p class="compare-tag">Rẻ hơn ${money(Math.abs(a.price - b.price))}</p>` : '<p class="compare-tag"></p>'}
+            <a class="btn" href="${productPath(p)}">Xem máy</a>
+            ${guideFor(p.name) ? `<a class="go" href="${guideFor(p.name).path}">Tìm hiểu</a>` : ''}
+          </div>`).join('')}
+        </div>
+
+        <h2 class="compare-section">Tổng quan</h2>${COMPARE_ROWS.map(([key, title]) => `
+        ${label(title)}${cols(spec(key))}`).join('')}
+
+        <h2 class="compare-section">Máy tại shop</h2>
+        ${label('Ngoại hình')}${cols((p) => esc(p.condition || ''))}
+        ${label('Pin')}${cols((p) => (p.battery !== null && p.battery !== undefined ? `<b class="compare-big">${p.battery}%</b>${p.cycles ? `<span>Đã sạc ${p.cycles} lần</span>` : ''}` : ''))}
+        ${label('Xuất xứ')}${cols((p) => esc(p.origin || ''))}
+        ${label('Bảo hành')}${cols((p) => esc(p.warranty || ''))}
+        ${label('Kèm theo')}${cols((p) => lines(p.included))}
+        ${label('Tình trạng máy')}${cols((p) => lines(p.features))}
+
+        <h2 class="compare-section">Cần biết trước khi mua</h2>
+        ${cols((p) => (guideFor(p.name)?.caveats.facts ?? []).map(([big, text]) => `<p><b>${big}</b><br>${text}</p>`).join(''))}
+
         <div class="compare-ask">
           <p><b>Vẫn phân vân?</b> Nhắn Zalo, shop tư vấn theo nhu cầu của bạn và để sẵn cả hai máy cho bạn xem.</p>
           <div class="actions contact-actions">${chatButtons(ask)}</div>
