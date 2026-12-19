@@ -83,7 +83,7 @@ export const ARTICLES = [
   {
     slug: 'kiem-tra-iphone-cu-truoc-khi-mua',
     image: '/images/kien-thuc/kiem-tra-iphone-cu-truoc-khi-mua.jpg',
-    imageAlt: 'Kiểm tra iPhone cũ trên bàn ăn, bên cạnh khay SIM và sổ ghi chép',
+    imageAlt: 'Anh Trọng, chủ Happyphone, chỉ khách cách kiểm tra iPhone cũ tại bàn',
     type: 'kiem-tra',
     date: '2026-12-19',
     title: 'Kiểm tra iPhone cũ trước khi mua: 10 bước tự làm trong 15 phút',
@@ -128,7 +128,7 @@ export const ARTICLES = [
   {
     slug: 'pin-iphone-bao-nhieu-thi-nen-thay',
     image: '/images/kien-thuc/pin-iphone-bao-nhieu-thi-nen-thay.jpg',
-    imageAlt: 'iPhone đang sạc trên bàn làm việc, bên cạnh pin thay thế và bộ tua vít',
+    imageAlt: 'Anh Trọng, chủ Happyphone, đang thay pin iPhone ở bàn làm việc',
     type: 'co-sao-khong',
     date: '2026-12-19',
     title: 'Pin iPhone còn bao nhiêu phần trăm thì nên thay? Thay pin có ảnh hưởng gì không?',
