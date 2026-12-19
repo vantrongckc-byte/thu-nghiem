@@ -534,11 +534,18 @@ function pickHint() {
 
 $('pick-hint').textContent = pickHint();
 
-$('files').addEventListener('change', () => {
-  const files = [...$('files').files];
-  $('files').value = '';
-  addPhotos(files);
-});
+// Nút chính mở thư viện ảnh của máy. Ảnh Zalo tải về dạng tệp gốc (ảnh lớn) nằm trong thư mục tệp
+// (Zalo, Tải về), thư viện ảnh không hiện, nên có thêm nút mở trình chọn tệp, không giới hạn loại tệp.
+for (const id of ['files', 'files-any']) {
+  $(id).addEventListener('change', () => {
+    const files = [...$(id).files];
+    $(id).value = '';
+    addPhotos(files);
+  });
+}
+
+const IMAGE_FILE = /\.(jpe?g|jfif|png|webp|gif|bmp|heic|heif|avif|tiff?)$/i;
+const isImage = (file) => file.type.startsWith('image/') || IMAGE_FILE.test(file.name);
 
 // Kéo thả nhiều ảnh trên máy tính
 $('editor').addEventListener('dragover', (event) => {
@@ -561,6 +568,10 @@ async function addPhotos(files) {
     if (photos.length >= MAX_IMAGES) {
       $('editor-error').textContent = `Mỗi máy tối đa ${MAX_IMAGES} ảnh, các ảnh còn lại không được thêm.`;
       break;
+    }
+    if (!isImage(file)) {
+      $('editor-error').textContent = `“${file.name}” không phải ảnh nên không được thêm.`;
+      continue;
     }
     try {
       const photo = await shrink(file);
