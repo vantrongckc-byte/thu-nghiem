@@ -80,7 +80,7 @@ $('logout').addEventListener('click', async () => {
 /* ---------- Thống kê ---------- */
 
 const LABELS = {
-  pages: ['Trang được xem', { '/': 'Giới thiệu', '/sua-chua': 'Sửa chữa', '/san-pham': 'Sản phẩm', '/san-pham/': 'Chi tiết từng máy', '/iphone-air': 'Tìm hiểu iPhone Air', '/oppo-find-x9s': 'Tìm hiểu Oppo Find X9s', '/samsung-galaxy-a16-5g': 'Tìm hiểu Galaxy A16 5G', '/xiaomi-17': 'Tìm hiểu Xiaomi 17', '/honor-pad-x8a': 'Tìm hiểu Honor Pad X8a', '/iphone-16-pro-max': 'Tìm hiểu iPhone 16 Pro Max', '/iphone-15-pro-max': 'Tìm hiểu iPhone 15 Pro Max', '/vivo-v60-lite': 'Tìm hiểu Vivo V60 Lite', '/iphone-17-pro-max': 'Tìm hiểu iPhone 17 Pro Max', '/iphone-14-pro-max': 'Tìm hiểu iPhone 14 Pro Max', '/kien-thuc': 'Chia sẻ kiến thức', '/bao-hanh': 'Chính sách bảo hành' }],
+  pages: ['Trang được xem', { '/': 'Giới thiệu', '/sua-chua': 'Sửa chữa', '/san-pham': 'Sản phẩm', '/san-pham/': 'Chi tiết từng máy', '/iphone-air': 'Tìm hiểu iPhone Air', '/oppo-find-x9s': 'Tìm hiểu Oppo Find X9s', '/samsung-galaxy-a16-5g': 'Tìm hiểu Galaxy A16 5G', '/xiaomi-17': 'Tìm hiểu Xiaomi 17', '/honor-pad-x8a': 'Tìm hiểu Honor Pad X8a', '/iphone-16-pro-max': 'Tìm hiểu iPhone 16 Pro Max', '/iphone-15-pro-max': 'Tìm hiểu iPhone 15 Pro Max', '/vivo-v60-lite': 'Tìm hiểu Vivo V60 Lite', '/iphone-17-pro-max': 'Tìm hiểu iPhone 17 Pro Max', '/iphone-14-pro-max': 'Tìm hiểu iPhone 14 Pro Max', '/kien-thuc': 'Chia sẻ kiến thức', '/bao-hanh': 'Chính sách bảo hành', '/so-sanh': 'So sánh máy' }],
   clicks: ['Bấm nút liên hệ', { zalo: 'Zalo', facebook: 'Facebook', call: 'Gọi điện' }],
   sources: ['Khách đến từ', { facebook: 'Facebook', zalo: 'Zalo', google: 'Google', direct: 'Vào thẳng', other: 'Trang khác' }],
   devices: ['Thiết bị', { phone: 'Điện thoại', computer: 'Máy tính' }],
@@ -100,19 +100,101 @@ async function loadStats() {
   }
 }
 
-const lines = (entries) => entries.map(([label, value]) => el('div', {}, el('dt', { textContent: label }), el('dd', { textContent: number(value) })));
+const SOURCE_COLORS = { facebook: '#1877f2', zalo: '#0068ff', google: '#188038', direct: '#52525b', other: '#7c3aed' };
+const pct = (part, total) => (total ? `${Math.round((part / total) * 100)}%` : '0%');
+
+function statCard(title, ...children) {
+  return el('section', { className: 'stat-card' }, el('h3', { textContent: title }), ...children);
+}
+
+// Danh sách thanh ngang gọn: chỉ hiện mục có lượt > 0, xếp từ cao xuống thấp để liếc là thấy ngay
+function barList(entries, { total, empty, colors = {}, hiddenCount = 0 } = {}) {
+  const active = entries.filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  if (!active.length) return [el('p', { className: 'stat-empty', textContent: empty })];
+  const sum = total || active.reduce((acc, [, v]) => acc + v, 0);
+  const max = active[0][1];
+  const list = el('ul', { className: 'stat-bars' }, ...active.map(([label, value, key]) => {
+    const fill = el('span', { className: 'stat-fill' });
+    fill.style.width = `${Math.max(4, Math.round((value / max) * 100))}%`;
+    if (colors[key]) fill.style.background = colors[key];
+    return el('li', {},
+      el('div', { className: 'stat-row' },
+        el('span', { className: 'stat-label', textContent: label }),
+        el('span', { className: 'stat-val' }, el('b', { textContent: number(value) }), el('small', { textContent: pct(value, sum) })),
+      ),
+      el('div', { className: 'stat-track' }, fill),
+    );
+  }));
+  return hiddenCount > 0 ? [list, el('p', { className: 'stat-foot', textContent: `${hiddenCount} mục khác chưa có lượt xem` })] : [list];
+}
+
+// Thanh chia tỷ lệ 2 màu cho Điện thoại / Máy tính
+function deviceSplit(devices) {
+  const phone = devices.phone ?? 0;
+  const computer = devices.computer ?? 0;
+  const total = phone + computer;
+  if (!total) return [el('p', { className: 'stat-empty', textContent: 'Chưa có lượt ghé.' })];
+  const phonePct = Math.round((phone / total) * 100);
+  const computerPct = 100 - phonePct;
+  const bar = el('div', { className: 'stat-split', role: 'img', ariaLabel: `Điện thoại ${phonePct}%, Máy tính ${computerPct}%` });
+  if (phone) {
+    const seg = el('span', { className: 'is-phone' });
+    seg.style.width = `${phonePct}%`;
+    bar.append(seg);
+  }
+  if (computer) {
+    const seg = el('span', { className: 'is-computer' });
+    seg.style.width = `${computerPct}%`;
+    bar.append(seg);
+  }
+  const legend = el('div', { className: 'stat-legend' },
+    el('span', {}, el('i', { className: 'dot is-phone' }), `Điện thoại `, el('b', { textContent: `${number(phone)} (${phonePct}%)` })),
+    el('span', {}, el('i', { className: 'dot is-computer' }), `Máy tính `, el('b', { textContent: `${number(computer)} (${computerPct}%)` })),
+  );
+  return [bar, legend];
+}
+
+function contactBlock(clicks, products) {
+  const items = [];
+  const activeClicks = Object.entries(LABELS.clicks[1]).map(([id, label]) => [id, label, clicks[id] ?? 0]).filter(([, , v]) => v > 0);
+  if (activeClicks.length) {
+    items.push(el('div', { className: 'stat-pills' }, ...activeClicks.map(([id, label, v]) =>
+      el('span', { className: `stat-pill is-${id}` }, label, ' ', el('b', { textContent: number(v) })))));
+  } else {
+    items.push(el('p', { className: 'stat-empty', textContent: 'Chưa có lượt bấm liên hệ.' }));
+  }
+  if (products.length) {
+    items.push(
+      el('h4', { className: 'stat-sub', textContent: 'Máy được hỏi nhiều' }),
+      el('ul', { className: 'stat-asked' }, ...products.slice(0, 6).map((p) =>
+        el('li', {}, el('span', { textContent: p.name }), el('b', { textContent: number(p.count) })))),
+    );
+  }
+  return items;
+}
 
 function renderStats() {
   const now = stats[range];
-  $('stats-main').replaceChildren(...lines([['Khách', now.visitors], ['Lượt xem', now.views], ['Bấm liên hệ', now.contacts]]));
+  $('stats-main').replaceChildren(
+    ...[
+      ['Khách', now.visitors, ''],
+      ['Lượt xem', now.views, ''],
+      ['Bấm liên hệ', now.contacts, now.contacts > 0 ? 'is-accent' : ''],
+    ].map(([label, value, cls]) => el('div', { className: cls }, el('dt', { textContent: label }), el('dd', { textContent: number(value) }))),
+  );
 
   // Trang tìm hiểu dòng máy mới chưa có tên ở trên thì vẫn hiện, đặt tên theo địa chỉ trang
-  const named = (key, names) => ({ ...names, ...Object.fromEntries(Object.keys(now[key] ?? {}).filter((id) => !(id in names) && key === 'pages').map((id) => [id, `Tìm hiểu ${id.slice(1).replace(/-/g, ' ')}`])) });
-  const groups = Object.entries(LABELS).map(([key, [title, names]]) => [title, Object.entries(named(key, names)).map(([id, label]) => [label, now[key][id] ?? 0])]);
-  groups.push(['Máy được hỏi nhiều', now.products.slice(0, 10).map((p) => [p.name, p.count])]);
-  $('stats-more').replaceChildren(...groups.map(([title, entries]) => el('div', {},
-    el('h3', { textContent: title }),
-    entries.length ? el('dl', {}, ...lines(entries)) : el('p', { className: 'hint', textContent: 'Chưa có ai bấm hỏi máy nào.' }))));
+  const pageNames = { ...LABELS.pages[1], ...Object.fromEntries(Object.keys(now.pages ?? {}).filter((id) => !(id in LABELS.pages[1])).map((id) => [id, `Tìm hiểu ${id.slice(1).replace(/-/g, ' ')}`])) };
+  const pageEntries = Object.entries(pageNames).map(([id, label]) => [label, now.pages[id] ?? 0, id]);
+  const hiddenPages = pageEntries.filter(([, v]) => v === 0).length;
+  const sourceEntries = Object.entries(LABELS.sources[1]).map(([id, label]) => [label, now.sources[id] ?? 0, id]);
+
+  $('stats-more').replaceChildren(
+    statCard('Trang được xem', ...barList(pageEntries, { total: now.views, empty: 'Chưa có lượt xem.', hiddenCount: hiddenPages })),
+    statCard('Khách đến từ', ...barList(sourceEntries, { total: now.visitors, empty: 'Chưa có dữ liệu nguồn.', colors: SOURCE_COLORS })),
+    statCard('Thiết bị', ...deviceSplit(now.devices ?? {})),
+    statCard('Liên hệ & máy được hỏi', ...contactBlock(now.clicks ?? {}, now.products ?? [])),
+  );
 }
 
 document.querySelectorAll('[data-range]').forEach((button) => button.addEventListener('click', () => {
@@ -123,7 +205,7 @@ document.querySelectorAll('[data-range]').forEach((button) => button.addEventLis
 
 /* ---------- Khách để lại số và lượt bấm liên hệ ---------- */
 
-const PAGE_NAMES = { '/': 'Trang chủ', '/sua-chua': 'Sửa chữa', '/san-pham': 'Danh sách máy', '/san-pham/': 'Trang máy', '/iphone-air': 'Tìm hiểu iPhone Air', '/oppo-find-x9s': 'Tìm hiểu Oppo Find X9s', '/samsung-galaxy-a16-5g': 'Tìm hiểu Galaxy A16 5G', '/xiaomi-17': 'Tìm hiểu Xiaomi 17', '/honor-pad-x8a': 'Tìm hiểu Honor Pad X8a', '/iphone-16-pro-max': 'Tìm hiểu iPhone 16 Pro Max', '/iphone-15-pro-max': 'Tìm hiểu iPhone 15 Pro Max', '/vivo-v60-lite': 'Tìm hiểu Vivo V60 Lite', '/iphone-17-pro-max': 'Tìm hiểu iPhone 17 Pro Max', '/iphone-14-pro-max': 'Tìm hiểu iPhone 14 Pro Max', '/kien-thuc': 'Chia sẻ kiến thức', '/bao-hanh': 'Chính sách bảo hành' };
+const PAGE_NAMES = { '/': 'Trang chủ', '/sua-chua': 'Sửa chữa', '/san-pham': 'Danh sách máy', '/san-pham/': 'Trang máy', '/iphone-air': 'Tìm hiểu iPhone Air', '/oppo-find-x9s': 'Tìm hiểu Oppo Find X9s', '/samsung-galaxy-a16-5g': 'Tìm hiểu Galaxy A16 5G', '/xiaomi-17': 'Tìm hiểu Xiaomi 17', '/honor-pad-x8a': 'Tìm hiểu Honor Pad X8a', '/iphone-16-pro-max': 'Tìm hiểu iPhone 16 Pro Max', '/iphone-15-pro-max': 'Tìm hiểu iPhone 15 Pro Max', '/vivo-v60-lite': 'Tìm hiểu Vivo V60 Lite', '/iphone-17-pro-max': 'Tìm hiểu iPhone 17 Pro Max', '/iphone-14-pro-max': 'Tìm hiểu iPhone 14 Pro Max', '/kien-thuc': 'Chia sẻ kiến thức', '/bao-hanh': 'Chính sách bảo hành', '/so-sanh': 'So sánh máy' };
 const CHANNEL_NAMES = { zalo: 'Zalo', facebook: 'Facebook', call: 'Gọi điện' };
 const TITLE = document.title;
 const SHORT = 5; // số dòng đã gọi hiện sẵn

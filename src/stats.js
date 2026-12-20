@@ -6,7 +6,8 @@ import { isLoggedIn } from './auth.js';
 import { shop } from './shop.js';
 import { GUIDES } from './guides.js';
 
-const PAGES = ['/', '/sua-chua', '/san-pham', '/san-pham/', ...GUIDES.map((g) => g.path)]; // '/san-pham/' gộp trang chi tiết của mọi máy
+const PAGES = ['/', '/sua-chua', '/san-pham', '/san-pham/', '/kien-thuc', '/bao-hanh', '/so-sanh', ...GUIDES.map((g) => g.path)]; // '/san-pham/' gộp trang chi tiết mọi máy; '/kien-thuc' gộp danh sách và các bài viết
+const normalize = (value) => String(value ?? '').replace(/^\/san-pham\/.+/, '/san-pham/').replace(/^\/kien-thuc\/.+/, '/kien-thuc');
 const CHANNELS = ['zalo', 'facebook', 'call'];
 export const BOTS = /bot|crawl|spider|slurp|preview|externalhit|headless|lighthouse|curl|wget|python/i;
 
@@ -35,14 +36,14 @@ export async function record(request, env) {
   if (Number(request.headers.get('Content-Length')) > 1000 || isLoggedIn(request, env)) return done;
 
   const body = await request.json().catch(() => null);
-  const path = String(body?.page ?? '').replace(/^\/san-pham\/.+/, '/san-pham/');
+  const path = normalize(body?.page);
   const page = PAGES.includes(path) ? path : null;
   const channel = CHANNELS.includes(body?.channel) ? body.channel : null;
   if (!page && !channel) return done;
 
   const day = dayVN();
   const text = (value, max) => (typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, max) : '');
-  const where = String(body.where ?? '').replace(/^\/san-pham\/.+/, '/san-pham/');
+  const where = normalize(body.where);
   const from = typeof body.from === 'string' && body.from !== hostname ? body.from : '';
   await shop(env).hit({
     day,
