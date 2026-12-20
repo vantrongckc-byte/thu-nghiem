@@ -1,7 +1,8 @@
 // Đầu trang và chân trang dùng chung cho mọi trang công khai của website.
 // Muốn đổi số điện thoại, giờ mở cửa, địa chỉ hay link Google Maps thì sửa một chỗ ở đây.
 
-export const MAPS_URL = 'https://www.google.com/maps?cid=12222507773387368315';
+// Link tạm tới khu vực Thôn Nghĩa Tân, xã Hàm Tân. Khi ghim Google Maps mới của Happyphone duyệt xong, chỉ cần thay đúng 1 dòng này.
+export const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Th%C3%B4n+Ngh%C4%A9a+T%C3%A2n,+x%C3%A3+H%C3%A0m+T%C3%A2n,+L%C3%A2m+%C4%90%E1%BB%93ng';
 
 const MENU = [
   ['/', 'Giới thiệu'],
@@ -68,5 +69,6 @@ export const FOOTER = `  <footer>
 export function withLayout(page, active = '', exact = true) {
   return page
     .replace('  <!-- HEADER -->', () => renderHeader(active, exact))
-    .replace('  <!-- FOOTER -->', () => FOOTER);
+    .replace('  <!-- FOOTER -->', () => FOOTER)
+    .replaceAll('{{MAPS_URL}}', () => MAPS_URL);
 }
