@@ -1,8 +1,9 @@
 // Đầu trang và chân trang dùng chung cho mọi trang công khai của website.
 // Muốn đổi số điện thoại, giờ mở cửa, địa chỉ hay link Google Maps thì sửa một chỗ ở đây.
 
-// Link tạm tới khu vực Thôn Nghĩa Tân, xã Hàm Tân. Khi ghim Google Maps mới của Happyphone duyệt xong, chỉ cần thay đúng 1 dòng này.
-export const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Th%C3%B4n+Ngh%C4%A9a+T%C3%A2n,+x%C3%A3+H%C3%A0m+T%C3%A2n,+L%C3%A2m+%C4%90%E1%BB%93ng';
+// Định vị chính xác của shop tại Thôn Nghĩa Tân, xã Hàm Tân. Khi ghim Google Business Profile mới duyệt xong, chỉ cần thay dòng MAPS_URL này.
+export const MAPS_URL = 'https://maps.app.goo.gl/URHRFyNfYdSTi1DL9';
+export const MAPS_GEO = { latitude: 10.801068, longitude: 107.719261 };
 
 const MENU = [
   ['/', 'Giới thiệu'],

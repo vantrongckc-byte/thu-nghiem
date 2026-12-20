@@ -3,7 +3,7 @@
 import { GUIDES } from './guides.js';
 import { ARTICLES, articlePath } from './articles.js';
 import { productPath } from './product-list.js';
-import { MAPS_URL } from './layout.js';
+import { MAPS_GEO, MAPS_URL } from './layout.js';
 
 const json = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`;
 
@@ -16,6 +16,7 @@ const store = (origin) => ({
   description: 'Thay pin, thay màn hình, sửa lỗi iPhone và bán điện thoại tại xã Hàm Tân, Lâm Đồng.',
   url: `${origin}/`,
   hasMap: MAPS_URL,
+  geo: { '@type': 'GeoCoordinates', ...MAPS_GEO },
   logo: `${origin}/images/logo.png`,
   image: [`${origin}/images/trong-2.jpg`, `${origin}/images/logo.png`],
   telephone: '+84933309192',
