@@ -76,6 +76,7 @@ export const GUIDES = [
   {
     path: '/oppo-find-x9s',
     compare: { man: ['6,59 inch', 'AMOLED 120Hz'], chip: ['Dimensity 9500s', 'RAM 12 GB'], camera: ['50MP', 'Ba camera, tele 3x'], pin: ['7.025 mAh', 'Sạc nhanh 80W'], nang: ['202 g', 'Dày 7,99 mm'], nuoc: ['IP68 · IP69', 'Chống bụi, nước'] },
+    showcaseImage: '/images/may/oppo-find-x9s.jpg', // ảnh minh hoạ cho ô máy ở trang chủ
     model: 'Oppo Find X9s',
     match: /^oppo find x9s\b(?!\s*pro)/i,
     description: 'Oppo Find X9s pin 7.025 mAh, sạc nhanh 80W, ba camera 50MP có zoom quang 3x, chip Dimensity 9500s. Thông số, điểm cần lưu ý và máy đang có tại Happyphone, xã Hàm Tân.',
@@ -538,6 +539,7 @@ export const GUIDES = [
   {
     path: '/iphone-17-pro-max',
     compare: { man: ['6,9 inch', 'OLED ProMotion 120Hz'], chip: ['A19 Pro', 'RAM 12 GB'], camera: ['48MP', 'Ba camera 48MP, tele 4x'], pin: ['4.823 mAh', 'Xem video tới 37 giờ'], nang: ['231 g', 'Dày 8,75 mm'], nuoc: ['IP68', 'Sâu 6 m trong 30 phút'] },
+    showcaseImage: '/images/may/iphone-17-pro-max.jpg', // ảnh minh hoạ cho ô máy ở trang chủ
     model: 'iPhone 17 Pro Max',
     match: /^iphone 17 pro max\b/i,
     description: 'iPhone 17 Pro Max màn 6,9 inch, chip A19 Pro, ba camera 48MP với tele 4x, xem video tới 37 giờ. Thông số, điểm cần lưu ý trước khi mua và máy đang có tại Happyphone, xã Hàm Tân.',
@@ -603,6 +605,7 @@ export const GUIDES = [
   {
     path: '/iphone-14-pro-max',
     compare: { man: ['6,7 inch', 'OLED ProMotion 120Hz'], chip: ['A16 Bionic', 'RAM 6 GB'], camera: ['48MP', 'Tele 3x, góc rộng 12MP'], pin: ['4.323 mAh', 'Xem video tới 29 giờ'], nang: ['240 g', 'Dày 7,85 mm'], nuoc: ['IP68', 'Sâu 6 m trong 30 phút'] },
+    showcaseImage: '/images/may/iphone-14-pro-max.jpg', // ảnh minh hoạ cho ô máy ở trang chủ
     model: 'iPhone 14 Pro Max',
     match: /^iphone 14 pro max\b/i,
     description: 'iPhone 14 Pro Max màn 6,7 inch có Dynamic Island, chip A16 Bionic, camera 48MP và tele 3x, xem video tới 29 giờ. Thông số, điểm cần lưu ý trước khi mua và máy đang có tại Happyphone, xã Hàm Tân.',
