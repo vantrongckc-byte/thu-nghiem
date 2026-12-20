@@ -147,7 +147,8 @@ export function writePost(p, link, { opening, extra = [] } = {}) {
   const intro = [
     [name, p.storage, p.color].filter(Boolean).join(' '),
     p.origin && `máy ${lower(p.origin.replace(/^máy /i, ''))}`,
-    p.condition && lower(p.condition),
+    // "Đẹp 99" thì ghi thành "đẹp 99%"
+    p.condition && lower(p.condition).replace(/(\b\d{2})$/, '$1%'),
   ].filter(Boolean).join(', ');
   const battery = p.battery !== null && `Pin còn ${p.battery}%${p.cycles !== null ? `, mới sạc ${p.cycles} lần` : ''}`;
   // Máy chưa có điểm mạnh nào đọc được thì nêu 2 thông số chính như cũ

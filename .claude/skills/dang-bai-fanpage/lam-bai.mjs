@@ -30,6 +30,13 @@ async function readPhone(path) {
   const html = (await page(path)).split('<article class="detail')[1]?.split('</article>')[0];
   if (!html) throw new Error('Không đọc được trang máy, có thể bố cục trang đã đổi.');
   const specs = Object.fromEntries([...html.matchAll(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/gs)].map((m) => [decode(m[1]), decode(m[2])]));
+  // Trang máy kiểu mới: <small>Nhãn</small>giá trị. "Dung lượng, màu" ghi chung một ô, cách nhau bằng dấu ·
+  for (const [, label, value] of html.matchAll(/<small>(.*?)<\/small>(.*?)<\/span>/gs)) specs[decode(label)] ??= decode(value);
+  if (specs['Dung lượng, màu']) {
+    const [storage, color] = specs['Dung lượng, màu'].split(/\s*·\s*/);
+    specs['Dung lượng'] ??= storage;
+    specs['Màu'] ??= color;
+  }
   const blocks = {};
   for (const [, title, body] of html.matchAll(/<h2>(.*?)<\/h2>(.*?)<\/div>/gs)) {
     const items = [...body.matchAll(/<li>(.*?)<\/li>/gs)].map((m) => decode(m[1]));
