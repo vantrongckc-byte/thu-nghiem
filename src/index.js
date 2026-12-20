@@ -23,7 +23,7 @@ import * as push from './push.js';
 import * as reactions from './reactions.js';
 import { organize } from './organize.js';
 import { fillModelPage, fillProductPage, productPath, renderCompare, renderProducts, renderShowcase, renderStrip } from './product-list.js';
-import { addHeadTags, productTags, sitemap } from './seo.js';
+import { addHeadTags, guideTags, productTags, sitemap } from './seo.js';
 import { privateNumbers } from './photo-check.js';
 import * as prices from './prices.js';
 import * as stats from './stats.js';
@@ -204,7 +204,7 @@ async function handle(request, env, ctx) {
       console.error(error);
       return [];
     });
-    return html(withLayout(fillModelPage(renderGuide(modelPage, guide), guide, products, url.origin).replace('</head>', `  <link rel="canonical" href="${url.origin}${guide.path}">\n</head>`), '/san-pham', false));
+    return html(withLayout(guideTags(fillModelPage(renderGuide(modelPage, guide), guide, products, url.origin), guide, url.origin), '/san-pham', false));
   }
   if (path === '/kien-thuc') return html(withLayout(addHeadTags(renderList(listPage), path, url.origin), '/kien-thuc'));
   const article = findArticle(path);

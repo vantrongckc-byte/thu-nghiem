@@ -62,26 +62,56 @@ export function addHeadTags(page, path, origin) {
   return page.replace(/<title>[^<]*<\/title>/, `<title>${info.title}</title>`).replace('</head>', `${tags}</head>`);
 }
 
-// Thông tin máy cho Google: tên, ảnh, giá, còn hàng hay đã bán. Máy chưa có giá thì không ghi giá.
+// Thông tin máy cho Google: tên, ảnh, giá, còn hàng hay đã bán kèm đường dẫn điều hướng (BreadcrumbList).
 export function productTags(page, p, origin) {
-  const data = {
+  const title = [p.name, p.storage, p.color].filter(Boolean).join(' ');
+  const url = origin + productPath(p);
+  const data = [{
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: [p.name, p.storage, p.color].filter(Boolean).join(' '),
-    image: p.images.slice(0, 3).map((url) => origin + url),
+    name: title,
+    image: p.images.slice(0, 3).map((img) => origin + img),
     description: [p.condition, p.battery !== null && p.battery !== undefined && `Pin ${p.battery}%`, p.origin].filter(Boolean).join(', ') || undefined,
     ...(p.price === null ? {} : {
       offers: {
         '@type': 'Offer',
-        url: origin + productPath(p),
+        url,
         priceCurrency: 'VND',
         price: p.price,
         availability: p.sold ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
         seller: { '@type': 'Organization', name: 'Happyphone' },
       },
     }),
-  };
+  }, {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${origin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Sản phẩm', item: `${origin}/san-pham` },
+      { '@type': 'ListItem', position: 3, name: title, item: url },
+    ],
+  }];
   return page.replace('</head>', `  ${json(data)}</head>`);
+}
+
+// Dữ liệu cấu trúc cho 10 trang tìm hiểu dòng máy: hỏi đáp (FAQPage) và đường dẫn điều hướng (BreadcrumbList).
+export function guideTags(page, guide, origin) {
+  const url = origin + guide.path;
+  const faq = [...guide.faq, ['Mình xem máy trực tiếp ở đâu?', 'Bạn ghé Happyphone ở thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng, mở cửa 9h30 – 20h00. Nhắn Zalo 09 3330 9192 trước để shop để sẵn máy cho bạn xem.']];
+  const data = [{
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } })),
+  }, {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${origin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Sản phẩm', item: `${origin}/san-pham` },
+      { '@type': 'ListItem', position: 3, name: `Tìm hiểu ${guide.model}`, item: url },
+    ],
+  }];
+  return page.replace('</head>', `  <link rel="canonical" href="${url}">\n  ${json(data)}</head>`);
 }
 
 // Sơ đồ trang: các trang chính, trang tìm hiểu từng dòng máy và trang từng máy còn bán

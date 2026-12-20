@@ -15,6 +15,175 @@ export const TYPES = {
 
 export const ARTICLES = [
   {
+    slug: 'thay-pin-sua-iphone-tai-ham-tan-gia-bao-nhieu',
+    type: 'la-gi',
+    date: '2026-12-21',
+    image: '/images/kien-thuc/pin-iphone-bao-nhieu-thi-nen-thay.jpg',
+    imageAlt: 'Anh Trọng kiểm tra và thay pin iPhone tại Happyphone, xã Hàm Tân',
+    title: 'Thay pin, thay màn hình iPhone tại Hàm Tân: giá bao nhiêu, chờ bao lâu?',
+    description: 'Bảng giá trọn gói thay pin Molithor (400k–1,2 triệu), thay màn hình Tiger Soft OLED (1,1–2,15 triệu) tại Happyphone, thôn Nghĩa Tân, xã Hàm Tân. Làm 30–60 phút lấy ngay.',
+    lead: 'Khách ở Hàm Tân và khu vực lân cận hay ngại gửi máy đi xa vì sợ tráo đồ, sợ chờ lâu hoặc báo một giá làm xong tính thêm tiền công. Bài này ghi rõ giá trọn gói, thời gian làm và bảo hành ngay tại Happyphone để bạn nắm trước khi mang máy qua.',
+    body: `
+      <h2>Giá thay pin iPhone dung lượng cao Molithor</h2>
+      <p>Toàn bộ giá trên web đã gồm <b>pin chính hãng Molithor + công thay + bảo hành 12 tháng hoặc 500 chu kỳ sạc</b> (tuỳ điều kiện nào đến trước), không phát sinh thêm. Thay thường mất <b>30–60 phút</b>, bạn ngồi chờ lấy máy luôn.</p>
+      <table class="compare-table">
+        <thead>
+          <tr><th>Đời iPhone</th><th>Dung lượng pin Molithor (pin gốc)</th><th>Giá trọn gói</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>iPhone SE 2020 / XS / XR</td><td>2.340 – 3.610 mAh</td><td>400.000đ – 550.000đ</td></tr>
+          <tr><td>iPhone 11 / 11 Pro / 11 Pro Max</td><td>3.600 – 4.860 mAh (gốc 3.110 – 3.969)</td><td>600.000đ – 700.000đ</td></tr>
+          <tr><td>iPhone 12 / 12 Pro / 12 Pro Max</td><td>3.320 – 4.640 mAh (gốc 2.815 – 3.687)</td><td>650.000đ – 750.000đ</td></tr>
+          <tr><td>iPhone 13 / 13 Pro / 13 Pro Max</td><td>3.410 – 4.930 mAh (gốc 3.095 – 4.352)</td><td>700.000đ – 850.000đ</td></tr>
+          <tr><td>iPhone 14 / 14 Pro / 14 Pro Max</td><td>3.490 – 4.890 mAh (gốc 3.200 – 4.323)</td><td>750.000đ – 950.000đ</td></tr>
+          <tr><td>iPhone 15 / 15 Pro / 15 Pro Max</td><td>3.540 – 4.920 mAh (gốc 3.274 – 4.422)</td><td>800.000đ – 1.000.000đ</td></tr>
+          <tr><td>iPhone 16 / 16 Pro / 16 Pro Max</td><td>3.820 – 5.200 mAh (gốc 3.561 – 4.685)</td><td>1.000.000đ – 1.200.000đ</td></tr>
+        </tbody>
+      </table>
+      <p>Xem bảng giá chi tiết từng dòng và thông số từng mã pin tại trang <a href="/sua-chua#thay-pin">Sửa chữa – Thay pin</a>.</p>
+
+      <h2>Giá thay màn hình iPhone Tiger Soft OLED</h2>
+      <p>Shop dùng màn <b>Tiger Soft OLED</b> (tấm nền dẻo cùng kiểu màn zin, viền mỏng, dòng Pro có 120Hz). Giá đã gồm công thay, làm khoảng <b>30 phút</b> bạn ngồi xem thợ làm, không mất dữ liệu, <b>bảo hành cảm ứng 12 tháng (1 đổi 1)</b>:</p>
+      <table class="compare-table">
+        <thead>
+          <tr><th>Đời iPhone</th><th>Tần số quét</th><th>Giá trọn gói</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>iPhone XS Max / 11 Pro / 11 Pro Max</td><td>60Hz</td><td>1.100.000đ – 1.220.000đ</td></tr>
+          <tr><td>iPhone 12 / 12 Pro / 12 Pro Max</td><td>60Hz</td><td>1.400.000đ – 1.470.000đ</td></tr>
+          <tr><td>iPhone 13 / 13 Pro / 13 Pro Max</td><td>60Hz – 120Hz</td><td>1.350.000đ – 1.650.000đ</td></tr>
+          <tr><td>iPhone 14 / 14 Pro / 14 Pro Max</td><td>60Hz – 120Hz</td><td>1.350.000đ – 1.550.000đ</td></tr>
+          <tr><td>iPhone 15 / 15 Pro / 15 Pro Max</td><td>60Hz – 120Hz</td><td>1.500.000đ – 1.650.000đ</td></tr>
+          <tr><td>iPhone 16 / 16 Plus / 16 Pro / 16 Pro Max</td><td>60Hz – 120Hz</td><td>1.550.000đ – 2.050.000đ</td></tr>
+          <tr><td>iPhone 17 / 17 Pro / 17 Pro Max / Air</td><td>120Hz</td><td>1.850.000đ – 2.150.000đ</td></tr>
+        </tbody>
+      </table>
+      <p>Nếu máy chỉ nứt kính ngoài mà hình vẫn đẹp, cảm ứng vẫn mượt, bạn có thể chỉ cần <b>ép kính</b> cho tiết kiệm. Nhắn Zalo gửi ảnh lỗi để mình xem và báo giá trước.</p>
+
+      <h2>Quy trình 4 bước rõ ràng tại shop</h2>
+      <ol>
+        <li><b>Kiểm tra miễn phí:</b> thử lỗi và các chức năng của máy. Không sửa không mất phí.</li>
+        <li><b>Báo giá trước:</b> nói rõ linh kiện, giá trọn gói và chế độ bảo hành. Bạn đồng ý mới làm.</li>
+        <li><b>Sửa lấy ngay:</b> thay pin 30–60 phút, thay màn khoảng 30 phút, bạn ngồi chờ hoặc xem thợ làm.</li>
+        <li><b>Bàn giao &amp; phiếu bảo hành:</b> kiểm tra lại máy cùng bạn rồi giao phiếu ghi rõ thời hạn.</li>
+      </ol>
+
+      <h2>Địa chỉ và giờ làm việc</h2>
+      <ul>
+        <li><b>Tại Hàm Tân:</b> Thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng · Mở cửa <b>9h30 – 20h00</b> hằng ngày.</li>
+        <li><b>Zalo / Điện thoại:</b> 09 3330 9192 (anh Trọng, 7 năm kinh doanh iPhone tại TP.HCM về quê mở tiệm).</li>
+        <li><b>Khách ở TP. Hồ Chí Minh:</b> shop có cửa hàng đối tác ở đường Ba Tháng Hai, phường Diên Hồng. Bạn nhắn Zalo trước để anh Trọng sắp xếp.</li>
+      </ul>
+    `,
+    faq: [
+      ['Mang máy tới kiểm tra mà không sửa có tốn phí không?', 'Không. Shop kiểm tra lỗi và báo giá miễn phí, bạn đồng ý mới làm.'],
+      ['Thay pin hoặc thay màn hình có bị mất dữ liệu không?', 'Không. Thay pin và thay màn hình không đụng vào bộ nhớ máy nên ảnh, danh bạ và ứng dụng giữ nguyên. Tuy nhiên bạn vẫn nên sao lưu dữ liệu quan trọng trước khi sửa máy.'],
+      ['Shop có nhận sửa máy Android (Samsung, Oppo, Xiaomi) không?', 'Trang web hiện giới thiệu chuyên sâu dịch vụ sửa iPhone. Với máy Android, iPad hay MacBook, bạn cứ nhắn Zalo 09 3330 9192 kèm đời máy và lỗi để anh Trọng xem có nhận được không nhé.'],
+      ['Bảo hành dịch vụ sửa chữa tính thế nào?', 'Thay pin Molithor bảo hành 12 tháng hoặc 500 chu kỳ sạc; thay màn hình Tiger Soft OLED bảo hành cảm ứng 12 tháng (không bảo hành hiển thị như sọc, chảy mực, điểm chết); sửa lỗi sạc, loa, mic, camera bảo hành 6 tháng.'],
+    ],
+    sources: [
+      ['Happyphone: Bảng giá thay pin Molithor & màn hình Tiger Soft OLED', 'https://happyphone.hamtan.workers.dev/sua-chua'],
+      ['Happyphone: Chính sách bảo hành', 'https://happyphone.hamtan.workers.dev/bao-hanh'],
+    ],
+    related: ['/sua-chua', '/sua-chua#thay-man-hinh', '/kien-thuc/pin-molithor-co-tot-khong-test-thuc-te', '/bao-hanh'],
+  },
+  {
+    slug: 'pin-molithor-co-tot-khong-test-thuc-te',
+    type: 'co-sao-khong',
+    date: '2026-12-21',
+    image: '/images/molithor.jpg',
+    imageAlt: 'Pin dung lượng cao Molithor cho iPhone tại Happyphone',
+    title: 'Pin iPhone Molithor có tốt không? Kết quả test gần 22 tiếng trên 12 Pro Max',
+    description: 'Đánh giá thực tế pin dung lượng cao Molithor: test YouTube gần 22 tiếng trên 12 Pro Max, giấy tờ QCVN 101, UN 38.3, MSDS, báo pin không xác định và bảo hành 12 tháng.',
+    lead: 'Khi pin iPhone tụt nhanh, nhiều người phân vân có nên thay pin dung lượng cao Molithor không, dùng có bền và an toàn không. Thay vì nói chung chung, bài này tổng hợp đúng kết quả test thực tế, giấy tờ kiểm định và cả những lưu ý thật sau khi thay.',
+    body: `
+      <h2>Pin Molithor là pin gì?</h2>
+      <p>Molithor là thương hiệu <b>pin thay thế dung lượng cao chính hãng của hãng Molithor</b> (không phải pin do Apple sản xuất). Theo hãng công bố, pin Molithor có dung lượng cao hơn pin gốc tới <b>+28%</b> tuỳ đời máy, thiết kế <b>3 lớp bảo vệ</b> chống sạc quá, xả quá, quá nhiệt, và giữ <b>trên 80% dung lượng sau 800 chu kỳ sạc</b>.</p>
+
+      <h2>Kết quả test thực tế trên iPhone 12 Pro Max</h2>
+      <p>Pin gốc của iPhone 12 Pro Max là <b>3.687 mAh</b>, còn viên pin Molithor mã <code>MLT-IP 12PRO MAX-S</code> có dung lượng danh định <b>4.640 mAh</b> (thực tế tới 4.756 mAh). Khi anh Trọng lắp thực tế lên 12 Pro Max và mở YouTube chạy liên tục ở <b>độ sáng 50%, âm lượng 50%</b>, máy chạy được <b>gần 22 tiếng</b>. Video test này trên TikTok <code>@pinmolithorhcm</code> đã đạt hơn 87.000 lượt xem cùng nhiều phản hồi thực tế từ khách đã thay.</p>
+      <p>Bạn có thể xem trực tiếp video test và bình luận của khách ngay ở mục <a href="/sua-chua#thay-pin">Thay pin trên trang Sửa chữa</a>.</p>
+
+      <h2>Giấy tờ an toàn có thật (xem công khai)</h2>
+      <p>Điểm giúp người dùng yên tâm khi chọn pin thay thế là giấy tờ thử nghiệm rõ ràng. Trên trang Sửa chữa của Happyphone có đăng ảnh chụp các giấy tờ của Molithor để bạn tự mở xem:</p>
+      <ul>
+        <li><b>QCVN 101:2020:</b> kết quả thử nghiệm an toàn theo quy chuẩn Việt Nam (mẫu pin iPhone 12 Pro Max).</li>
+        <li><b>UN 38.3:</b> thử nghiệm an toàn khi vận chuyển pin lithium (mẫu pin iPhone 14 Pro Max).</li>
+        <li><b>MSDS:</b> bảng chỉ dẫn an toàn vật liệu của pin (mẫu pin iPhone 12 Pro Max).</li>
+        <li><b>Giấy bảo hộ nhãn hiệu:</b> nhãn hiệu Molithor đăng ký tại Trung Quốc.</li>
+      </ul>
+
+      <h2>Những điều cần biết trước khi thay (shop nói thẳng)</h2>
+      <ul>
+        <li><b>Thông báo trong Cài đặt:</b> Từ iPhone XS trở lên, khi thay bất kỳ loại pin nào không do Apple sản xuất, iOS có thể báo không xác minh được pin Apple chính hãng. Máy vẫn sạc và dùng bình thường. Theo Molithor, các mẫu pin cho <b>iPhone 12 trở lên và SE 2022</b> là bản có hỗ trợ chẩn đoán.</li>
+        <li><b>Cách sạc để pin bền:</b> Tháng đầu nên sạc đầy 100%, sau đó cắm sạc lại khi còn khoảng 20%, dùng củ và cáp đạt chuẩn, hạn chế vừa sạc vừa chơi game nặng.</li>
+        <li><b>Bảo hành rõ ràng:</b> Tại Happyphone, pin Molithor được <b>bảo hành 12 tháng hoặc 500 chu kỳ sạc</b> (tuỳ điều kiện nào đến trước). Lỗi do nhà sản xuất (không nhận sạc, phồng, tụt nhanh bất thường) được <b>đổi pin mới 1 đổi 1</b>. Không bảo hành khi rơi vỡ, vào nước, dùng sạc kém chất lượng, rách tem hoặc hao mòn tự nhiên.</li>
+      </ul>
+    `,
+    faq: [
+      ['Pin dung lượng cao có làm máy bị cộm hay nóng bất thường không?', 'Viên pin giữ đúng kích thước khoang pin của từng đời iPhone nên không làm cộm màn. Khi sạc nhanh máy có thể ấm nhẹ như bình thường; bạn nên dùng củ cáp đạt chuẩn và tránh vừa sạc vừa chơi game nặng.'],
+      ['Pin Molithor có hiện phần trăm tình trạng pin không?', 'Theo Molithor, các bản pin cho iPhone 12 trở lên và iPhone SE 2022 hỗ trợ chẩn đoán. Với các đời từ XS đến 11 series hoặc khi chưa chạy chẩn đoán, máy có thể hiện mục Pin không xác định nhưng vẫn sạc và dùng bình thường.'],
+      ['Thay pin Molithor tại Hàm Tân giá bao nhiêu?', 'Giá trọn gói đã gồm công thay từ 400.000đ đến 1.200.000đ tuỳ đời iPhone, thay mất 30–60 phút lấy ngay. Xem bảng giá đủ từng đời ở trang Sửa chữa.'],
+    ],
+    sources: [
+      ['Molithor Việt Nam: Thông số kỹ thuật các mã pin', 'https://molithor.vn'],
+      ['TikTok Pin Molithor HCM: Video test pin 12 Pro Max gần 22 tiếng', 'https://www.tiktok.com/@pinmolithorhcm/video/7585435048212565266'],
+      ['Happyphone: Giấy chứng chỉ QCVN 101, UN 38.3, MSDS', 'https://happyphone.hamtan.workers.dev/sua-chua#thay-pin'],
+    ],
+    related: ['/sua-chua#thay-pin', '/kien-thuc/pin-iphone-bao-nhieu-thi-nen-thay', '/kien-thuc/thay-pin-sua-iphone-tai-ham-tan-gia-bao-nhieu'],
+  },
+  {
+    slug: 'thay-man-hinh-iphone-soft-oled-khac-gi-lcd-oled',
+    type: 'la-gi',
+    date: '2026-12-21',
+    image: '/images/man-tiger.jpg',
+    imageAlt: 'Màn hình thay thế Tiger Soft OLED cho iPhone tại Happyphone',
+    title: 'Thay màn hình iPhone: màn Soft OLED khác gì màn LCD và OLED thường?',
+    description: 'So sánh 3 loại màn thay thế iPhone (LCD, OLED tấm nền cứng, Soft OLED tấm nền dẻo): viền màn, màu đen, độ bền, 120Hz và khi nào chỉ cần ép kính.',
+    lead: 'Khi bể màn hình iPhone, nhiều khách bất ngờ vì cùng một đời máy nhưng chỗ báo rất rẻ, chỗ báo cao hơn. Sự chênh lệch chủ yếu nằm ở 3 công nghệ màn thay thế: LCD, OLED thường (phôi cứng) và Soft OLED (phôi dẻo). Hiểu đúng để không tiếc tiền sau khi thay.',
+    body: `
+      <h2>Trước hết: kiểm tra xem có cần thay cả màn hình không</h2>
+      <ul>
+        <li><b>Chỉ cần ép kính (rẻ hơn, giữ màn zin):</b> Mặt kính ngoài nứt vỡ nhưng hình ảnh vẫn trong đẹp, không sọc, không đốm đen chảy mực và cảm ứng còn mượt đều.</li>
+        <li><b>Phải thay nguyên bộ màn hình:</b> Màn bị sọc dọc/ngang, chảy mực đen/tím, liệt hoặc loạn cảm ứng, hoặc màn tối đen không lên hình dù máy vẫn rung/đổ chuông.</li>
+      </ul>
+
+      <h2>So sánh 3 loại màn hình thay thế trên thị trường</h2>
+      <table class="compare-table">
+        <thead>
+          <tr><th>Tiêu chí</th><th>LCD (rẻ nhất)</th><th>OLED thường (phôi cứng)</th><th>Soft OLED (phôi dẻo)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Tấm nền</td><td>Đèn nền LCD phía sau</td><td>OLED tấm nền cứng</td><td>OLED tấm nền dẻo, cùng kiểu màn zin iPhone</td></tr>
+          <tr><td>Viền đen</td><td>Dày hơn màn zin rõ</td><td>Viền dưới (cằm) dày hơn zin</td><td>Mỏng đều 4 cạnh, sát màn zin nhất</td></tr>
+          <tr><td>Màu đen &amp; pin</td><td>Màu đen ngả xám, hao pin hơn</td><td>Màu đen sâu, tiết kiệm pin</td><td>Màu đen sâu, màu tươi, mỏng nhẹ</td></tr>
+          <tr><td>120Hz (dòng Pro)</td><td>Không</td><td>Thường chỉ 60Hz</td><td>Bản dòng Pro hỗ trợ 120Hz</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Vì sao Happyphone chọn màn Tiger Soft OLED?</h2>
+      <p>Với những đời iPhone từ XS Max tới 17 Pro Max, lắp màn LCD tuy rẻ nhưng màn dày hơn, viền to và hao pin hơn. Shop chọn dùng <b>màn Tiger Soft OLED</b> vì cho cảm giác nhìn và vuốt gần màn zin nhất trong nhóm màn linh kiện thay thế, đồng thời giá vẫn mềm hơn rất nhiều so với màn hãng.</p>
+      <p>Tuy nhiên shop cũng nói rõ: đây là <b>màn linh kiện thay thế của thương hiệu Tiger</b>, không phải màn do Apple sản xuất, nên đặt sát cạnh màn zin có thể chênh nhẹ về tông màu hoặc độ sáng tối đa.</p>
+
+      <h2>Thời gian thay, thông báo linh kiện và bảo hành</h2>
+      <ul>
+        <li><b>Thời gian thay:</b> khoảng <b>30 phút</b>, bạn ngồi xem thợ làm trực tiếp, không mất dữ liệu.</li>
+        <li><b>Thông báo trên iPhone:</b> Từ iPhone 11 trở lên, Cài đặt có thể hiện dòng không xác minh được màn hình chính hãng Apple (và có thể mất True Tone). Máy vẫn dùng bình thường.</li>
+        <li><b>Bảo hành tại Happyphone:</b> <b>Bảo hành cảm ứng 12 tháng (lỗi cảm ứng 1 đổi 1)</b>. Không bảo hành phần hiển thị (sọc, chảy mực, điểm chết) vì các lỗi này thường phát sinh do rơi rớt, cấn hoặc đè mạnh sau khi dùng.</li>
+      </ul>
+    `,
+    faq: [
+      ['Màn Soft OLED có dùng được 120Hz trên iPhone Pro / Pro Max không?', 'Có. Trong bảng giá màn Tiger Soft OLED tại Happyphone, các đời iPhone 13 Pro/Pro Max, 14 Pro/Pro Max, 15 Pro/Pro Max, 16 Pro/Pro Max và dòng 17 đều là bản 120Hz.'],
+      ['Thay màn hình xong có bị mất Face ID không?', 'Không, nếu cụm cảm biến Face ID gốc của máy chưa hỏng trước đó thì thợ sẽ chuyển sang màn mới và Face ID vẫn hoạt động bình thường.'],
+      ['Giá thay màn Soft OLED tại Happyphone đã gồm công chưa?', 'Rồi. Toàn bộ giá trên trang Sửa chữa (từ 1.100.000đ đến 2.150.000đ tuỳ đời máy) đều đã bao gồm linh kiện và công thay, không phát sinh thêm.'],
+    ],
+    sources: [
+      ['Apple: Giới thiệu về màn hình iPhone chính hãng', 'https://support.apple.com/vi-vn/103256'],
+      ['Happyphone: Bảng giá thay màn hình Tiger Soft OLED', 'https://happyphone.hamtan.workers.dev/sua-chua#thay-man-hinh'],
+    ],
+    related: ['/sua-chua#thay-man-hinh', '/kien-thuc/thay-pin-sua-iphone-tai-ham-tan-gia-bao-nhieu', '/bao-hanh'],
+  },
+  {
     slug: 'huawei-pura-x-view-dung-o-viet-nam',
     type: 'nen-mua',
     date: '2026-12-19',
@@ -347,6 +516,9 @@ export const findArticle = (path) => ARTICLES.find((a) => articlePath(a) === pat
 const NAMES = {
   '/san-pham': 'Xem máy đang bán',
   '/sua-chua': 'Bảng giá thay pin, sửa máy',
+  '/sua-chua#thay-pin': 'Bảng giá thay pin Molithor',
+  '/sua-chua#thay-man-hinh': 'Bảng giá thay màn hình Soft OLED',
+  '/bao-hanh': 'Chính sách bảo hành',
   '/iphone-15-pro-max': 'Tìm hiểu iPhone 15 Pro Max',
   '/iphone-16-pro-max': 'Tìm hiểu iPhone 16 Pro Max',
 };
@@ -373,8 +545,8 @@ export function renderList(template) {
 
 // 3 bài hữu ích nhất hiện ngay ở trang chủ để khách mới ghé cũng dễ thấy mục Chia sẻ kiến thức
 const FEATURED_SLUGS = [
+  'thay-pin-sua-iphone-tai-ham-tan-gia-bao-nhieu',
   'kiem-tra-iphone-cu-truoc-khi-mua',
-  'pin-iphone-bao-nhieu-thi-nen-thay',
   'nen-mua-iphone-15-pro-max-hay-16-pro-max-cu',
 ];
 
@@ -412,6 +584,14 @@ export function renderArticle(template, a, origin) {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: a.faq.map(([q, ans]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: ans } })),
+  }, {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${origin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Chia sẻ kiến thức', item: `${origin}/kien-thuc` },
+      { '@type': 'ListItem', position: 3, name: a.title, item: url },
+    ],
   }];
   const others = ARTICLES.filter((other) => other !== a).slice(0, 3);
   const main = `<article class="post">
