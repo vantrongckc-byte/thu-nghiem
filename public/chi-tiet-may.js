@@ -48,3 +48,22 @@ document.addEventListener('click', async (event) => {
     say(`Link của máy: ${url}`);
   }
 });
+
+// Thanh chốt đơn nổi ở đáy màn hình điện thoại: chỉ hiện khi khách đã cuộn qua cụm nút Zalo/Gọi ở đầu trang
+(() => {
+  const bar = document.querySelector('.sticky-cta');
+  const mainActions = document.querySelector('.detail-info .contact-actions');
+  if (!bar || !mainActions || !('IntersectionObserver' in window)) return;
+  const mobile = matchMedia('(max-width: 760px)');
+  let passed = false;
+  const sync = () => {
+    const show = mobile.matches && passed;
+    bar.hidden = !show;
+    document.body.classList.toggle('has-sticky-cta', show);
+  };
+  new IntersectionObserver(([entry]) => {
+    passed = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+    sync();
+  }, { threshold: 0 }).observe(mainActions);
+  mobile.addEventListener('change', sync);
+})();

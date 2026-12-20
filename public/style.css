@@ -5345,3 +5345,115 @@ body:has(.model-nav) header {
     text-overflow: ellipsis;
   }
 }
+
+/* Tab dịch vụ ở trang Sửa chữa: giữ nội dung trong HTML cho Google đọc, ẩn bằng CSS khi trình duyệt có JS */
+.js [data-part]:not(.is-open) {
+  display: none;
+}
+
+/* Ô tìm nhanh và nút So sánh 2 máy ở đầu trang Sản phẩm */
+.filters-top {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.search-box {
+  flex: 1 1 240px;
+}
+
+.search-box input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px 10px 38px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%236e6e73' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 12px center / 16px no-repeat;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.search-box input:focus {
+  background-color: var(--bg);
+  border-color: var(--accent);
+  outline: none;
+}
+
+.compare-entry {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* Khối Chia sẻ kiến thức ở trang chủ */
+.home-articles {
+  padding: 72px 0;
+}
+
+.home-articles .post-list {
+  margin-top: 24px;
+}
+
+/* Thanh chốt đơn nổi ở đáy màn hình điện thoại (trang chi tiết máy) */
+.sticky-cta {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .home-articles {
+    padding: 52px 0;
+  }
+  .sticky-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 19;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    backdrop-filter: saturate(180%) blur(18px);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+  }
+  .sticky-cta-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+  .sticky-cta-info b {
+    font-size: 17px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .sticky-cta-info span {
+    font-size: 13px;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sticky-cta-actions {
+    flex: none;
+    display: flex;
+    gap: 8px;
+  }
+  .sticky-cta-actions .btn {
+    min-height: 42px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+  body.has-sticky-cta footer {
+    padding-bottom: 148px;
+  }
+}

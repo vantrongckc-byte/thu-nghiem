@@ -25,6 +25,12 @@
   fill: currentColor;
 }
 
+@media (max-width: 760px) {
+  body.has-sticky-cta .chat-open {
+    bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+}
+
 .chat-open span {
   max-width: 120px;
   padding: 0 5px 0 8px;

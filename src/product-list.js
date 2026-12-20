@@ -2,6 +2,7 @@
 import { KINDS } from './reactions.js';
 import { guideFor } from './guides.js';
 import { cropPosition } from './focus.js';
+import { MAPS_URL } from './layout.js';
 
 const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const esc = (value) => String(value).replace(/[&<>"']/g, (c) => escapes[c]);
@@ -95,18 +96,28 @@ const kindOf = (p) => {
   return /\biphone\b/i.test(p.name) ? 'iphone' : 'android';
 };
 
+const searchKey = (p) => [p.name, p.storage, p.color, p.origin, p.condition, p.features]
+  .filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+
 const shelf = (id, title, list, note = '') => `
       <div class="shelf" id="${id}">
         <div class="shelf-head"><h2>${title}</h2><span>${list.length} máy</span></div>${note}
         <ul class="products">${list.map((p) => `
-          <li id="may-${esc(p.id)}"${p.price === null ? '' : ` data-price="${p.price}"`} data-order="${list.indexOf(p)}">${card(p, 'h3')}</li>`).join('')}
+          <li id="may-${esc(p.id)}"${p.price === null ? '' : ` data-price="${p.price}"`} data-order="${list.indexOf(p)}" data-search="${esc(searchKey(p))}">${card(p, 'h3')}</li>`).join('')}
         </ul>
       </div>`;
 
-// Lọc theo mức giá và sắp xếp máy còn hàng, chạy trên trình duyệt (public/san-pham.js). Máy đã bán không bị lọc.
+// Lọc theo tên máy, mức giá, sắp xếp và lối vào thẳng trang So sánh (public/san-pham.js). Máy đã bán không bị lọc.
 const PRICE_RANGES = [['', 'Tất cả'], ['0-5', 'Dưới 5 triệu'], ['5-10', '5 – 10 triệu'], ['10-15', '10 – 15 triệu'], ['15-20', '15 – 20 triệu'], ['20-', 'Trên 20 triệu']];
-const filterBar = `
+const filterBar = (available) => `
       <div class="filters">
+        <div class="filters-top">
+          <label class="search-box">
+            <span class="sr-only">Tìm máy theo tên, dung lượng hoặc màu</span>
+            <input id="tim-may" type="search" placeholder="Tìm nhanh máy (vd: 15 Pro Max, 256GB, cam...)" autocomplete="off">
+          </label>${available.length >= 2 ? `
+          <a class="btn btn-outline compare-entry" href="${comparePath(available[0], available[1])}">So sánh 2 máy</a>` : ''}
+        </div>
         <div class="price-chips" role="group" aria-label="Lọc theo giá">${PRICE_RANGES.map(([value, label], i) => `
           <button type="button" data-range="${value}" aria-pressed="${i === 0}">${label}</button>`).join('')}
         </div>
@@ -117,7 +128,7 @@ const filterBar = `
             <option value="desc">Giá cao đến thấp</option>
           </select>
         </label>
-        <p class="filter-empty" hidden>Chưa có máy trong mức giá này. Bạn nhắn Zalo 09 3330 9192 để shop tìm máy giúp nhé.</p>
+        <p class="filter-empty" hidden>Không thấy máy phù hợp. Bạn nhắn Zalo 09 3330 9192 để shop tìm máy giúp nhé.</p>
       </div>`;
 
 export function renderProducts(products) {
@@ -140,7 +151,7 @@ export function renderProducts(products) {
         <p>Máy đang về thêm. Bạn nhắn Zalo hoặc Facebook để hỏi máy shop đang có nhé.</p>
         <div class="actions contact-actions">${chatButtons()}</div>
       </div>`;
-  return none + (available.length >= 4 ? filterBar : '') + shelves + (sold.length ? shelf('da-ban', 'Đã bán gần đây', sold) : '');
+  return none + (available.length >= 2 ? filterBar(available) : '') + shelves + (sold.length ? shelf('da-ban', 'Đã bán gần đây', sold) : '');
 }
 
 // Ô máy lớn kiểu trang chủ Apple: mỗi dòng máy đang bán có trang tìm hiểu (src/guides.js) được một ô,
@@ -192,7 +203,7 @@ export function renderShowcase(products) {
     : framed(p.images[0], '', i > 1, p.focus?.[p.images[0]], 4 / 3)}</a>
         </li>`).join('')}
       </ul>
-      <p class="showcase-all"><a class="go" href="/san-pham">Xem tất cả ${total} máy đang bán</a></p>
+      <p class="showcase-all"><a class="btn btn-outline" href="/san-pham">Xem tất cả ${total} máy đang bán</a></p>
     </section>
 `;
   return { html, shown };
@@ -259,7 +270,7 @@ function features(p) {
 
 // Dải cuối khung máy: những điều khách cần biết trước khi mua
 const benefits = (p) => `<ul class="benefits">
-            <li>${icon('store')}<span><b>Xem máy tại shop</b>Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00</span></li>
+            <li>${icon('store')}<span><b>Xem máy tại shop</b>Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00 · <a href="${MAPS_URL}" target="_blank" rel="noopener">Xem bản đồ</a></span></li>
             <li>${icon('chat')}<span><b>Hỏi nhanh qua Zalo</b>09 3330 9192 (Trọng)</span></li>${p.warranty ? `
             <li>${icon('warranty')}<span><b>Bảo hành ${esc(p.warranty)}</b><a href="/bao-hanh">Xem chính sách bảo hành</a></span></li>` : ''}
           </ul>`;
@@ -439,6 +450,16 @@ function renderProduct(p, others, link) {
             <div${wide ? ' class="wide"' : ''}><h2>${title}</h2>${body}</div>`).join('')}
           </div>` : ''}
         </article>
+      </div>
+    </div>
+    <div class="sticky-cta" data-id="${esc(p.id)}" aria-label="Liên hệ nhanh" hidden>
+      <div class="sticky-cta-info">
+        <b>${p.sold ? 'Đã bán' : price(p)}</b>
+        <span>${esc([p.name, p.storage].filter(Boolean).join(' '))}</span>
+      </div>
+      <div class="sticky-cta-actions">
+        <a class="btn" href="https://zalo.me/0933309192" target="_blank" rel="noopener" data-message="${esc(askAbout(p, link))}">${p.sold ? 'Hỏi máy khác' : 'Nhắn Zalo'}</a>
+        <a class="btn btn-soft" href="tel:0933309192">Gọi</a>
       </div>
     </div>
 ${renderStrip(others, 'Máy khác đang bán', 'others')}`;

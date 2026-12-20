@@ -10,7 +10,7 @@
 
   function show(id) {
     const chosen = parts.find((part) => part.id === id) ?? parts.find((part) => part.id === 'thay-pin');
-    parts.forEach((part) => { part.hidden = part !== chosen; });
+    parts.forEach((part) => { part.classList.toggle('is-open', part === chosen); });
     // Quy trình và câu hỏi thường gặp dùng chung: chỉ hiện dòng thuộc dịch vụ đang chọn
     document.querySelectorAll('[data-for]').forEach((item) => {
       item.hidden = !item.dataset.for.split(' ').includes(chosen.id);

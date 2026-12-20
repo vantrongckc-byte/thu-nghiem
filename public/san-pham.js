@@ -22,7 +22,7 @@ if (old) location.replace(old.querySelector('a').href);
     const detail = page.querySelector('.detail');
     if (!detail) throw new Error();
     // Khung xem nhanh chỉ giữ phần chính, phần còn lại xem ở trang đầy đủ
-    detail.querySelectorAll('.reactions, form.callback, .detail-more').forEach((part) => part.remove());
+    detail.querySelectorAll('.reactions, form.callback, .detail-more, .sticky-cta').forEach((part) => part.remove());
     const more = Object.assign(document.createElement('a'), { className: 'go quick-more', href: link.href, textContent: 'Xem đầy đủ thông tin máy' });
     detail.querySelector('.detail-info').append(more);
     body.replaceChildren(detail);
@@ -61,16 +61,19 @@ if (old) location.replace(old.querySelector('a').href);
   });
 })();
 
-// Lọc theo mức giá và sắp xếp máy còn hàng (nút do src/product-list.js tạo). Máy đã bán không bị lọc.
+// Tìm nhanh theo tên, lọc theo mức giá và sắp xếp máy còn hàng (nút do src/product-list.js tạo). Máy đã bán không bị lọc.
 (() => {
   const bar = document.querySelector('.filters');
   if (!bar) return;
+  const search = bar.querySelector('#tim-may');
   const select = bar.querySelector('#sap-xep');
   const empty = bar.querySelector('.filter-empty');
   let range = '';
+  const clean = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
 
   function apply() {
     const [min, max] = range ? range.split('-').map((n) => (n === '' ? Infinity : Number(n) * 1e6)) : [0, Infinity];
+    const words = search ? clean(search.value).split(/\s+/).filter(Boolean) : [];
     let shown = 0;
     document.querySelectorAll('.shelf:not(#da-ban)').forEach((shelf) => {
       const list = shelf.querySelector('.products');
@@ -84,7 +87,10 @@ if (old) location.replace(old.querySelector('a').href);
       let count = 0;
       items.forEach((li) => {
         const price = li.dataset.price === undefined ? null : Number(li.dataset.price);
-        const fits = !range || (price !== null && price >= (min || 0) && price < (max === Infinity ? Infinity : max));
+        const fitsPrice = !range || (price !== null && price >= (min || 0) && price < (max === Infinity ? Infinity : max));
+        const hay = li.dataset.search ?? '';
+        const fitsText = !words.length || words.every((w) => hay.includes(w));
+        const fits = fitsPrice && fitsText;
         li.hidden = !fits;
         if (fits) count += 1;
       });
@@ -101,4 +107,5 @@ if (old) location.replace(old.querySelector('a').href);
     apply();
   }));
   select.addEventListener('change', apply);
+  search?.addEventListener('input', apply);
 })();

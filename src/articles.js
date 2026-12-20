@@ -371,6 +371,29 @@ export function renderList(template) {
         </ul>`);
 }
 
+// 3 bài hữu ích nhất hiện ngay ở trang chủ để khách mới ghé cũng dễ thấy mục Chia sẻ kiến thức
+const FEATURED_SLUGS = [
+  'kiem-tra-iphone-cu-truoc-khi-mua',
+  'pin-iphone-bao-nhieu-thi-nen-thay',
+  'nen-mua-iphone-15-pro-max-hay-16-pro-max-cu',
+];
+
+export function renderFeaturedArticles() {
+  const picked = FEATURED_SLUGS.map((slug) => ARTICLES.find((a) => a.slug === slug)).filter(Boolean);
+  const items = picked.length ? picked : ARTICLES.slice(0, 3);
+  return `    <section class="home-articles">
+      <div class="container">
+        <div class="now-head">
+          <h2>Chia sẻ kiến thức</h2>
+          <a href="/kien-thuc" class="go">Xem tất cả ${ARTICLES.length} bài</a>
+        </div>
+        <ul class="post-list">${items.map(card).join('')}
+        </ul>
+      </div>
+    </section>
+`;
+}
+
 export function renderArticle(template, a, origin) {
   const url = origin + articlePath(a);
   const image = origin + (a.image ?? '/images/trong-2.jpg');
