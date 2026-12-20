@@ -535,6 +535,136 @@ export const GUIDES = [
     ],
     source: 'Thông số theo trang thông số và cửa hàng chính hãng vivo Việt Nam, bài viết của VnExpress, cập nhật ngày 20/12/2026.',
   },
+  {
+    path: '/iphone-17-pro-max',
+    compare: { man: ['6,9 inch', 'OLED ProMotion 120Hz'], chip: ['A19 Pro', 'RAM 12 GB'], camera: ['48MP', 'Ba camera 48MP, tele 4x'], pin: ['4.823 mAh', 'Xem video tới 37 giờ'], nang: ['231 g', 'Dày 8,75 mm'], nuoc: ['IP68', 'Sâu 6 m trong 30 phút'] },
+    model: 'iPhone 17 Pro Max',
+    match: /^iphone 17 pro max\b/i,
+    description: 'iPhone 17 Pro Max màn 6,9 inch, chip A19 Pro, ba camera 48MP với tele 4x, xem video tới 37 giờ. Thông số, điểm cần lưu ý trước khi mua và máy đang có tại Happyphone, xã Hàm Tân.',
+    share: 'Màn 6,9 inch, chip A19 Pro, ba camera 48MP, pin xem video tới 37 giờ. Xem thông số và máy đang có tại shop.',
+    lead: 'Pin lâu nhất trên iPhone Pro, xem video tới 37 giờ.<br>Ba camera 48MP, tele zoom chất lượng quang học 8x.',
+    highlights: [
+      ['37 giờ', 'Thời gian xem video theo Apple công bố, dùng nặng cả ngày vẫn yên tâm.'],
+      ['8x', 'Tele 48MP zoom 4x, cắt cảm biến cho mức 8x chất lượng quang học. Chụp xa rõ nét.'],
+      ['6,9 inch', 'Màn OLED ProMotion 120Hz, sáng tới 3.000 nit ngoài trời, nắng gắt vẫn dễ nhìn.'],
+      ['A19 Pro', 'RAM 12 GB, có buồng hơi tản nhiệt, chơi game lâu vẫn giữ máy mát và mượt.'],
+      ['50% / 20 phút', 'Sạc dây đạt 50% trong khoảng 20 phút với củ 40W trở lên.'],
+      ['18MP', 'Camera trước Center Stage tự mở rộng khung hình khi chụp nhóm, không cần xoay máy.'],
+    ],
+    design: {
+      title: 'Thân nhôm nguyên khối, tản nhiệt tốt hơn',
+      text: 'Lần đầu iPhone Pro dùng thân nhôm nguyên khối, mặt trước Ceramic Shield 2. Bên trong có buồng hơi giúp máy mát hơn khi chơi game, quay video. Thân máy dày 8,75 mm, nặng 231 g.',
+      colors: [['#e2763a', 'Cam Vũ Trụ'], ['#3b4a63', 'Xanh Đậm'], ['#e3e4e5', 'Bạc']],
+      compare: {
+        title: 'Thời gian xem video',
+        unit: 'giờ',
+        rows: [['iPhone 17 Pro Max', 37], ['iPhone 16 Pro Max', 33], ['iPhone 15 Pro Max', 29], ['iPhone Air', 27]],
+      },
+    },
+    sections: [
+      {
+        id: 'camera',
+        nav: 'Camera',
+        title: 'Ba camera 48MP, chụp gần chụp xa đều nét',
+        facts: [
+          ['Fusion chính 48MP', 'Ống kính 24 mm, khẩu f/1.78. Quay video 4K Dolby Vision tới 120 khung hình.'],
+          ['Góc siêu rộng 48MP', 'Ống kính 13 mm, khẩu f/2.2. Chụp phong cảnh, nhóm đông người, chụp cận cảnh.'],
+          ['Tele 48MP', 'Ống kính 100 mm (4x), khẩu f/2.8, có mức 8x chất lượng quang học. Zoom số tới 40x.'],
+        ],
+      },
+      {
+        id: 'hieu-nang',
+        nav: 'Hiệu năng và pin',
+        title: 'Mạnh, mát và pin lâu',
+        facts: [
+          ['Chip A19 Pro', 'CPU 6 nhân, GPU 6 nhân, Neural Engine 16 nhân, RAM 12 GB. Chạy được Apple Intelligence.'],
+          ['Pin 4.823 mAh', 'Bản có khe SIM. Xem video tới 37 giờ, xem video trực tuyến tới 33 giờ theo Apple.'],
+          ['Sạc không dây 25W', 'MagSafe và Qi2 tới 25W khi dùng củ 30W trở lên. Sạc dây đạt 50% trong 20 phút với củ 40W.'],
+        ],
+      },
+    ],
+    caveats: {
+      note: 'Máy mạnh và pin rất tốt, nhưng có vài điều shop nói trước để bạn khỏi bất ngờ.',
+      facts: [
+        ['Viền nhôm dễ trầy', 'Theo Wikipedia, một số người dùng thấy lớp màu ở gờ cụm camera dễ trầy, lộ màu nhôm bạc. Nên dùng ốp.'],
+        ['Nặng 231 g', 'Máy to và nặng, cầm một tay lâu sẽ mỏi. Tay nhỏ nên cầm thử trước khi mua.'],
+        ['Bản Mỹ chỉ eSIM', 'Máy bản Mỹ, Nhật không có khe SIM, chỉ dùng eSIM. Bản Việt Nam có 1 nano SIM và eSIM.'],
+        ['Sạc nhanh cần củ 40W', 'Muốn đạt 50% trong 20 phút phải dùng củ 40W trở lên. Củ 20W cũ vẫn sạc được nhưng chậm hơn.'],
+      ],
+    },
+    faq: [
+      ['iPhone 17 Pro Max khác 16 Pro Max thế nào?', 'Pin xem video lâu hơn (37 so với 33 giờ), RAM 12 GB, tele 48MP có mức 8x, camera trước 18MP Center Stage, màn sáng tới 3.000 nit, thân nhôm có buồng hơi tản nhiệt thay cho khung titan.'],
+      ['Máy có dùng Apple Intelligence không?', 'Có, Apple ghi iPhone 17 Pro Max hỗ trợ Apple Intelligence. Các tính năng có tiếng Việt hay chưa tuỳ theo Apple cập nhật.'],
+      ['Máy có chống nước không?', 'Có, đạt chuẩn IP68: ngâm ở độ sâu tối đa 6 m trong 30 phút. Bạn vẫn không nên cố ý ngâm máy hay mang đi bơi, vì nước vào máy không được bảo hành.'],
+      ['Máy dùng được 2 SIM không?', 'Bản Việt Nam dùng 1 nano SIM và 1 eSIM cùng lúc. Bản Mỹ chỉ dùng eSIM. Máy tại shop là bản nào thì ghi ở trang của từng máy.'],
+    ],
+    source: 'Thông số theo trang thông số kỹ thuật của Apple Việt Nam và Wikipedia, cập nhật ngày 20/12/2026.',
+  },
+  {
+    path: '/iphone-14-pro-max',
+    compare: { man: ['6,7 inch', 'OLED ProMotion 120Hz'], chip: ['A16 Bionic', 'RAM 6 GB'], camera: ['48MP', 'Tele 3x, góc rộng 12MP'], pin: ['4.323 mAh', 'Xem video tới 29 giờ'], nang: ['240 g', 'Dày 7,85 mm'], nuoc: ['IP68', 'Sâu 6 m trong 30 phút'] },
+    model: 'iPhone 14 Pro Max',
+    match: /^iphone 14 pro max\b/i,
+    description: 'iPhone 14 Pro Max màn 6,7 inch có Dynamic Island, chip A16 Bionic, camera 48MP và tele 3x, xem video tới 29 giờ. Thông số, điểm cần lưu ý trước khi mua và máy đang có tại Happyphone, xã Hàm Tân.',
+    share: 'Màn 6,7 inch Dynamic Island, camera 48MP, pin xem video tới 29 giờ. Xem thông số và máy đang có tại shop.',
+    lead: 'Đời iPhone đầu tiên có Dynamic Island và camera 48MP.<br>Màn 6,7 inch 120Hz, pin xem video tới 29 giờ.',
+    highlights: [
+      ['Dynamic Island', 'Vùng đen trên màn hiện cuộc gọi, nhạc, hẹn giờ, chỉ đường ngay trước mắt.'],
+      ['48MP', 'Camera chính 48MP chống rung dịch chuyển cảm biến, chụp đêm, chụp người rõ nét.'],
+      ['6,7 inch', 'Màn OLED ProMotion 120Hz, luôn bật, sáng tới 2.000 nit ngoài trời.'],
+      ['29 giờ', 'Thời gian xem video theo Apple công bố, dùng thoải mái cả ngày.'],
+      ['Thép không gỉ', 'Khung thép không gỉ sáng bóng, mặt trước Ceramic Shield, chống nước IP68.'],
+      ['Phát hiện va chạm', 'Máy tự nhận biết tai nạn xe nghiêm trọng và gọi cấp cứu nếu bạn không phản hồi.'],
+    ],
+    design: {
+      title: 'Khung thép, Dynamic Island',
+      text: 'Khung thép không gỉ, mặt lưng kính nhám. Phần khuyết tai thỏ được thay bằng Dynamic Island. Thân máy dày 7,85 mm, nặng 240 g.',
+      colors: [['#594f63', 'Tía Đậm'], ['#f4e8ce', 'Gold'], ['#e3e4e1', 'Bạc'], ['#403e3d', 'Đen Ánh Thép']],
+      compare: {
+        title: 'Trọng lượng',
+        unit: 'g',
+        rows: [['iPhone 14 Pro Max', 240], ['iPhone 17 Pro Max', 231], ['iPhone 16 Pro Max', 227], ['iPhone 15 Pro Max', 221]],
+      },
+    },
+    sections: [
+      {
+        id: 'camera',
+        nav: 'Camera',
+        title: 'Camera chính 48MP đầu tiên trên iPhone',
+        facts: [
+          ['Chính 48MP', 'Ống kính 24 mm, khẩu f/1.78, chống rung dịch chuyển cảm biến thế hệ 2. Có mức zoom 2x chất lượng cao.'],
+          ['Tele 3x', 'Ống kính 77 mm, khẩu f/2.8, chống rung quang học. Chụp chân dung, chụp xa vừa phải.'],
+          ['Góc siêu rộng 12MP', 'Góc nhìn 120°, chụp phong cảnh, nhóm đông người. Camera trước 12MP có tự lấy nét.'],
+        ],
+      },
+      {
+        id: 'hieu-nang',
+        nav: 'Hiệu năng và pin',
+        title: 'Vẫn mượt cho nhu cầu hằng ngày',
+        facts: [
+          ['Chip A16 Bionic', 'CPU 6 nhân, GPU 5 nhân, Neural Engine 16 nhân, RAM 6 GB. Lướt web, mạng xã hội, chơi game mượt.'],
+          ['Pin 4.323 mAh', 'Xem video tới 29 giờ, xem video trực tuyến tới 25 giờ theo công bố của Apple.'],
+          ['Quay 4K 60fps', 'Có chế độ Điện ảnh 4K HDR 30fps và chế độ Hành động chống rung khi vừa đi vừa quay.'],
+        ],
+      },
+    ],
+    caveats: {
+      note: 'Đây là máy ra mắt năm 2022. Shop ghi rõ vài điều để bạn chọn đúng máy.',
+      facts: [
+        ['Cổng Lightning', 'Không dùng chung dây sạc USB‑C với máy Android hay iPhone đời mới. Sạc 50% mất khoảng 35 phút với củ 20W.'],
+        ['Không có Apple Intelligence', 'Các tính năng Apple Intelligence chỉ có trên iPhone 15 Pro trở lên, máy này không dùng được.'],
+        ['Nặng 240 g', 'Khung thép nên nặng hơn các đời Pro Max sau, cầm một tay lâu sẽ mỏi.'],
+        ['Bản Mỹ chỉ eSIM', 'Máy bản Mỹ không có khe SIM, chỉ dùng eSIM. Bản Việt Nam có 1 nano SIM và eSIM.'],
+      ],
+    },
+    faq: [
+      ['Máy còn được cập nhật iOS không?', 'Còn. Theo Wikipedia, iPhone 14 Pro Max đã nhận bản iOS 27.3 ra ngày 14/12/2026, nhưng không có các tính năng Apple Intelligence.'],
+      ['Máy có chống nước không?', 'Có, đạt chuẩn IP68: ngâm ở độ sâu tối đa 6 m trong 30 phút. Bạn vẫn không nên cố ý ngâm máy hay mang đi bơi, vì nước vào máy không được bảo hành.'],
+      ['Máy có sạc không dây được không?', 'Được. Sạc MagSafe tới 15W, sạc không dây chuẩn Qi tới 7,5W.'],
+      ['Nên mua 14 Pro Max hay 15 Pro Max?', 'Bản 15 Pro Max có cổng USB‑C, khung titan nhẹ hơn, tele 5x và dùng được Apple Intelligence. Bản 14 Pro Max vẫn có màn 120Hz, Dynamic Island, camera 48MP, giá mềm hơn. Bạn nhắn Zalo để shop tư vấn theo nhu cầu.'],
+    ],
+    source: 'Thông số theo trang thông số kỹ thuật của Apple Việt Nam và Wikipedia, cập nhật ngày 20/12/2026.',
+  },
 ];
 
 export const guideFor = (name) => GUIDES.find((guide) => guide.match.test(name.trim()));
