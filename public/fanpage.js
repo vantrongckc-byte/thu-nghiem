@@ -349,17 +349,24 @@ function renderArticles() {
   }));
 }
 
+let loadingArticles = false;
 async function loadArticles() {
+  if (loadingArticles) return;
+  loadingArticles = true;
   try {
     articles = await api('GET', '/articles');
     $('articles-error').textContent = '';
     renderArticles();
   } catch (error) {
-    if ($('articles-error')) $('articles-error').textContent = `Chưa tải được bài kiến thức. ${error.message}`;
+    if (error.status !== 401 && $('articles-error')) $('articles-error').textContent = `Chưa tải được bài kiến thức. ${error.message}`;
+  } finally {
+    loadingArticles = false;
   }
 }
 
 window.articlesFanpage = { load: loadArticles };
+// fanpage.js chạy dạng module (sau quan-ly.js): nếu trang danh sách đã hiện sẵn thì tải bài viết ngay
+if (!$('list-view').hidden) loadArticles();
 
 /* ---------- Đăng / Hẹn lịch ---------- */
 
