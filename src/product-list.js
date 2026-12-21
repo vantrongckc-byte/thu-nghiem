@@ -466,13 +466,16 @@ ${renderStrip(others, 'Máy khác đang bán', 'others')}`;
 }
 
 // Ghép ảnh, giá thấp nhất và các máy đang bán của một dòng vào trang tìm hiểu dòng máy đó (src/guides.js)
-export function fillModelPage(page, { model, match }, products, origin) {
+export function fillModelPage(page, { model, match, showcaseImage }, products, origin) {
   const mine = products.filter((p) => match.test(p.name.trim()));
   const available = mine.filter((p) => !p.sold);
   const priced = available.filter((p) => p.price !== null);
   const photo = [...available, ...mine].find((p) => p.images.length);
   const from = priced.length ? `<p class="model-price">Máy tại shop từ <b>${price(priced.reduce((a, b) => (b.price < a.price ? b : a)))}</b></p>` : '<p class="model-price">Nhắn Zalo để shop tìm máy cho bạn</p>';
-  const hero = photo ? `<a class="model-photo" href="${productPath(photo)}">${framed(photo.images[0], `${photo.name} tại Happyphone`, false, photo.focus?.[photo.images[0]], 4 / 3)}</a>` : '';
+  // Ưu tiên ảnh minh hoạ 4:3 (thấy trọn máy, không bị cắt mất đầu đuôi); không có mới dùng ảnh thật của shop
+  const hero = showcaseImage
+    ? `<a class="model-photo" href="${photo ? productPath(photo) : '#may-dang-ban'}"><span class="photo"><img src="${showcaseImage}" alt="${esc(model)}"></span><span class="showcase-note">Ảnh minh hoạ</span></a>`
+    : (photo ? `<a class="model-photo" href="${productPath(photo)}">${framed(photo.images[0], `${photo.name} tại Happyphone`, false, photo.focus?.[photo.images[0]], 4 / 3)}</a>` : '');
   const stock = available.length
     ? `<ul class="products">${available.map((p) => `
           <li>${card(p, 'h3')}</li>`).join('')}
@@ -483,7 +486,7 @@ export function fillModelPage(page, { model, match }, products, origin) {
     .replace('<!-- GIA_TU -->', () => from)
     .replace('<!-- ANH_MAY -->', () => hero)
     .replace('<!-- MAY_DANG_BAN -->', () => stock)
-    .replace('{{ANH_CHIA_SE}}', () => esc(origin + (photo?.images[0] ?? '/images/icon.png')));
+    .replace('{{ANH_CHIA_SE}}', () => esc(origin + (showcaseImage ?? photo?.images[0] ?? '/images/icon.png')));
 }
 
 // Ghép vào khung trang. Phần đầu trang có ảnh và giá để khi gửi link qua Zalo, Facebook sẽ hiện ảnh máy.
