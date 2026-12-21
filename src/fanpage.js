@@ -200,3 +200,73 @@ export async function markArticlePosted(env, slug) {
   await shop(env).markArticlePosted(slug, posted);
   return posted;
 }
+
+const HAS_OLD_HOST = /happyphone\.hamtan\.workers\.dev/i;
+const OLD_HOST_ALL = /happyphone\.hamtan\.workers\.dev/gi;
+const NEW_HOST = 'happyphonehamtan.com';
+
+async function listOldLinkPosts(env, token) {
+  const [feed, scheduled] = await Promise.all([
+    call(env, token, `${PAGE}/feed?fields=id,message,created_time,permalink_url&limit=50`),
+    call(env, token, `${PAGE}/scheduled_posts?fields=id,message,scheduled_publish_time,permalink_url&limit=25`).catch(() => ({ data: [] })),
+  ]);
+  const all = [
+    ...(feed.data ?? []).map((p) => ({ ...p, isScheduled: false })),
+    ...(scheduled.data ?? []).map((p) => ({ ...p, isScheduled: true })),
+  ];
+  return all.filter((p) => typeof p.message === 'string' && HAS_OLD_HOST.test(p.message));
+}
+
+export async function findOldLinkPosts(env) {
+  const token = await pageToken(env);
+  try {
+    const items = await listOldLinkPosts(env, token);
+    return {
+      count: items.length,
+      posts: items.map((p) => ({
+        id: p.id,
+        title: p.message.split('\n').find((l) => l.trim())?.slice(0, 90) ?? p.id,
+        createdAt: p.created_time ?? (p.scheduled_publish_time ? new Date(p.scheduled_publish_time * 1000).toISOString() : ''),
+        isScheduled: p.isScheduled,
+        url: p.permalink_url ?? `https://www.facebook.com/${p.id}`,
+      })),
+    };
+  } catch (error) {
+    throw await explain(env, error);
+  }
+}
+
+// Đổi toàn bộ link happyphone.hamtan.workers.dev sang happyphonehamtan.com trên các bài fanpage qua Pages API.
+// Bài do app đăng sẽ tự sửa ngay; bài do chủ shop đăng tay trực tiếp trên Facebook nếu bị Meta chặn sửa qua API sẽ trả kèm nội dung mới để sửa tay trong 5 giây.
+export async function migrateOldLinkPosts(env) {
+  const token = await pageToken(env);
+  let items;
+  try {
+    items = await listOldLinkPosts(env, token);
+  } catch (error) {
+    throw await explain(env, error);
+  }
+  const updated = [];
+  const manual = [];
+  for (const p of items) {
+    const newMessage = p.message.replace(OLD_HOST_ALL, NEW_HOST);
+    const title = p.message.split('\n').find((l) => l.trim())?.slice(0, 90) ?? p.id;
+    const url = p.permalink_url ?? `https://www.facebook.com/${p.id}`;
+    const form = new FormData();
+    form.set('message', newMessage);
+    try {
+      await call(env, token, p.id, form);
+      updated.push({ id: p.id, title, isScheduled: p.isScheduled, url });
+    } catch (error) {
+      manual.push({
+        id: p.id,
+        title,
+        isScheduled: p.isScheduled,
+        url,
+        newMessage,
+        reason: error instanceof FacebookError ? error.message : 'Không sửa tự động được bài này.',
+      });
+    }
+  }
+  return { total: items.length, updated, manual };
+}

@@ -126,6 +126,8 @@ async function api(request, env, path, ctx) {
   if (route === 'GET /fanpage') return Response.json(await fanpage.status(env));
   if (route === 'POST /fanpage') return Response.json(await fanpage.connect(env, await readJson(request)));
   if (route === 'POST /fanpage/photos') return Response.json(await fanpage.uploadPhoto(env, request));
+  if (route === 'GET /fanpage/old-links') return Response.json(await fanpage.findOldLinkPosts(env));
+  if (route === 'POST /fanpage/migrate-links') return Response.json(await fanpage.migrateOldLinkPosts(env));
 
   if (route === 'GET /articles') {
     const origin = new URL(request.url).origin;

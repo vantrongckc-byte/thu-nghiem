@@ -1326,3 +1326,66 @@ label,
     justify-content: flex-start;
   }
 }
+
+.fb-migrate {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.fb-migrate-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.fb-migrate-head strong {
+  display: block;
+  font-size: 15px;
+}
+
+.fb-migrate-head .hint {
+  margin: 4px 0 0;
+}
+
+.fb-migrate-head .btn {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.fb-migrate-result {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+}
+
+.migrate-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.migrate-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 14px;
+  background: var(--bg-soft);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.migrate-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}

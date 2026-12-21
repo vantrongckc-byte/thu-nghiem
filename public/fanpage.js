@@ -368,6 +368,57 @@ window.articlesFanpage = { load: loadArticles };
 // fanpage.js chạy dạng module (sau quan-ly.js): nếu trang danh sách đã hiện sẵn thì tải bài viết ngay
 if (!$('list-view').hidden) loadArticles();
 
+/* ---------- Đổi hàng loạt link cũ workers.dev sang happyphonehamtan.com trên fanpage ---------- */
+
+$('fb-migrate-btn')?.addEventListener('click', async () => {
+  const btn = $('fb-migrate-btn');
+  const err = $('fb-migrate-error');
+  const out = $('fb-migrate-result');
+  err.textContent = '';
+  out.replaceChildren();
+  btn.disabled = true;
+  btn.textContent = 'Đang quét & đổi link...';
+  try {
+    const res = await api('POST', '/fanpage/migrate-links');
+    if (!res.total) {
+      out.append(el('p', { className: 'saved', textContent: 'Tất cả bài trên fanpage đều đã sạch link cũ rồi!' }));
+      return;
+    }
+    if (res.updated.length) {
+      out.append(
+        el('p', { className: 'saved', textContent: `Đã tự động đổi xong ${res.updated.length}/${res.total} bài sang happyphonehamtan.com:` }),
+        el('ul', { className: 'migrate-list' }, ...res.updated.map((p) =>
+          el('li', {}, el('span', { textContent: `${p.isScheduled ? '[Hẹn lịch] ' : ''}${p.title}` }), link(p.url, 'Xem bài')))),
+      );
+    }
+    if (res.manual.length) {
+      out.append(
+        el('p', { className: 'hint', textContent: `${res.manual.length} bài đăng tay trực tiếp trên Facebook không cho sửa qua API — bạn bấm "Chép chữ mới" rồi "Mở bài" dán lại nhé:` }),
+        el('ul', { className: 'migrate-list is-manual' }, ...res.manual.map((p) => {
+          const copyBtn = el('button', {
+            type: 'button',
+            className: 'link',
+            textContent: 'Chép chữ mới',
+            onclick: async () => {
+              await navigator.clipboard.writeText(p.newMessage).catch(() => {});
+              say(copyBtn, 'Đã chép');
+            },
+          });
+          return el('li', {},
+            el('span', { textContent: `${p.isScheduled ? '[Hẹn lịch] ' : ''}${p.title}` }),
+            el('span', { className: 'migrate-acts' }, copyBtn, link(p.url, 'Mở bài')),
+          );
+        })),
+      );
+    }
+  } catch (error) {
+    err.textContent = error.status === 401 ? 'Phiên đăng nhập đã hết hạn, bạn đăng nhập lại nhé.' : error.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Quét & đổi link cũ';
+  }
+});
+
 /* ---------- Đăng / Hẹn lịch ---------- */
 
 let sure = false; // đăng lại thì hỏi thêm một lần
