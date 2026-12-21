@@ -4,7 +4,7 @@
 // Cặp khoá ký (VAPID) tự tạo ở lần đầu và chỉ nằm trong kho dữ liệu của website.
 import { shop } from './shop.js';
 
-const SITE = 'https://happyphone.hamtan.workers.dev';
+const SITE = 'https://happyphonehamtan.com';
 const enc = new TextEncoder();
 
 const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');

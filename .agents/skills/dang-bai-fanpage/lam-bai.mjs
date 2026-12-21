@@ -8,7 +8,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { writePost } from '../../../public/bai-dang.js';
 
-const WEB = 'https://happyphone.hamtan.workers.dev';
+const WEB = 'https://happyphonehamtan.com';
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const LOGO = resolve(HERE, '../../../public/images/logo.png');

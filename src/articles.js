@@ -82,8 +82,8 @@ export const ARTICLES = [
       ['Bảo hành dịch vụ sửa chữa tính thế nào?', 'Thay pin Molithor bảo hành 12 tháng hoặc 500 chu kỳ sạc; thay màn hình Tiger Soft OLED bảo hành cảm ứng 12 tháng (không bảo hành hiển thị như sọc, chảy mực, điểm chết); sửa lỗi sạc, loa, mic, camera bảo hành 6 tháng.'],
     ],
     sources: [
-      ['Happyphone: Bảng giá thay pin Molithor & màn hình Tiger Soft OLED', 'https://happyphone.hamtan.workers.dev/sua-chua'],
-      ['Happyphone: Chính sách bảo hành', 'https://happyphone.hamtan.workers.dev/bao-hanh'],
+      ['Happyphone: Bảng giá thay pin Molithor & màn hình Tiger Soft OLED', 'https://happyphonehamtan.com/sua-chua'],
+      ['Happyphone: Chính sách bảo hành', 'https://happyphonehamtan.com/bao-hanh'],
     ],
     related: ['/sua-chua', '/sua-chua#thay-man-hinh', '/kien-thuc/pin-molithor-co-tot-khong-test-thuc-te', '/bao-hanh'],
   },
@@ -128,7 +128,7 @@ export const ARTICLES = [
     sources: [
       ['Molithor Việt Nam: Thông số kỹ thuật các mã pin', 'https://molithor.vn'],
       ['TikTok Pin Molithor HCM: Video test pin 12 Pro Max gần 22 tiếng', 'https://www.tiktok.com/@pinmolithorhcm/video/7585435048212565266'],
-      ['Happyphone: Giấy chứng chỉ QCVN 101, UN 38.3, MSDS', 'https://happyphone.hamtan.workers.dev/sua-chua#thay-pin'],
+      ['Happyphone: Giấy chứng chỉ QCVN 101, UN 38.3, MSDS', 'https://happyphonehamtan.com/sua-chua#thay-pin'],
     ],
     related: ['/sua-chua#thay-pin', '/kien-thuc/pin-iphone-bao-nhieu-thi-nen-thay', '/kien-thuc/thay-pin-sua-iphone-tai-ham-tan-gia-bao-nhieu'],
   },
@@ -179,7 +179,7 @@ export const ARTICLES = [
     ],
     sources: [
       ['Apple: Giới thiệu về màn hình iPhone chính hãng', 'https://support.apple.com/vi-vn/103256'],
-      ['Happyphone: Bảng giá thay màn hình Tiger Soft OLED', 'https://happyphone.hamtan.workers.dev/sua-chua#thay-man-hinh'],
+      ['Happyphone: Bảng giá thay màn hình Tiger Soft OLED', 'https://happyphonehamtan.com/sua-chua#thay-man-hinh'],
     ],
     related: ['/sua-chua#thay-man-hinh', '/kien-thuc/thay-pin-sua-iphone-tai-ham-tan-gia-bao-nhieu', '/bao-hanh'],
   },

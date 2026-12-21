@@ -3,6 +3,11 @@
   // Cấu hình chạy website trên Cloudflare Workers (gói miễn phí)
   "name": "happyphone",
   "main": "src/index.js",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "happyphonehamtan.com", "custom_domain": true },
+    { "pattern": "www.happyphonehamtan.com", "custom_domain": true }
+  ],
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "assets": { "directory": "./public" },

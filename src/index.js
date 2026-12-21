@@ -168,6 +168,10 @@ async function api(request, env, path, ctx) {
 
 async function handle(request, env, ctx) {
   const url = new URL(request.url);
+  if (url.hostname === 'www.happyphonehamtan.com') {
+    url.hostname = 'happyphonehamtan.com';
+    return Response.redirect(url.href, 301);
+  }
   const path = url.pathname;
 
   if (path.startsWith('/uploads/')) {

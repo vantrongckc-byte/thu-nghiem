@@ -18,8 +18,8 @@ Chỉ đăng lên fanpage của chính mình nên không cần App Review.
 ## 3. Điền thông tin và xuất bản
 App settings → Basic:
 - Icon: `.agents/skills/dang-bai-fanpage/bieu-tuong-facebook.png` (1024x1024)
-- Privacy Policy URL: `https://happyphone.hamtan.workers.dev/quyen-rieng-tu`
-- Data deletion instructions URL: `https://happyphone.hamtan.workers.dev/quyen-rieng-tu#xoa-du-lieu`
+- Privacy Policy URL: `https://happyphonehamtan.com/quyen-rieng-tu`
+- Data deletion instructions URL: `https://happyphonehamtan.com/quyen-rieng-tu#xoa-du-lieu`
 - Category: Shopping hoặc Business
 
 Rồi vào mục **Publish** → Publish. Bỏ bước này thì bài đăng lên chỉ mình chủ cửa hàng thấy, khách không thấy.
