@@ -45,10 +45,10 @@ const LINK_LINES = [
 ];
 
 const CTAS = [
-  '💬 Cần em quay video cận viền, test camera gửi xem trước thì chấm nhẹ bên dưới hoặc nhắn Zalo 09 3330 9192 (Trọng) nhé!',
-  '💬 Anh chị thấy cây này hợp nhu cầu thì bình luận bên dưới hoặc nhắn Zalo 09 3330 9192 (Trọng), em gửi thêm clip thực tế cho xem liền ạ!',
-  '💬 Ai quan tâm cứ để lại bình luận hoặc nhắn Zalo 09 3330 9192 (Trọng) để em giữ máy và quay video chi tiết gửi mình xem nhé!',
-  '💬 Nhắn Zalo 09 3330 9192 (Trọng) hoặc ghé thẳng tiệm cầm thử máy thoải mái nha cả nhà!',
+  '💬 Cần em quay video cận viền, test camera gửi xem trước thì chấm nhẹ bên dưới hoặc nhắn Zalo em Trọng 09 3330 9192 nhé!',
+  '💬 Anh chị thấy cây này hợp nhu cầu thì bình luận bên dưới hoặc nhắn Zalo em Trọng 09 3330 9192, em gửi thêm clip thực tế cho xem liền ạ!',
+  '💬 Ai quan tâm cứ để lại bình luận hoặc nhắn Zalo em Trọng 09 3330 9192 để em giữ máy và quay video chi tiết gửi mình xem nhé!',
+  '💬 Nhắn Zalo em Trọng 09 3330 9192 hoặc ghé thẳng tiệm em cầm thử máy thoải mái nha cả nhà!',
 ];
 
 const list = (text) => (text ?? '').split('\n').map((line) => line.trim()).filter(Boolean);
