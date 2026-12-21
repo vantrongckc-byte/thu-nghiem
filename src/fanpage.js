@@ -206,12 +206,14 @@ const OLD_HOST_ALL = /happyphone\.hamtan\.workers\.dev/gi;
 const NEW_HOST = 'happyphonehamtan.com';
 
 async function listOldLinkPosts(env, token) {
-  const [feed, scheduled] = await Promise.all([
-    call(env, token, `${PAGE}/feed?fields=id,message,created_time,permalink_url&limit=50`),
+  // Dùng /{PAGE}/posts (chỉ bài của fanpage, đủ quyền pages_read_engagement);
+  // tránh /{PAGE}/feed vì Meta đòi thêm quyền pages_read_user_content cho bài của khách.
+  const [published, scheduled] = await Promise.all([
+    call(env, token, `${PAGE}/posts?fields=id,message,created_time,permalink_url&limit=50`),
     call(env, token, `${PAGE}/scheduled_posts?fields=id,message,scheduled_publish_time,permalink_url&limit=25`).catch(() => ({ data: [] })),
   ]);
   const all = [
-    ...(feed.data ?? []).map((p) => ({ ...p, isScheduled: false })),
+    ...(published.data ?? []).map((p) => ({ ...p, isScheduled: false })),
     ...(scheduled.data ?? []).map((p) => ({ ...p, isScheduled: true })),
   ];
   return all.filter((p) => typeof p.message === 'string' && HAS_OLD_HOST.test(p.message));
@@ -244,6 +246,9 @@ export async function migrateOldLinkPosts(env) {
   try {
     items = await listOldLinkPosts(env, token);
   } catch (error) {
+    if (error instanceof FacebookError) {
+      throw new InvalidProduct(`Facebook từ chối đọc danh sách bài (mã ${error.code}): ${error.message}`);
+    }
     throw await explain(env, error);
   }
   const updated = [];
