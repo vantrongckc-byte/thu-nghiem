@@ -1,15 +1,20 @@
-// Màn hình "Đăng lên fanpage" trong trang quản lý: soạn bài, cắt ảnh, gắn logo, xem thử rồi đăng.
+// Màn hình "Đăng lên fanpage" trong trang quản lý: soạn bài (bán máy hoặc chia sẻ kiến thức),
+// canh ảnh gắn logo, xem thử, đăng ngay hoặc hẹn lịch 07:00 sáng mỗi ngày qua Facebook Pages API.
 // Dùng chung các hàm $, el, api, show, renderList với quan-ly.js.
 import { writePost } from '/bai-dang.js';
 
 const MAX_PHOTOS = 4;
 const view = $('fanpage');
 
+let kind = 'product'; // 'product' | 'article'
 let product = null;
-let photos = []; // [{ image, zoom, shift, canvas }] mọi ảnh của máy. `zoom`: cắt sát thay vì giữ trọn ảnh, `shift`: phần được giữ lại khi cắt, từ 0 đến 100
+let article = null;
+let articles = [];
+let photos = []; // [{ image, zoom, shift, canvas }]
 let chosen = []; // các ảnh sẽ đăng, theo thứ tự
 let focused = null; // ảnh đang canh
 let connected = false;
+let fbMode = 'now'; // 'now' | 'schedule'
 
 const logo = loadImage('/images/logo.png');
 
@@ -18,6 +23,34 @@ async function loadImage(url) {
   image.src = url;
   await image.decode();
   return image;
+}
+
+/* ---------- Ngày giờ hẹn lịch (mặc định 07:00 sáng mỗi ngày) ---------- */
+
+const pad = (n) => String(n).padStart(2, '0');
+const toLocalInput = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const localDayKey = (iso) => {
+  const d = new Date(iso);
+  return Number.isFinite(d.getTime()) ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` : '';
+};
+const formatDay = (time) => new Date(time).toLocaleDateString('vi-VN', { day: 'numeric', month: 'numeric', year: 'numeric' });
+const formatShort = (time) => {
+  const d = new Date(time);
+  return `${pad(d.getHours())}:${pad(d.getMinutes())} ngày ${d.getDate()}/${d.getMonth() + 1}`;
+};
+
+// Tự tìm 07:00 sáng gần nhất (từ ngày mai) chưa có bài nào hẹn lịch
+function nextSevenAm() {
+  const used = new Set(articles.map((a) => a.posted?.scheduled && localDayKey(a.posted.scheduled)).filter(Boolean));
+  const d = new Date();
+  d.setHours(7, 0, 0, 0);
+  d.setDate(d.getDate() + 1);
+  for (let i = 0; i < 30; i += 1) {
+    const key = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    if (!used.has(key)) break;
+    d.setDate(d.getDate() + 1);
+  }
+  return toLocalInput(d);
 }
 
 /* ---------- Ảnh ---------- */
@@ -37,7 +70,7 @@ function drawBackdrop(context, image, crop) {
   const { width, height } = context.canvas;
   let from = document.createElement('canvas');
   from.width = 12;
-  from.height = Math.round(12 * height / width);
+  from.height = Math.round((12 * height) / width);
   from.getContext('2d').drawImage(image, crop.axis === 'x' ? crop.free / 2 : 0, crop.axis === 'y' ? crop.free / 2 : 0, crop.w, crop.h, 0, 0, from.width, from.height);
   while (from.width * 2 < width) {
     const to = document.createElement('canvas');
@@ -58,32 +91,34 @@ async function draw(photo, index) {
   const context = canvas.getContext('2d');
   const crop = cropOf(photo, wide);
   if (zoom) {
-    const start = crop.free * shift / 100;
+    const start = (crop.free * shift) / 100;
     context.drawImage(image, crop.axis === 'x' ? start : 0, crop.axis === 'y' ? start : 0, crop.w, crop.h, 0, 0, canvas.width, canvas.height);
   } else {
-    // Mặc định giữ trọn ảnh để không bao giờ mất một phần máy
+    // Mặc định giữ trọn ảnh để không bao giờ mất một phần máy hoặc chủ thể
     drawBackdrop(context, image, crop);
     const scale = Math.min(canvas.width / image.naturalWidth, canvas.height / image.naturalHeight);
     const [w, h] = [image.naturalWidth * scale, image.naturalHeight * scale];
     context.drawImage(image, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
   }
 
-  // Logo trong khung trắng ở góc dưới bên phải
-  const width = 300;
-  const height = width * mark.naturalHeight / mark.naturalWidth;
-  const box = { w: width + 48, h: height + 36 };
-  const x = canvas.width - box.w - 40;
-  const y = canvas.height - box.h - 40;
-  context.save();
-  context.shadowColor = 'rgba(0, 0, 0, 0.27)';
-  context.shadowBlur = 22;
-  context.shadowOffsetY = 6;
-  context.fillStyle = 'rgba(255, 255, 255, 0.94)';
-  context.beginPath();
-  context.roundRect(x, y, box.w, box.h, 18);
-  context.fill();
-  context.restore();
-  context.drawImage(mark, x + 24, y + 18, width, height);
+  if ($('fb-logo')?.checked !== false) {
+    // Logo trong khung trắng ở góc dưới bên phải
+    const width = 300;
+    const height = (width * mark.naturalHeight) / mark.naturalWidth;
+    const box = { w: width + 48, h: height + 36 };
+    const x = canvas.width - box.w - 40;
+    const y = canvas.height - box.h - 40;
+    context.save();
+    context.shadowColor = 'rgba(0, 0, 0, 0.27)';
+    context.shadowBlur = 22;
+    context.shadowOffsetY = 6;
+    context.fillStyle = 'rgba(255, 255, 255, 0.94)';
+    context.beginPath();
+    context.roundRect(x, y, box.w, box.h, 18);
+    context.fill();
+    context.restore();
+    context.drawImage(mark, x + 24, y + 18, width, height);
+  }
 }
 
 function renderPhotos() {
@@ -133,59 +168,200 @@ $('fb-shift').addEventListener('input', () => {
   draw(focused, chosen.indexOf(focused));
 });
 
+$('fb-logo').addEventListener('change', () => {
+  chosen.forEach((photo, i) => draw(photo, i));
+});
+
 async function exportPhotos() {
   await Promise.all(chosen.map(draw));
   return Promise.all(chosen.map((photo) => new Promise((resolve) => { photo.canvas.toBlob(resolve, 'image/jpeg', 0.9); })));
 }
 
+/* ---------- Chế độ đăng ngay / hẹn lịch ---------- */
+
+function setMode(mode) {
+  fbMode = mode;
+  document.querySelectorAll('[data-fb-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fbMode === mode)));
+  $('fb-schedule-pick').hidden = mode !== 'schedule';
+  if (mode === 'schedule' && !$('fb-schedule').value) $('fb-schedule').value = nextSevenAm();
+  renderState();
+}
+
+document.querySelectorAll('[data-fb-mode]').forEach((button) => {
+  button.addEventListener('click', () => setMode(button.dataset.fbMode));
+});
+
+$('fb-schedule').addEventListener('change', renderState);
+$('fb-next-day').addEventListener('click', () => {
+  const base = $('fb-schedule').value ? new Date($('fb-schedule').value) : new Date();
+  base.setDate(base.getDate() + 1);
+  base.setHours(7, 0, 0, 0);
+  $('fb-schedule').value = toLocalInput(base);
+  renderState();
+});
+
 /* ---------- Màn hình ---------- */
 
 const setError = (text) => { $('fb-error').textContent = text; };
-const day = (time) => new Date(time).toLocaleDateString('vi-VN', { day: 'numeric', month: 'numeric', year: 'numeric' });
 const link = (href, text) => el('a', { href, textContent: text, target: '_blank', rel: 'noopener' });
+const currentItem = () => (kind === 'article' ? article : product);
+const nextUnpostedArticle = () => articles.find((a) => !a.posted && a !== article);
 
 function renderState() {
-  const { posted } = product;
-  $('fb-send').textContent = !connected ? 'Nối Facebook' : posted ? 'Đăng lại' : 'Đăng công khai';
+  const item = currentItem();
+  if (!item) return;
+  const { posted } = item;
+  const scheduled = fbMode === 'schedule';
+  const scheduleVal = $('fb-schedule').value;
+  const sendLabel = !connected
+    ? 'Nối Facebook'
+    : scheduled
+      ? (scheduleVal ? `Hẹn lịch ${formatShort(scheduleVal)}` : 'Hẹn lịch đăng')
+      : posted ? 'Đăng lại' : 'Đăng công khai';
+  $('fb-send').textContent = sendLabel;
+  $('fb-hint').textContent = scheduled
+    ? 'Facebook tự đăng công khai đúng giờ đã hẹn.'
+    : 'Bài hiện ra ngay cho mọi người.';
   $('fb-mark').hidden = Boolean(posted);
-  $('fb-done').replaceChildren(...(posted ? [
-    el('p', {}, `Đã đăng fanpage ngày ${day(posted.at)}. `, posted.url ? link(posted.url, 'Xem bài') : ''),
-    ...(posted.url ? [el('p', {}, link(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(posted.url)}`, 'Chia sẻ về trang cá nhân'))] : []),
-  ] : []));
+  $('fb-mark').textContent = kind === 'article' ? 'Bài này đã đăng rồi' : 'Máy này đã đăng rồi';
+  $('fb-next-article').hidden = !(kind === 'article' && posted && nextUnpostedArticle());
+
+  const doneNodes = [];
+  if (posted) {
+    if (posted.scheduled && new Date(posted.scheduled).getTime() > Date.now()) {
+      doneNodes.push(el('p', {}, `Đã hẹn đăng lúc ${formatShort(posted.scheduled)}. `, link('https://business.facebook.com/latest/posts/scheduled_posts', 'Xem trong Meta Business Suite')));
+    } else {
+      doneNodes.push(el('p', {}, `Đã đăng fanpage ngày ${formatDay(posted.at)}. `, posted.url ? link(posted.url, 'Xem bài') : ''));
+      if (posted.url) doneNodes.push(el('p', {}, link(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(posted.url)}`, 'Chia sẻ về trang cá nhân')));
+    }
+  }
+  $('fb-done').replaceChildren(...doneNodes);
 }
 
-async function open(item) {
-  product = item;
+async function openComposer({ targetKind, item, title, text, imageUrls, defaultSchedule, lackText = '' }) {
+  kind = targetKind;
+  product = targetKind === 'product' ? item : null;
+  article = targetKind === 'article' ? item : null;
   photos = [];
   chosen = [];
   setError('');
   $('fb-connect').hidden = true;
-  $('fb-name').textContent = [product.name, product.storage, product.color].filter(Boolean).join(' ');
-  $('fb-text').value = writePost(product, location.origin + product.path);
-  const lack = lackNote(product)[0]?.textContent;
-  $('fb-lack').textContent = lack ? `${lack}. Bạn bổ sung ở mục Sửa thì bài sẽ đủ thông tin hơn.` : '';
+  $('fb-name').textContent = title;
+  $('fb-text').value = text;
+  $('fb-lack').textContent = lackText;
+  $('fb-logo').checked = true;
+  $('fb-schedule').value = defaultSchedule ? nextSevenAm() : '';
+  setMode(defaultSchedule ? 'schedule' : 'now');
   renderPhotos();
   renderState();
   show('fanpage');
   $('fb-send').disabled = true;
   try {
-    const [status, ...images] = await Promise.all([api('GET', '/fanpage'), ...item.images.map(loadImage)]);
-    if (product !== item) return;
+    const [status, ...images] = await Promise.all([api('GET', '/fanpage'), ...imageUrls.map(loadImage)]);
+    if (currentItem() !== item) return;
     connected = status.connected;
-    photos = images.map((image) => ({ image, zoom: false, shift: 50, canvas: document.createElement('canvas') }));
+    photos = images.map((image) => ({ image, zoom: targetKind === 'article', shift: 50, canvas: document.createElement('canvas') }));
     chosen = photos.slice(0, MAX_PHOTOS);
     renderPhotos();
     renderState();
   } catch (error) {
     if (error.status === 401) return show('login');
-    setError(error.message || 'Chưa mở được ảnh của máy, bạn thử lại nhé.');
+    setError(error.message || 'Chưa mở được ảnh, bạn thử lại nhé.');
   } finally {
     $('fb-send').disabled = false;
   }
 }
-window.openFanpage = open;
 
-/* ---------- Đăng ---------- */
+window.openFanpage = (item) => {
+  const lack = lackNote(item)[0]?.textContent;
+  return openComposer({
+    targetKind: 'product',
+    item,
+    title: [item.name, item.storage, item.color].filter(Boolean).join(' '),
+    text: writePost(item, location.origin + item.path),
+    imageUrls: item.images,
+    defaultSchedule: false,
+    lackText: lack ? `${lack}. Bạn bổ sung ở mục Sửa thì bài sẽ đủ thông tin hơn.` : '',
+  });
+};
+
+function openArticle(item) {
+  return openComposer({
+    targetKind: 'article',
+    item,
+    title: item.title,
+    text: item.postText,
+    imageUrls: item.image ? [item.image] : [],
+    defaultSchedule: !item.posted,
+  });
+}
+
+$('fb-next-article').addEventListener('click', () => {
+  const next = nextUnpostedArticle();
+  if (next) openArticle(next);
+});
+
+/* ---------- Danh sách bài Chia sẻ kiến thức trong trang quản lý ---------- */
+
+function articleStatus(posted) {
+  if (!posted) return el('span', { className: 'art-badge is-new', textContent: 'Chưa đăng' });
+  if (posted.scheduled && new Date(posted.scheduled).getTime() > Date.now()) {
+    return el('span', { className: 'art-badge is-scheduled', textContent: `Đã hẹn ${formatShort(posted.scheduled)}` });
+  }
+  return el('span', { className: 'art-badge is-done', textContent: `Đã đăng ${formatDay(posted.at)}` });
+}
+
+function renderArticles() {
+  const list = $('articles-list');
+  if (!list) return;
+  list.replaceChildren(...articles.map((item) => {
+    const actions = el('div', { className: 'art-actions' },
+      el('button', {
+        type: 'button',
+        className: item.posted ? 'link' : 'btn btn-soft',
+        textContent: item.posted ? 'Xem / hẹn lại' : 'Hẹn lịch 07:00',
+        onclick: () => openArticle(item),
+      }),
+    );
+    if (!item.posted) {
+      actions.append(el('button', {
+        type: 'button',
+        className: 'link',
+        textContent: 'Đã đăng',
+        onclick: async () => {
+          try {
+            item.posted = await api('POST', `/articles/${item.slug}/fanpage/done`);
+            renderArticles();
+          } catch (error) {
+            $('articles-error').textContent = error.message;
+          }
+        },
+      }));
+    }
+    return el('li', {},
+      el('img', { src: item.image, alt: '', loading: 'lazy' }),
+      el('div', { className: 'art-info' },
+        el('strong', {}, el('a', { href: item.path, target: '_blank', rel: 'noopener', textContent: item.title })),
+        articleStatus(item.posted),
+      ),
+      actions,
+    );
+  }));
+}
+
+async function loadArticles() {
+  try {
+    articles = await api('GET', '/articles');
+    $('articles-error').textContent = '';
+    renderArticles();
+  } catch (error) {
+    if ($('articles-error')) $('articles-error').textContent = `Chưa tải được bài kiến thức. ${error.message}`;
+  }
+}
+
+window.articlesFanpage = { load: loadArticles };
+
+/* ---------- Đăng / Hẹn lịch ---------- */
 
 let sure = false; // đăng lại thì hỏi thêm một lần
 
@@ -196,9 +372,21 @@ async function send() {
     return;
   }
   if (!chosen.length) return setError('Bạn chọn ít nhất 1 ảnh nhé.');
-  if (product.posted && !sure) {
+  let scheduleAt = null;
+  if (fbMode === 'schedule') {
+    const val = $('fb-schedule').value;
+    if (!val) return setError('Bạn chọn ngày giờ hẹn đăng nhé.');
+    const ms = new Date(val).getTime();
+    if (!Number.isFinite(ms) || ms < Date.now() + 15 * 60 * 1000) {
+      return setError('Facebook yêu cầu giờ hẹn cách hiện tại ít nhất 15 phút.');
+    }
+    scheduleAt = new Date(ms).toISOString();
+  }
+
+  const item = currentItem();
+  if (item.posted && !sure) {
     sure = true;
-    $('fb-send').textContent = 'Đăng thêm bài nữa?';
+    $('fb-send').textContent = fbMode === 'schedule' ? 'Hẹn thêm bài nữa?' : 'Đăng thêm bài nữa?';
     setTimeout(() => { sure = false; if (!$('fb-send').disabled) renderState(); }, 4000);
     return;
   }
@@ -211,15 +399,17 @@ async function send() {
       $('fb-send').textContent = `Đang gửi ảnh ${i + 1}/${chosen.length}...`;
       ids.push((await api('POST', '/fanpage/photos', blob)).id);
     }
-    $('fb-send').textContent = 'Đang đăng...';
-    const post = await api('POST', `/products/${product.id}/fanpage`, { message: $('fb-text').value, photos: ids, again: Boolean(product.posted) });
-    product.posted = post;
-    renderList();
+    $('fb-send').textContent = scheduleAt ? 'Đang hẹn lịch...' : 'Đang đăng...';
+    const endpoint = kind === 'article' ? `/articles/${item.slug}/fanpage` : `/products/${item.id}/fanpage`;
+    const post = await api('POST', endpoint, { message: $('fb-text').value, photos: ids, again: Boolean(item.posted), scheduleAt });
+    item.posted = post;
+    if (kind === 'article') renderArticles();
+    else renderList();
     const lack = [!post.checkin && 'vị trí Hàm Tân', !post.feeling && 'cảm xúc hạnh phúc'].filter(Boolean).join(' và ');
-    if (lack) setError(`Bài đã lên nhưng Facebook không nhận ${lack}. Bạn thêm trên Facebook nhé.`);
+    if (lack) setError(`Bài đã ${scheduleAt ? 'lên lịch' : 'đăng'} nhưng Facebook không nhận ${lack}.`);
     window.scrollTo(0, 0);
   } catch (error) {
-    setError(error.status === 401 ? 'Phiên đăng nhập đã hết hạn. Bạn đăng nhập lại rồi đăng nhé.' : error.message);
+    setError(error.status === 401 ? 'Phiên đăng nhập đã hết hạn. Bạn đăng nhập lại rồi thử lại nhé.' : error.message);
     connected = (await api('GET', '/fanpage').catch(() => ({ connected }))).connected;
   } finally {
     sure = false;
@@ -228,13 +418,17 @@ async function send() {
     renderState();
   }
 }
+
 $('fb-send').addEventListener('click', send);
 $('fb-back').addEventListener('click', () => show('list-view'));
 
 $('fb-mark').addEventListener('click', async () => {
+  const item = currentItem();
   try {
-    product.posted = await api('POST', `/products/${product.id}/fanpage/done`);
-    renderList();
+    const endpoint = kind === 'article' ? `/articles/${item.slug}/fanpage/done` : `/products/${item.id}/fanpage/done`;
+    item.posted = await api('POST', endpoint);
+    if (kind === 'article') renderArticles();
+    else renderList();
     renderState();
   } catch (error) {
     setError(error.message);

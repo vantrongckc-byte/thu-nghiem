@@ -98,6 +98,16 @@
         </details>
       </section>
 
+      <section class="stats articles-fb" aria-labelledby="articles-fb-title">
+        <div class="stats-head">
+          <h2 id="articles-fb-title">Hẹn lịch bài Chia sẻ kiến thức</h2>
+          <span class="art-tag">Tự gợi ý 07:00 sáng mỗi ngày</span>
+        </div>
+        <p class="hint">Chọn từng bài để xem ảnh có logo, chỉnh câu chữ nếu cần, rồi bấm hẹn lịch gửi thẳng lên fanpage Happy Phone.</p>
+        <p class="error" id="articles-error" role="alert"></p>
+        <ul id="articles-list" class="articles-list"></ul>
+      </section>
+
       <div class="list-head">
         <p id="summary"></p>
         <button type="button" class="btn" id="add">Thêm máy</button>
@@ -229,24 +239,42 @@
           <p class="hint">Chạm để chọn tối đa 4 ảnh. Ảnh số 1 hiện đầu tiên.</p>
           <div class="fb-thumbs" id="fb-thumbs"></div>
         </div>
+        <label class="check fb-logo-opt"><input type="checkbox" id="fb-logo" checked> Gắn logo Happyphone góc dưới phải</label>
       </section>
 
       <section class="step">
-        <h2><b>2</b><label for="fb-text">Xem nội dung</label></h2>
-        <textarea id="fb-text" rows="18" maxlength="5000"></textarea>
+        <h2><b>2</b><label for="fb-text">Xem nội dung &amp; giờ đăng</label></h2>
+        <textarea id="fb-text" rows="16" maxlength="5000"></textarea>
         <p class="hint" id="fb-lack"></p>
+
+        <div class="fb-schedule-box">
+          <div class="range fb-mode" role="group" aria-label="Thời điểm đăng">
+            <button type="button" data-fb-mode="now" aria-pressed="true">Đăng ngay</button>
+            <button type="button" data-fb-mode="schedule" aria-pressed="false">Hẹn lịch đăng</button>
+          </div>
+          <div class="fb-schedule-pick" id="fb-schedule-pick" hidden>
+            <label for="fb-schedule">Giờ đăng trên fanpage</label>
+            <div class="fb-schedule-row">
+              <input id="fb-schedule" type="datetime-local">
+              <button type="button" class="btn btn-soft" id="fb-next-day">+1 ngày (07:00)</button>
+            </div>
+            <p class="hint">Facebook tự đăng đúng giờ đã chọn (cần cách hiện tại ít nhất 15 phút, tối đa 30 ngày).</p>
+          </div>
+        </div>
+
         <div class="fb-more">
           <button type="button" class="link" id="fb-copy">Chép nội dung</button>
           <button type="button" class="link" id="fb-save">Lưu ảnh có logo</button>
           <a href="https://www.facebook.com/groups/282269033377329/" target="_blank" rel="noopener">Mở nhóm Tân Nghĩa</a>
-          <button type="button" class="link" id="fb-mark">Máy này đã đăng rồi</button>
+          <button type="button" class="link" id="fb-mark">Đã đăng rồi</button>
         </div>
       </section>
 
       <div class="save-bar">
         <p class="error" id="fb-error" role="alert"></p>
-        <span class="hint">Bài hiện ra ngay cho mọi người.</span>
+        <span class="hint" id="fb-hint">Bài hiện ra ngay cho mọi người.</span>
         <button type="button" class="btn btn-soft" id="fb-back">Quay lại</button>
+        <button type="button" class="btn btn-outline" id="fb-next-article" hidden>Hẹn bài tiếp theo →</button>
         <button type="button" class="btn" id="fb-send">Đăng công khai</button>
       </div>
     </div>

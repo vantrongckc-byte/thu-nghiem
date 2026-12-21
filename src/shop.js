@@ -38,6 +38,7 @@ export class Shop extends DurableObject {
     this.sql.exec('DROP TABLE IF EXISTS photo_focus');
     this.sql.exec('CREATE TABLE IF NOT EXISTS photo_center (url TEXT PRIMARY KEY, w INTEGER NOT NULL, h INTEGER NOT NULL, x REAL NOT NULL, y REAL NOT NULL)');
     this.sql.exec("CREATE TABLE IF NOT EXISTS posts (id TEXT PRIMARY KEY, busy INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL DEFAULT '', url TEXT NOT NULL DEFAULT '')");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS article_posts (slug TEXT PRIMARY KEY, busy INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL DEFAULT '', scheduled TEXT NOT NULL DEFAULT '', url TEXT NOT NULL DEFAULT '')");
   }
 
   // Máy còn hàng lên trước, trong mỗi nhóm thì máy mới thêm lên trước
@@ -124,6 +125,25 @@ export class Shop extends DurableObject {
 
   markPosted(id, { at, url }) {
     this.sql.exec('INSERT OR REPLACE INTO posts (id, busy, at, url) VALUES (?, 0, ?, ?)', id, at, url);
+  }
+
+  articlePosts() {
+    return this.sql.exec("SELECT slug, at, scheduled, url FROM article_posts WHERE at <> ''").toArray();
+  }
+
+  startPostingArticle(slug, again, busyMs) {
+    const [row] = this.sql.exec('SELECT busy, at FROM article_posts WHERE slug = ?', slug).toArray();
+    if (row && (row.busy > Date.now() || (row.at && !again))) return false;
+    this.sql.exec('INSERT INTO article_posts (slug, busy) VALUES (?1, ?2) ON CONFLICT (slug) DO UPDATE SET busy = ?2', slug, Date.now() + busyMs);
+    return true;
+  }
+
+  stopPostingArticle(slug) {
+    this.sql.exec('UPDATE article_posts SET busy = 0 WHERE slug = ?', slug);
+  }
+
+  markArticlePosted(slug, { at, scheduled = '', url = '' }) {
+    this.sql.exec('INSERT OR REPLACE INTO article_posts (slug, busy, at, scheduled, url) VALUES (?, 0, ?, ?, ?)', slug, at, scheduled, url);
   }
 
   countFails(ip) {

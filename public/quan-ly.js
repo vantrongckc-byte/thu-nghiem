@@ -51,6 +51,7 @@ async function loadList() {
     loadStats();
     loadLeads();
     window.quoteMaker?.load();
+    window.articlesFanpage?.load();
     checkPush().catch((error) => pushState(`Chưa kiểm tra được thông báo. ${error.message}`));
   } catch (error) {
     if (error.status === 401) return show('login');

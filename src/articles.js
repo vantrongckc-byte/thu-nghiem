@@ -513,6 +513,150 @@ export const ARTICLES = [
 export const articlePath = (a) => `/kien-thuc/${a.slug}`;
 export const findArticle = (path) => ARTICLES.find((a) => articlePath(a) === path);
 
+// Mẫu bài chia sẻ lên fanpage cho từng bài kiến thức: ngắn gọn, xuống dòng thoáng mắt, không dính hashtag
+const SHARE_COPY = {
+  'thay-pin-sua-iphone-tai-ham-tan-gia-bao-nhieu': (link) => `Ở Hàm Tân muốn thay pin hay thay màn hình iPhone mà ngại gửi máy đi xa, sợ báo một giá làm xong tính thêm tiền công?
+
+Em ghi công khai hết trên web để bà con mình xem trước cho thoải mái:
+🔹 Thay pin dung lượng cao Molithor trọn gói từ 400k – 1,2 triệu (bảo hành 12 tháng / 500 chu kỳ sạc)
+🔹 Thay màn hình Tiger Soft OLED trọn gói từ 1,1 triệu (ngồi xem làm ~30 phút, bảo hành cảm ứng 12 tháng)
+🔹 Kiểm tra máy & báo giá miễn phí — anh chị đồng ý mới làm, không sửa không mất phí
+
+👉 Xem đủ bảng giá từng đời máy tại đây ạ:
+${link}
+
+📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00
+💬 Cần hỏi lỗi máy cứ nhắn Zalo 09 3330 9192 (Trọng), em tư vấn miễn phí nhé!
+
+#Happyphone #SuaChuaiPhone #ThayPinIphone #HamTan #LamDong`,
+
+  'pin-molithor-co-tot-khong-test-thuc-te': (link) => `Nhiều anh chị hỏi em: "Pin dung lượng cao Molithor có bền không, thay xong có an toàn không?"
+
+Em tổng hợp lại toàn bộ thông tin thật để mình tự xem trước khi quyết định:
+🔋 Test thực tế trên 12 Pro Max mở YouTube (sáng 50%, loa 50%) chạy gần 22 tiếng
+📄 Công khai giấy kiểm định QCVN 101:2020, UN 38.3, MSDS ngay trên web
+⚠️ Nói thẳng luôn chuyện thông báo pin trên iOS và cách sạc để pin bền lâu
+
+👉 Mời cả nhà xem bài chi tiết + video test tại đây ạ:
+${link}
+
+📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00
+💬 Pin máy mình đang chai bao nhiêu % rồi? Bình luận hoặc nhắn Zalo 09 3330 9192 (Trọng), em xem giúp nhé!
+
+#Happyphone #PinMolithor #ThayPinIphone #HamTan #LamDong`,
+
+  'thay-man-hinh-iphone-soft-oled-khac-gi-lcd-oled': (link) => `Bể màn hình iPhone mà hỏi giá thấy chỗ báo rất rẻ, chỗ báo cao hơn — khác nhau ở điểm nào?
+
+Trên thị trường có tới 3 loại màn thay thế (LCD, OLED thường và Soft OLED). Chọn đúng loại sẽ đỡ tiếc tiền về sau:
+📱 Chỉ nứt kính ngoài, hình còn đẹp & cảm ứng mượt → chỉ cần ép kính cho tiết kiệm
+📱 Sọc, chảy mực, liệt cảm ứng → nên chọn Soft OLED (phôi dẻo cùng kiểu màn zin, viền mỏng, dòng Pro có 120Hz)
+🛡️ Thay khoảng 30 phút ngồi xem trực tiếp, không mất dữ liệu
+
+👉 Xem bảng so sánh dễ hiểu giữa 3 loại màn tại đây ạ:
+${link}
+
+📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00
+💬 Màn máy mình bị nứt hay sọc? Gửi ảnh qua Zalo 09 3330 9192 (Trọng), em xem giúp ngay nhé!
+
+#Happyphone #ThayManHinhIphone #SoftOLED #HamTan #LamDong`,
+
+  'kiem-tra-iphone-cu-truoc-khi-mua': (link) => `Đi mua iPhone cũ chỉ nhìn ngoài thấy đẹp 99% là chưa đủ — dễ bỏ sót lỗi ẩn hoặc dính iCloud!
+
+Em gom lại 10 bước tự kiểm tra rất dễ, ai cũng làm được trong 15 phút:
+🔍 Kiểm tra thoát sạch iCloud & không bị khóa kích hoạt
+🔍 Xem mục Linh kiện & lịch sử sửa chữa ngay trong Cài đặt
+🔍 Thử Face ID, True Tone, loa, mic, camera, sóng SIM và soi điểm chết màn hình
+
+👉 Lưu lại 10 bước kiểm tra chi tiết tại đây ạ:
+${link}
+
+📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00
+💬 Mua máy ở đâu cần hỏi cách kiểm tra, cứ nhắn Zalo 09 3330 9192 (Trọng), em chỉ miễn phí nhé!
+
+#Happyphone #KinhNghiemMuaIphone #IphoneCu #HamTan #LamDong`,
+
+  'pin-iphone-bao-nhieu-thi-nen-thay': (link) => `Pin iPhone còn 82% có cần thay liền không, hay đợi dưới 80%? Thay pin có mất dữ liệu hay ảnh hưởng máy không?
+
+Em trả lời ngắn gọn những câu khách hay hỏi nhất:
+🔋 Dưới 80%, máy tự sụp nguồn hoặc tụt pin nhanh bất thường là lúc nên thay
+⚠️ Thấy pin phồng đẩy màn hình lên → ngưng sạc, mang thay sớm cho an toàn
+🛡️ Thay pin không mất dữ liệu, làm 30–60 phút ngồi chờ lấy ngay
+
+👉 Đọc kỹ hướng dẫn tự kiểm tra tình trạng pin tại đây ạ:
+${link}
+
+📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00
+💬 Nhắn Zalo 09 3330 9192 (Trọng) báo đời máy, em gửi giá trọn gói nhé!
+
+#Happyphone #ThayPinIphone #PinMolithor #HamTan #LamDong`,
+
+  'iphone-ban-my-ll-a-vn-a-khac-gi': (link) => `Mua iPhone thấy ghi mã LL/A, VN/A, ZP/A, X/A — chất lượng máy có khác nhau không, và máy lock với quốc tế phân biệt sao?
+
+Nắm 3 điểm này là chọn máy không bao giờ bị hớ:
+📶 Chất lượng phần cứng như nhau, khác chủ yếu ở khe SIM và nơi phân phối
+🇺🇸 iPhone 14 trở lên bản Mỹ (LL/A) chỉ dùng eSIM, không có khe SIM vật lý
+🔒 Kiểm tra máy quốc tế hay lock cực nhanh ngay trong mục Cài đặt > Giới thiệu
+
+👉 Xem chi tiết cách phân biệt từng mã máy tại đây ạ:
+${link}
+
+📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00
+💬 Đang xem máy mà chưa rõ mã nào hợp với mình, nhắn Zalo 09 3330 9192 (Trọng) em xem giúp nhé!
+
+#Happyphone #KienThucIphone #IphoneQuocTe #HamTan #LamDong`,
+
+  'nen-mua-iphone-15-pro-max-hay-16-pro-max-cu': (link) => `Đang phân vân mua iPhone 15 Pro Max hay ráng thêm tiền lên 16 Pro Max cũ?
+
+Cả hai đều có khung titan, cổng USB-C, zoom 5x và dùng được Apple Intelligence, nhưng khác rõ ở 3 điểm:
+📺 16 Pro Max màn lớn hơn (6,9 inch vs 6,7 inch) và pin xem video lâu hơn (33 giờ vs 29 giờ)
+📸 16 Pro Max có nút Điều khiển camera mới và camera góc siêu rộng nâng lên 48MP
+💰 15 Pro Max nhẹ tay hơn và tiết kiệm được một khoản đáng kể
+
+👉 Xem bảng so sánh thẳng thắn giữa 2 máy tại đây ạ:
+${link}
+
+📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00
+💬 Shop đang sẵn cả hai đời cho anh chị cầm thử trực tiếp — nhắn Zalo 09 3330 9192 (Trọng) nhé!
+
+#Happyphone #iPhone15ProMax #iPhone16ProMax #HamTan #LamDong`,
+
+  'iphone-bi-do-man-hinh-khong-tat-nguon-duoc': (link) => `Đang dùng bình thường mà iPhone bỗng đứng hình, vuốt không ăn, bấm nút nguồn cũng không tắt được — đừng vội đem ra tiệm!
+
+Thử trước cách khởi động lại bắt buộc theo hướng dẫn của Apple (không mất dữ liệu):
+1️⃣ Bấm nhanh nút Tăng âm lượng rồi thả
+2️⃣ Bấm nhanh nút Giảm âm lượng rồi thả
+3️⃣ Giữ chặt nút Nguồn khoảng 10–20 giây cho tới khi hiện logo Apple
+
+👉 Xem hướng dẫn chi tiết theo từng đời máy (kèm trường hợp cần kiểm tra phần cứng) tại đây ạ:
+${link}
+
+📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00
+💬 Thử rồi mà máy vẫn không lên, nhắn Zalo 09 3330 9192 (Trọng) em hướng dẫn tiếp nhé!
+
+#Happyphone #SuaChuaiPhone #MeoIphone #HamTan #LamDong`,
+
+  'huawei-pura-x-view-dung-o-viet-nam': (link) => `Huawei Pura X View màn hình gần vuông cực độc, thân mỏng 6,68 mm mà pin tới 7.000 mAh — nhưng dùng ở Việt Nam có tiện không?
+
+Câu hỏi lớn nhất không phải cấu hình mà là ứng dụng trên HarmonyOS 7:
+✅ Dùng được (qua app trung gian): Zalo, Facebook, Messenger, YouTube, Google Maps, VNeID, Shopee…
+⚠️ Chưa dùng được một số app ngân hàng bảo mật cao (như VCB Digibank, Sacombank Pay)
+💡 Rất hợp làm máy phụ chụp đẹp pin trâu, nhưng nên cân nhắc kỹ nếu làm máy chính duy nhất
+
+👉 Xem review thực tế chi tiết + ảnh thật tại đây ạ:
+${link}
+
+📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00
+💬 Cần tư vấn chọn máy hợp nhu cầu cứ nhắn Zalo 09 3330 9192 (Trọng) nhé!
+
+#Happyphone #HuaweiPuraXView #ReviewDienThoai #HamTan #LamDong`,
+};
+
+export function articleSharePost(a, origin) {
+  const link = origin + articlePath(a);
+  if (SHARE_COPY[a.slug]) return SHARE_COPY[a.slug](link);
+  return `${a.title}\n\n${a.description}\n\n👉 Đọc bài chi tiết tại đây ạ:\n${link}\n\n📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00\n💬 Cần tư vấn thêm cứ nhắn Zalo 09 3330 9192 (Trọng) nhé!\n\n#Happyphone #ChiaSeKienThuc #HamTan #LamDong`;
+}
+
 const NAMES = {
   '/san-pham': 'Xem máy đang bán',
   '/sua-chua': 'Bảng giá thay pin, sửa máy',

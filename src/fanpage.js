@@ -104,12 +104,24 @@ async function send(env, token, message, photos, extras) {
   return call(env, token, `${PAGE}/feed`, form);
 }
 
+// Kiểm tra giờ hẹn đăng: Facebook Pages API yêu cầu từ 15 phút tới 30 ngày tính từ hiện tại
+function parseSchedule(value) {
+  if (!value) return null;
+  const ms = Date.parse(value);
+  if (!Number.isFinite(ms)) throw new InvalidProduct('Giờ hẹn đăng không hợp lệ.');
+  const now = Date.now();
+  if (ms < now + 15 * 60 * 1000) throw new InvalidProduct('Facebook yêu cầu hẹn đăng cách hiện tại ít nhất 15 phút.');
+  if (ms > now + 30 * 24 * 60 * 60 * 1000) throw new InvalidProduct('Chỉ hẹn đăng trước tối đa 30 ngày.');
+  return { unix: Math.floor(ms / 1000), iso: new Date(ms).toISOString() };
+}
+
 // Facebook không nhận địa điểm hoặc cảm xúc thì vẫn đăng, chỉ thiếu phần đó
-async function sendWithExtras(env, token, message, photos) {
+async function sendWithExtras(env, token, message, photos, scheduleUnix = null) {
+  const base = scheduleUnix ? { published: 'false', scheduled_publish_time: String(scheduleUnix) } : {};
   const tries = [[true, true], [true, false], [false, true], [false, false]];
   for (const [checkin, feeling] of tries) {
     try {
-      const post = await send(env, token, message, photos, { ...(checkin && { place: HAM_TAN }), ...(feeling && HAPPY) });
+      const post = await send(env, token, message, photos, { ...base, ...(checkin && { place: HAM_TAN }), ...(feeling && HAPPY) });
       return { post, checkin, feeling };
     } catch (error) {
       if (error.code !== 100 || (!checkin && !feeling)) throw error;
@@ -123,6 +135,7 @@ export async function publish(env, product, input) {
   if (!message || message.length > 5000) throw new InvalidProduct('Nội dung bài đang trống hoặc quá dài.');
   if (photos.length > MAX_PHOTOS || !photos.every((id) => /^\d{5,30}$/.test(id))) throw new InvalidProduct('Ảnh của bài không hợp lệ.');
   if (product.sold) throw new InvalidProduct('Máy này đã bán nên không đăng bài nữa.');
+  const schedule = parseSchedule(input.scheduleAt);
   const token = await pageToken(env);
   const db = shop(env);
   // Không để bấm hai lần hoặc mở hai máy mà lên hai bài giống nhau
@@ -132,7 +145,7 @@ export async function publish(env, product, input) {
 
   let sent;
   try {
-    sent = await sendWithExtras(env, token, message, photos);
+    sent = await sendWithExtras(env, token, message, photos, schedule?.unix ?? null);
   } catch (error) {
     if (error instanceof FacebookError) {
       await db.stopPosting(product.id);
@@ -141,7 +154,7 @@ export async function publish(env, product, input) {
     console.error(error);
     throw new InvalidProduct('Mạng bị ngắt giữa chừng nên chưa rõ bài đã lên chưa. Bạn mở fanpage xem trước, chưa thấy bài thì chờ 2 phút rồi đăng lại.');
   }
-  const posted = { at: today(), url: `https://www.facebook.com/${sent.post.id}` };
+  const posted = { at: today(), scheduled: schedule?.iso ?? '', url: `https://www.facebook.com/${sent.post.id}` };
   await db.markPosted(product.id, posted);
   return { ...posted, checkin: sent.checkin, feeling: sent.feeling };
 }
@@ -150,5 +163,40 @@ export async function publish(env, product, input) {
 export async function markPosted(env, product) {
   const posted = { at: today(), url: '' };
   await shop(env).markPosted(product.id, posted);
+  return posted;
+}
+
+// Đăng ngay hoặc hẹn lịch bài Chia sẻ kiến thức lên fanpage
+export async function publishArticle(env, slug, input) {
+  const message = typeof input.message === 'string' ? input.message.trim() : '';
+  const photos = Array.isArray(input.photos) ? input.photos : [];
+  if (!message || message.length > 5000) throw new InvalidProduct('Nội dung bài đang trống hoặc quá dài.');
+  if (photos.length > MAX_PHOTOS || !photos.every((id) => /^\d{5,30}$/.test(id))) throw new InvalidProduct('Ảnh của bài không hợp lệ.');
+  const schedule = parseSchedule(input.scheduleAt);
+  const token = await pageToken(env);
+  const db = shop(env);
+  if (!await db.startPostingArticle(slug, input.again === true, BUSY_MS)) {
+    throw new InvalidProduct('Bài này đã đăng/hẹn lịch hoặc đang xử lý. Bạn bấm lại nếu muốn đăng thêm nhé.');
+  }
+
+  let sent;
+  try {
+    sent = await sendWithExtras(env, token, message, photos, schedule?.unix ?? null);
+  } catch (error) {
+    if (error instanceof FacebookError) {
+      await db.stopPostingArticle(slug);
+      throw await explain(env, error);
+    }
+    console.error(error);
+    throw new InvalidProduct('Mạng bị ngắt giữa chừng nên chưa rõ bài đã lên lịch chưa. Bạn kiểm tra trong Meta Business Suite trước khi gửi lại nhé.');
+  }
+  const posted = { at: today(), scheduled: schedule?.iso ?? '', url: schedule ? '' : `https://www.facebook.com/${sent.post.id}` };
+  await db.markArticlePosted(slug, posted);
+  return { ...posted, checkin: sent.checkin, feeling: sent.feeling };
+}
+
+export async function markArticlePosted(env, slug) {
+  const posted = { at: today(), scheduled: '', url: '' };
+  await shop(env).markArticlePosted(slug, posted);
   return posted;
 }

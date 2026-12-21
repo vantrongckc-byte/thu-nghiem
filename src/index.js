@@ -11,7 +11,8 @@ import homePage from '../views/trang-chu.html';
 import modelPage from '../views/dong-may.html';
 import listPage from '../views/kien-thuc.html';
 import articlePage from '../views/bai-viet.html';
-import { findArticle, renderArticle, renderFeaturedArticles, renderList } from './articles.js';
+import { ARTICLES, articlePath, articleSharePost, findArticle, renderArticle, renderFeaturedArticles, renderList } from './articles.js';
+import { shop } from './shop.js';
 import { GUIDES, renderGuide } from './guides.js';
 import { withLayout } from './layout.js';
 import { attachFocus, saveFocus } from './focus.js';
@@ -125,6 +126,27 @@ async function api(request, env, path, ctx) {
   if (route === 'GET /fanpage') return Response.json(await fanpage.status(env));
   if (route === 'POST /fanpage') return Response.json(await fanpage.connect(env, await readJson(request)));
   if (route === 'POST /fanpage/photos') return Response.json(await fanpage.uploadPhoto(env, request));
+
+  if (route === 'GET /articles') {
+    const origin = new URL(request.url).origin;
+    const rows = await shop(env).articlePosts();
+    const posted = new Map(rows.map((r) => [r.slug, { at: r.at, scheduled: r.scheduled, url: r.url }]));
+    return Response.json(ARTICLES.map((a) => ({
+      slug: a.slug,
+      title: a.title,
+      image: a.image ?? '/images/trong-2.jpg',
+      path: articlePath(a),
+      postText: articleSharePost(a, origin),
+      posted: posted.get(a.slug) ?? null,
+    })));
+  }
+
+  const [, articleSlug, articleAction] = path.match(/^\/articles\/([a-z0-9-]+)\/fanpage(\/done)?$/) ?? [];
+  if (articleSlug && request.method === 'POST') {
+    const found = ARTICLES.find((a) => a.slug === articleSlug);
+    if (!found) return fail(404, 'Không tìm thấy bài viết này.');
+    return Response.json(articleAction ? await fanpage.markArticlePosted(env, found.slug) : await fanpage.publishArticle(env, found.slug, await readJson(request)));
+  }
 
   const [, toPost, action] = path.match(/^\/products\/([a-f0-9]+)\/fanpage(\/done)?$/) ?? [];
   if (toPost && request.method === 'POST') {
