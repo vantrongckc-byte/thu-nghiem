@@ -3,6 +3,7 @@
 // và bị xoá khi sang ngày mới. Không đếm chủ cửa hàng (đang đăng nhập) và các máy quét tự động.
 import crypto from 'node:crypto';
 import { isLoggedIn } from './auth.js';
+import { ARTICLES } from './articles.js';
 import { shop } from './shop.js';
 import { GUIDES } from './guides.js';
 
@@ -22,9 +23,11 @@ export function visitorOf(request, env, day, purpose) {
 }
 
 function sourceOf(agent, from) {
-  if (/FBAN|FBAV|Messenger/i.test(agent) || /(^|\.)(facebook\.com|messenger\.com|fb\.me|m\.me)$/.test(from)) return 'facebook';
-  if (/Zalo/i.test(agent) || /(^|\.)zalo\.(me|vn)$/.test(from)) return 'zalo';
-  if (/(^|\.)google\./.test(from)) return 'google';
+  if (/FBAN|FBAV|Messenger/i.test(agent) || /(^|\.)(facebook\.com|messenger\.com|fb\.me|m\.me)$/i.test(from)) return 'facebook';
+  if (/Zalo/i.test(agent) || /(^|\.)zalo\.(me|vn)$/i.test(from)) return 'zalo';
+  if (/TikTok|BytedanceWebview|musical_ly/i.test(agent) || /(^|\.)tiktok\.com$/i.test(from)) return 'tiktok';
+  if (/(^|\.)(youtube\.com|youtu\.be)$/i.test(from)) return 'youtube';
+  if (/(^|\.)google\./i.test(from)) return 'google';
   return from ? 'other' : 'direct';
 }
 
@@ -36,8 +39,12 @@ export async function record(request, env) {
   if (Number(request.headers.get('Content-Length')) > 1000 || isLoggedIn(request, env)) return done;
 
   const body = await request.json().catch(() => null);
-  const path = normalize(body?.page);
+  const rawPage = String(body?.page ?? '');
+  const path = normalize(rawPage);
   const page = PAGES.includes(path) ? path : null;
+  const pview = rawPage.match(/^\/san-pham\/.*([a-f0-9]{12})$/)?.[1] ?? '';
+  const articleSlug = rawPage.match(/^\/kien-thuc\/([a-z0-9-]+)$/)?.[1] ?? '';
+  const aview = ARTICLES.some((a) => a.slug === articleSlug) ? articleSlug : '';
   const channel = CHANNELS.includes(body?.channel) ? body.channel : null;
   if (!page && !channel) return done;
 
@@ -49,6 +56,8 @@ export async function record(request, env) {
     day,
     visitor: visitorOf(request, env, day, 'dem-khach'),
     page,
+    pview,
+    aview,
     channel,
     product: typeof body.product === 'string' ? body.product : '',
     device: /Mobi|Android|iPhone|iPad/i.test(agent) ? 'phone' : 'computer',
@@ -59,11 +68,16 @@ export async function record(request, env) {
   return done;
 }
 
+const articleTitles = new Map(ARTICLES.map((a) => [a.slug, a.title]));
+
 function summary(rows, names) {
   const pick = (kind) => Object.fromEntries(rows.filter((r) => r.kind === kind).map((r) => [r.key, r.total]));
   const sum = (counts) => Object.values(counts).reduce((a, b) => a + b, 0);
   const pages = pick('page');
   const clicks = pick('click');
+  const rank = (counts, lookup, fallback) => Object.entries(counts)
+    .map(([id, count]) => ({ name: lookup.get(id) ?? fallback, count }))
+    .sort((a, b) => b.count - a.count);
   return {
     visitors: pick('visitor').all ?? 0,
     views: sum(pages),
@@ -72,9 +86,9 @@ function summary(rows, names) {
     clicks,
     devices: pick('device'),
     sources: pick('source'),
-    products: Object.entries(pick('product'))
-      .map(([id, count]) => ({ name: names.get(id) ?? 'Máy đã xoá', count }))
-      .sort((a, b) => b.count - a.count),
+    products: rank(pick('product'), names, 'Máy đã xoá'),
+    viewedProducts: rank(pick('pview'), names, 'Máy đã xoá'),
+    viewedArticles: rank(pick('aview'), articleTitles, 'Bài viết cũ'),
   };
 }
 

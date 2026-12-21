@@ -128,6 +128,14 @@ async function api(request, env, path, ctx) {
   if (route === 'POST /fanpage/photos') return Response.json(await fanpage.uploadPhoto(env, request));
   if (route === 'GET /fanpage/old-links') return Response.json(await fanpage.findOldLinkPosts(env));
   if (route === 'POST /fanpage/migrate-links') return Response.json(await fanpage.migrateOldLinkPosts(env));
+  if (route === 'GET /pixel') return Response.json({ id: (await shop(env).readSetting('meta-pixel')) ?? '' });
+  if (route === 'PUT /pixel') {
+    const id = String((await readJson(request)).id ?? '').trim();
+    if (id && !/^\d{10,20}$/.test(id)) return fail(400, 'Mã Meta Pixel chỉ gồm 10–20 chữ số.');
+    if (id) await shop(env).saveSetting('meta-pixel', id);
+    else await shop(env).removeSetting('meta-pixel');
+    return Response.json({ id });
+  }
 
   if (route === 'GET /articles') {
     const origin = new URL(request.url).origin;
@@ -187,6 +195,13 @@ async function handle(request, env, ctx) {
       },
     });
   }
+  if (path.startsWith('/api/')) return api(request, env, path.slice('/api'.length), ctx);
+  if (MOVED[path]) return Response.redirect(new URL(MOVED[path], url).href, 301);
+  if (path === '/sitemap.xml') {
+    const products = await listWithReactions(env, ctx).catch(() => []);
+    return new Response(sitemap(products, url.origin), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
+  }
+  const pixel = await shop(env).readSetting('meta-pixel').catch(() => '') ?? '';
   if (path === '/') {
     // Kho sản phẩm có trục trặc thì trang giới thiệu vẫn phải mở được, chỉ thiếu dải máy đang bán
     const [products, trust] = await Promise.all([
@@ -196,7 +211,7 @@ async function handle(request, env, ctx) {
       }),
       renderTrust(env),
     ]);
-    return html(withLayout(addHeadTags(homePage, '/', url.origin), '/')
+    return html(withLayout(addHeadTags(homePage, '/', url.origin), '/', true, pixel)
       .replace('<!-- CON_SO -->', () => trust)
       .replace('<!-- MAY_DANG_BAN -->\n', () => {
         // Ô máy lớn cho dòng có trang tìm hiểu, máy còn lại vẫn nằm ở dải thẻ nhỏ bên dưới
@@ -211,11 +226,11 @@ async function handle(request, env, ctx) {
       console.error(error);
       return { note: '', models: [] };
     });
-    return html(withLayout(addHeadTags(repairPage, '/sua-chua', url.origin), '/sua-chua').replace('<!-- BANG_GIA -->', () => prices.renderPrices(list)).replace('<!-- BANG_GIA_MAN_HINH -->', () => prices.renderScreens()));
+    return html(withLayout(addHeadTags(repairPage, '/sua-chua', url.origin), '/sua-chua', true, pixel).replace('<!-- BANG_GIA -->', () => prices.renderPrices(list)).replace('<!-- BANG_GIA_MAN_HINH -->', () => prices.renderScreens()));
   }
   if (path === '/san-pham') {
     const products = await listWithReactions(env, ctx);
-    return html(withLayout(addHeadTags(productsPage, '/san-pham', url.origin), '/san-pham').replace('<!-- DANH_SACH_SAN_PHAM -->', () => renderProducts(products)));
+    return html(withLayout(addHeadTags(productsPage, '/san-pham', url.origin), '/san-pham', true, pixel).replace('<!-- DANH_SACH_SAN_PHAM -->', () => renderProducts(products)));
   }
   if (path.startsWith('/san-pham/')) {
     const id = path.match(/([a-f0-9]{12})$/)?.[1];
@@ -224,7 +239,7 @@ async function handle(request, env, ctx) {
     const product = products.find((p) => p.id === id);
     // Máy đã bị xoá khỏi trang quản lý: đưa khách về danh sách
     if (!product) return Response.redirect(new URL('/san-pham', url).href, 302);
-    return html(withLayout(productTags(fillProductPage(productPage, { ...product, posted: posts.has(id) }, products, url.origin), product, url.origin), '/san-pham', false));
+    return html(withLayout(productTags(fillProductPage(productPage, { ...product, posted: posts.has(id) }, products, url.origin), product, url.origin), '/san-pham', false, pixel));
   }
   const guide = GUIDES.find((g) => g.path === path);
   if (guide) {
@@ -232,13 +247,13 @@ async function handle(request, env, ctx) {
       console.error(error);
       return [];
     });
-    return html(withLayout(guideTags(fillModelPage(renderGuide(modelPage, guide), guide, products, url.origin), guide, url.origin), '/san-pham', false));
+    return html(withLayout(guideTags(fillModelPage(renderGuide(modelPage, guide), guide, products, url.origin), guide, url.origin), '/san-pham', false, pixel));
   }
-  if (path === '/kien-thuc') return html(withLayout(addHeadTags(renderList(listPage), path, url.origin), '/kien-thuc'));
+  if (path === '/kien-thuc') return html(withLayout(addHeadTags(renderList(listPage), path, url.origin), '/kien-thuc', true, pixel));
   const article = findArticle(path);
-  if (article) return html(withLayout(renderArticle(articlePage, article, url.origin), '/kien-thuc', false));
-  if (path === '/quyen-rieng-tu') return html(withLayout(addHeadTags(privacyPage, path, url.origin)));
-  if (path === '/bao-hanh') return html(withLayout(addHeadTags(warrantyPage, path, url.origin)));
+  if (article) return html(withLayout(renderArticle(articlePage, article, url.origin), '/kien-thuc', false, pixel));
+  if (path === '/quyen-rieng-tu') return html(withLayout(addHeadTags(privacyPage, path, url.origin), '', true, pixel));
+  if (path === '/bao-hanh') return html(withLayout(addHeadTags(warrantyPage, path, url.origin), '', true, pixel));
   if (path === '/so-sanh') {
     // Hai mã máy cách nhau dấu phẩy; thiếu máy nào (đã xoá) thì về danh sách máy
     const ids = (url.searchParams.get('may') ?? '').split(',').filter((id) => /^[a-f0-9]{12}$/.test(id)).slice(0, 2);
@@ -246,14 +261,8 @@ async function handle(request, env, ctx) {
     const pair = ids.map((id) => products.find((p) => p.id === id)).filter(Boolean);
     if (pair.length < 2 || pair[0] === pair[1]) return Response.redirect(new URL('/san-pham', url).href, 302);
     const title = pair.map((p) => p.name).join(' và ');
-    return html(withLayout(comparePage.replaceAll('{{TIEU_DE}}', () => title.replace(/[<>&"]/g, '')).replace('<!-- SO_SANH -->', () => renderCompare(...pair, products.filter((p) => !p.sold || pair.includes(p)))), '/san-pham', false));
+    return html(withLayout(comparePage.replaceAll('{{TIEU_DE}}', () => title.replace(/[<>&"]/g, '')).replace('<!-- SO_SANH -->', () => renderCompare(...pair, products.filter((p) => !p.sold || pair.includes(p)))), '/san-pham', false, pixel));
   }
-  if (path === '/sitemap.xml') {
-    const products = await listWithReactions(env, ctx).catch(() => []);
-    return new Response(sitemap(products, url.origin), { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });
-  }
-  if (path.startsWith('/api/')) return api(request, env, path.slice('/api'.length), ctx);
-  if (MOVED[path]) return Response.redirect(new URL(MOVED[path], url).href, 301);
   return html(notFoundPage, 404);
 }
 

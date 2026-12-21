@@ -151,7 +151,23 @@ export function renderProducts(products) {
         <p>Máy đang về thêm. Bạn nhắn Zalo hoặc Facebook để hỏi máy shop đang có nhé.</p>
         <div class="actions contact-actions">${chatButtons()}</div>
       </div>`;
-  return none + (available.length >= 2 ? filterBar(available) : '') + shelves + (sold.length ? shelf('da-ban', 'Đã bán gần đây', sold) : '');
+  const findRequest = `
+      <section class="find-request" aria-labelledby="tim-may-theo-yeu-cau">
+        <h2 id="tim-may-theo-yeu-cau">Chưa thấy máy đúng ý bạn?</h2>
+        <p>Để lại tên máy cần tìm và SĐT Zalo — có máy đẹp về shop quay video nhắn báo bạn đầu tiên, không cần đặt cọc.</p>
+        <form class="callback" data-need="Tìm máy theo yêu cầu" data-done="Shop đã lưu yêu cầu! Có máy đẹp đúng ý shop nhắn Zalo bạn đầu tiên nhé.">
+          <div class="find-request-grid">
+            <input name="want" type="text" maxlength="100" placeholder="Ví dụ: iPhone 15 Pro Max 256GB pin cao" aria-label="Máy bạn đang cần tìm">
+            <div class="callback-row">
+              <input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="Số điện thoại Zalo" aria-label="Số điện thoại Zalo" required>
+              <button class="btn">Nhờ shop tìm máy</button>
+            </div>
+          </div>
+          <input name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="callback-note" role="status"></p>
+        </form>
+      </section>`;
+  return none + (available.length >= 2 ? filterBar(available) : '') + shelves + findRequest + (sold.length ? shelf('da-ban', 'Đã bán gần đây', sold) : '');
 }
 
 // Ô máy lớn kiểu trang chủ Apple: mỗi dòng máy đang bán có trang tìm hiểu (src/guides.js) được một ô,
@@ -435,11 +451,11 @@ function renderProduct(p, others, link) {
               <p class="share-note" role="status"></p>
             </div>
             ${guideFor(p.name) ? `<a class="go guide-link" href="${guideFor(p.name).path}">Tìm hiểu thêm về dòng ${guideFor(p.name).model}</a>` : ''}
-            <form class="callback">
-              <label for="so-goi-lai">Hoặc để lại số, shop gọi lại cho bạn</label>
+            <form class="callback" data-done="${p.sold ? 'Đã lưu số Zalo! Khi về máy tương tự shop nhắn bạn sớm nhé.' : 'Đã nhận số Zalo! Anh Trọng sẽ gửi video quay thực tế máy này cho bạn sớm nhé.'}">
+              <label for="so-goi-lai">${p.sold ? 'Báo Zalo khi về máy tương tự' : 'Nhận video quay thực tế máy này qua Zalo'}</label>
               <div class="callback-row">
-                <input id="so-goi-lai" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="Số điện thoại" required>
-                <button class="btn btn-soft">Gửi</button>
+                <input id="so-goi-lai" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="Số điện thoại Zalo của bạn" required>
+                <button class="btn btn-soft">${p.sold ? 'Báo khi có máy' : 'Nhận video'}</button>
               </div>
               <input name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
               <p class="callback-note" role="status"></p>

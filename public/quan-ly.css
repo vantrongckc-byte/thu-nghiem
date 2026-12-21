@@ -1389,3 +1389,48 @@ label,
   gap: 12px;
   white-space: nowrap;
 }
+
+/* Cài đặt Meta Pixel */
+.pixel-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.pixel-form input {
+  flex: 1 1 240px;
+}
+
+.pixel-form .btn {
+  flex: none;
+  min-height: 46px;
+  padding: 0 18px;
+  white-space: nowrap;
+}
+
+#pixel-badge.is-on {
+  background: #e6f4ea;
+  color: var(--green);
+}
+
+.pixel-guide {
+  margin-top: 12px;
+}
+
+.pixel-guide ol {
+  margin: 10px 0 0 20px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.pixel-guide code {
+  background: var(--bg-soft);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text);
+}

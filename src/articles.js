@@ -761,6 +761,15 @@ export function renderArticle(template, a, origin) {
             <a class="btn" href="https://zalo.me/0933309192" target="_blank" rel="noopener" data-what="Bài viết: ${a.title}" data-message="Chào shop, mình đọc bài &quot;${a.title}&quot; và muốn hỏi thêm.">Nhắn Zalo</a>
             ${a.related.map((path) => `<a class="go" href="${path}">${linkName(path)}</a>`).join('\n            ')}
           </div>
+          <form class="callback" data-need="Đọc bài: ${a.title.replace(/"/g, '&quot;')}" data-done="Đã nhận số Zalo của bạn! Anh Trọng sẽ nhắn tư vấn trực tiếp nhé.">
+            <label for="so-bai-viet">Hoặc để lại SĐT Zalo — anh Trọng nhắn tư vấn trực tiếp</label>
+            <div class="callback-row">
+              <input id="so-bai-viet" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="Số điện thoại Zalo" required>
+              <button class="btn btn-soft">Nhắn cho mình</button>
+            </div>
+            <input name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="callback-note" role="status"></p>
+          </form>
         </div>
         <p class="post-sources">Nguồn: ${a.sources.map(([label, href]) => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`).join(' · ')}</p>
       </div>

@@ -17,6 +17,15 @@
         <button type="button" class="chat-close" aria-label="Đóng khung chat"></button>
       </div>
       <div class="chat-log" role="log" aria-live="polite" tabindex="0" aria-label="Nội dung trò chuyện"></div>
+      <div class="chat-lead">
+        <button type="button" class="chat-lead-toggle" aria-expanded="false">Để lại SĐT Zalo, anh Trọng nhắn trực tiếp</button>
+        <form class="chat-lead-form" hidden>
+          <input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="Nhập SĐT Zalo của bạn" aria-label="Số điện thoại Zalo" required>
+          <input name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit">Gửi</button>
+        </form>
+        <p class="chat-lead-note" role="status"></p>
+      </div>
       <form class="chat-form">
         <input name="q" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder="Nhập câu hỏi của bạn" aria-label="Câu hỏi của bạn">
         <button type="submit" aria-label="Gửi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
@@ -27,7 +36,10 @@
   const opener = document.querySelector('.chat-open');
   const panel = document.getElementById('tro-ly');
   const log = panel.querySelector('.chat-log');
-  const form = panel.querySelector('form');
+  const form = panel.querySelector('.chat-form');
+  const leadToggle = panel.querySelector('.chat-lead-toggle');
+  const leadForm = panel.querySelector('.chat-lead-form');
+  const leadNote = panel.querySelector('.chat-lead-note');
   const input = form.elements.q;
   const phone = matchMedia('(max-width: 600px)');
 
@@ -147,6 +159,56 @@
     input.value = '';
     send(text);
   });
+
+  leadToggle.addEventListener('click', () => {
+    const showForm = leadForm.hidden;
+    leadForm.hidden = !showForm;
+    leadToggle.setAttribute('aria-expanded', String(showForm));
+    leadNote.textContent = '';
+    if (showForm) leadForm.elements.phone.focus();
+  });
+
+  leadForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const raw = leadForm.elements.phone.value;
+    if (!/^\+?[\d\s.()-]{9,16}$/.test(raw.trim())) {
+      leadNote.textContent = 'Bạn nhập số điện thoại giúp mình nhé.';
+      leadForm.elements.phone.focus();
+      return;
+    }
+    const btn = leadForm.querySelector('button');
+    const lastAsk = [...messages].reverse().find((m) => m.role === 'user')?.content || '';
+    const need = lastAsk ? `Trợ lý AI: ${lastAsk.slice(0, 140)}` : 'Tư vấn qua trợ lý AI';
+    btn.disabled = true;
+    leadNote.classList.remove('is-ok');
+    leadNote.textContent = 'Đang gửi…';
+    try {
+      const res = await fetch('/api/goi-lai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          phone: raw,
+          product: document.querySelector('article.detail[data-id]')?.dataset.id,
+          need,
+          link: location.pathname,
+          website: leadForm.elements.website.value,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Gửi chưa được, bạn thử lại nhé.');
+      leadForm.elements.phone.value = '';
+      leadForm.hidden = true;
+      leadToggle.setAttribute('aria-expanded', 'false');
+      leadNote.classList.add('is-ok');
+      leadNote.textContent = 'Đã gửi số Zalo! Anh Trọng sẽ nhắn tư vấn cho bạn sớm nhé.';
+      window.fbq?.('track', 'Lead', { content_name: 'Trợ lý AI' });
+    } catch (error) {
+      leadNote.textContent = error.message.startsWith('Failed') ? 'Mạng đang chập chờn, bạn thử lại nhé.' : error.message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
   window.visualViewport?.addEventListener('resize', fit);
   window.visualViewport?.addEventListener('scroll', fit);
 })();

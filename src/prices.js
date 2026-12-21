@@ -104,11 +104,11 @@ export function renderPrices({ note, models }) {
                 <a href="https://zalo.me/0933309192" class="btn" target="_blank" rel="noopener">Nhắn Zalo đặt lịch</a>
                 <a href="https://m.me/molithorhcm" class="btn btn-light" target="_blank" rel="noopener">Facebook</a>
               </div>
-              <form class="callback">
-                <label for="so-goi-lai">Hoặc để lại số, shop gọi lại cho bạn</label>
+              <form class="callback" data-done="Đã nhận số Zalo của bạn! Shop sẽ nhắn xác nhận lịch làm lấy ngay nhé.">
+                <label for="so-goi-lai">Để lại SĐT Zalo — giữ lịch thay lấy ngay 30 phút</label>
                 <div class="callback-row">
-                  <input id="so-goi-lai" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="Số điện thoại" required>
-                  <button class="btn btn-soft">Gửi</button>
+                  <input id="so-goi-lai" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="Số điện thoại Zalo" required>
+                  <button class="btn btn-soft">Giữ lịch</button>
                 </div>
                 <input name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <p class="callback-note" role="status"></p>
@@ -183,11 +183,11 @@ export function renderScreens() {
                 <a href="https://zalo.me/0933309192" class="btn" target="_blank" rel="noopener">Nhắn Zalo đặt lịch</a>
                 <a href="https://m.me/molithorhcm" class="btn btn-light" target="_blank" rel="noopener">Facebook</a>
               </div>
-              <form class="callback">
-                <label for="so-goi-lai-man-hinh">Hoặc để lại số, shop gọi lại cho bạn</label>
+              <form class="callback" data-done="Đã nhận số Zalo của bạn! Shop sẽ nhắn xác nhận lịch làm lấy ngay nhé.">
+                <label for="so-goi-lai-man-hinh">Để lại SĐT Zalo — giữ lịch thay lấy ngay 30 phút</label>
                 <div class="callback-row">
-                  <input id="so-goi-lai-man-hinh" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="Số điện thoại" required>
-                  <button class="btn btn-soft">Gửi</button>
+                  <input id="so-goi-lai-man-hinh" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="Số điện thoại Zalo" required>
+                  <button class="btn btn-soft">Giữ lịch</button>
                 </div>
                 <input name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <p class="callback-note" role="status"></p>

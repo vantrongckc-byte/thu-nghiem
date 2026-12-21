@@ -50,6 +50,7 @@ async function loadList() {
     show('list-view');
     loadStats();
     loadLeads();
+    loadPixel();
     window.quoteMaker?.load();
     window.articlesFanpage?.load();
     checkPush().catch((error) => pushState(`Chưa kiểm tra được thông báo. ${error.message}`));
@@ -83,7 +84,7 @@ $('logout').addEventListener('click', async () => {
 const LABELS = {
   pages: ['Trang được xem', { '/': 'Giới thiệu', '/sua-chua': 'Sửa chữa', '/san-pham': 'Sản phẩm', '/san-pham/': 'Chi tiết từng máy', '/iphone-air': 'Tìm hiểu iPhone Air', '/oppo-find-x9s': 'Tìm hiểu Oppo Find X9s', '/samsung-galaxy-a16-5g': 'Tìm hiểu Galaxy A16 5G', '/xiaomi-17': 'Tìm hiểu Xiaomi 17', '/honor-pad-x8a': 'Tìm hiểu Honor Pad X8a', '/iphone-16-pro-max': 'Tìm hiểu iPhone 16 Pro Max', '/iphone-15-pro-max': 'Tìm hiểu iPhone 15 Pro Max', '/vivo-v60-lite': 'Tìm hiểu Vivo V60 Lite', '/iphone-17-pro-max': 'Tìm hiểu iPhone 17 Pro Max', '/iphone-14-pro-max': 'Tìm hiểu iPhone 14 Pro Max', '/iphone-12-pro-max': 'Tìm hiểu iPhone 12 Pro Max', '/kien-thuc': 'Chia sẻ kiến thức', '/bao-hanh': 'Chính sách bảo hành', '/so-sanh': 'So sánh máy' }],
   clicks: ['Bấm nút liên hệ', { zalo: 'Zalo', facebook: 'Facebook', call: 'Gọi điện' }],
-  sources: ['Khách đến từ', { facebook: 'Facebook', zalo: 'Zalo', google: 'Google', direct: 'Vào thẳng', other: 'Trang khác' }],
+  sources: ['Khách đến từ', { facebook: 'Facebook', zalo: 'Zalo', tiktok: 'TikTok', youtube: 'YouTube', google: 'Google', direct: 'Vào thẳng', other: 'Trang khác' }],
   devices: ['Thiết bị', { phone: 'Điện thoại', computer: 'Máy tính' }],
 };
 const number = (value) => value.toLocaleString('vi-VN');
@@ -101,7 +102,7 @@ async function loadStats() {
   }
 }
 
-const SOURCE_COLORS = { facebook: '#1877f2', zalo: '#0068ff', google: '#188038', direct: '#52525b', other: '#7c3aed' };
+const SOURCE_COLORS = { facebook: '#1877f2', zalo: '#0068ff', tiktok: '#111111', youtube: '#dc2626', google: '#188038', direct: '#52525b', other: '#7c3aed' };
 const pct = (part, total) => (total ? `${Math.round((part / total) * 100)}%` : '0%');
 
 function statCard(title, ...children) {
@@ -190,9 +191,14 @@ function renderStats() {
   const hiddenPages = pageEntries.filter(([, v]) => v === 0).length;
   const sourceEntries = Object.entries(LABELS.sources[1]).map(([id, label]) => [label, now.sources[id] ?? 0, id]);
 
+  const viewedProducts = (now.viewedProducts ?? []).slice(0, 6).map((p) => [p.name, p.count, p.name]);
+  const viewedArticles = (now.viewedArticles ?? []).slice(0, 6).map((a) => [a.name, a.count, a.name]);
+
   $('stats-more').replaceChildren(
     statCard('Trang được xem', ...barList(pageEntries, { total: now.views, empty: 'Chưa có lượt xem.', hiddenCount: hiddenPages })),
     statCard('Khách đến từ', ...barList(sourceEntries, { total: now.visitors, empty: 'Chưa có dữ liệu nguồn.', colors: SOURCE_COLORS })),
+    statCard('Máy được xem nhiều', ...barList(viewedProducts, { empty: 'Chưa có lượt xem chi tiết máy.' })),
+    statCard('Bài viết được đọc nhiều', ...barList(viewedArticles, { empty: 'Chưa có lượt đọc bài viết.' })),
     statCard('Thiết bị', ...deviceSplit(now.devices ?? {})),
     statCard('Liên hệ & máy được hỏi', ...contactBlock(now.clicks ?? {}, now.products ?? [])),
   );
@@ -242,7 +248,7 @@ function leadRow(lead) {
     el('div', { className: 'lead-actions' },
       el('a', { href: `tel:${lead.phone}`, textContent: 'Gọi' }),
       el('a', { href: `https://zalo.me/${lead.phone}`, target: '_blank', rel: 'noopener', textContent: 'Nhắn Zalo' }),
-      ...(lead.link ? [el('a', { href: lead.link, target: '_blank', textContent: 'Xem máy' })] : []),
+      ...(lead.link ? [el('a', { href: lead.link, target: '_blank', textContent: lead.link.startsWith('/san-pham/') ? 'Xem máy' : 'Xem trang' })] : []),
       done));
 }
 
@@ -724,5 +730,44 @@ $('editor').addEventListener('submit', async (event) => {
 
 $('add').addEventListener('click', () => openEditor(null));
 $('cancel').addEventListener('click', () => show('list-view'));
+
+/* ---------- Meta Pixel (chạy quảng cáo Facebook) ---------- */
+
+function paintPixel(id) {
+  const badge = $('pixel-badge');
+  $('pixel-id').value = id || '';
+  badge.textContent = id ? `Đang bật · ${id}` : 'Chưa bật';
+  badge.classList.toggle('is-on', Boolean(id));
+}
+
+async function loadPixel() {
+  try {
+    const { id } = await api('GET', '/pixel');
+    $('pixel-error').textContent = '';
+    paintPixel(id);
+  } catch (error) {
+    $('pixel-error').textContent = `Chưa kiểm tra được Meta Pixel. ${error.message}`;
+  }
+}
+
+$('pixel-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const button = $('pixel-save');
+  button.disabled = true;
+  $('pixel-error').textContent = '';
+  $('pixel-status').textContent = '';
+  try {
+    const { id } = await api('PUT', '/pixel', { id: $('pixel-id').value.trim() });
+    paintPixel(id);
+    $('pixel-status').textContent = id
+      ? `Đã bật Meta Pixel (${id}) trên toàn bộ website! Facebook sẽ bắt đầu ghi nhận tệp khách từ bây giờ.`
+      : 'Đã tắt Meta Pixel trên website.';
+  } catch (error) {
+    if (error.status === 401) return show('login');
+    $('pixel-error').textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
 
 loadList();

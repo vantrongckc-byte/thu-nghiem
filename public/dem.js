@@ -7,6 +7,12 @@ try {
   from = new URL(document.referrer).hostname;
 } catch { /* vào thẳng trang, không có trang trước */ }
 send({ page: location.pathname, from });
+if (/^\/san-pham\/.+/.test(location.pathname)) {
+  window.fbq?.('track', 'ViewContent', {
+    content_type: 'product',
+    content_name: document.querySelector('h1')?.textContent?.trim() || '',
+  });
+}
 
 document.addEventListener('click', (event) => {
   const link = event.target.closest('a[href^="https://zalo.me"], a[href^="https://m.me"], a[href^="tel:"]');
@@ -16,4 +22,5 @@ document.addEventListener('click', (event) => {
   // Khách đang xem gì: ghi sẵn trên nút, hoặc tên mục chứa nút (vd. "Thay màn hình")
   const what = link.dataset.what || link.closest('section')?.querySelector('h2')?.textContent || '';
   send({ channel, product: link.closest('[data-id]')?.dataset.id, where: location.pathname, what });
+  window.fbq?.('track', 'Contact', { content_name: what || channel });
 });

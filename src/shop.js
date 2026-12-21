@@ -162,7 +162,7 @@ export class Shop extends DurableObject {
     this.sql.exec('DELETE FROM login_fails WHERE ip = ?', ip);
   }
 
-  hit({ day, visitor, page, channel, product, device, source, where = '', what = '' }) {
+  hit({ day, visitor, page, pview = '', aview = '', channel, product, device, source, where = '', what = '' }) {
     const add = (kind, key) => this.sql.exec(
       'INSERT INTO stats (day, kind, key, count) VALUES (?, ?, ?, 1) ON CONFLICT (day, kind, key) DO UPDATE SET count = count + 1',
       day, kind, key,
@@ -179,6 +179,8 @@ export class Shop extends DurableObject {
       add('source', source);
     }
     if (page) add('page', page);
+    if (pview && this.find(pview)) add('pview', pview);
+    if (aview) add('aview', aview);
     if (channel) {
       add('click', channel);
       const known = product && this.find(product) ? product : '';

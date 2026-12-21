@@ -119,6 +119,28 @@
         </div>
       </section>
 
+      <section class="stats pixel-box" aria-labelledby="pixel-title">
+        <div class="stats-head">
+          <h2 id="pixel-title">Meta Pixel (chạy quảng cáo Facebook)</h2>
+          <span class="art-tag" id="pixel-badge">Chưa bật</span>
+        </div>
+        <p class="hint">Dán mã Meta Pixel ID sớm để Facebook âm thầm ghi nhớ tệp khách ghé web (xem máy, bấm Zalo, để lại số). Sau 1 tháng chạy Ads sẽ nhắm đúng người từng quan tâm, giảm chi phí quảng cáo.</p>
+        <form id="pixel-form" class="pixel-form">
+          <input id="pixel-id" name="id" type="text" inputmode="numeric" maxlength="20" autocomplete="off" placeholder="Ví dụ: 123456789012345 (để trống rồi Lưu để tắt)" aria-label="Meta Pixel ID">
+          <button class="btn" id="pixel-save">Lưu Pixel</button>
+        </form>
+        <p class="error" id="pixel-error" role="alert"></p>
+        <p class="saved" id="pixel-status" role="status"></p>
+        <details class="pixel-guide">
+          <summary>Cách lấy Meta Pixel ID (chỉ làm 1 lần, mất 2 phút)</summary>
+          <ol>
+            <li>Vào <b>business.facebook.com/events_manager</b> bằng tài khoản Facebook đang quản lý fanpage Happy Phone.</li>
+            <li>Chọn <b>Kết nối dữ liệu → Web → Meta Pixel</b>, đặt tên <b>Happyphone Web</b> rồi sao chép dãy số <b>ID tập dữ liệu (Dataset / Pixel ID)</b> gồm 15–16 chữ số.</li>
+            <li>Dán dãy số đó vào ô trên và bấm <b>Lưu Pixel</b>. Web sẽ tự động gửi 4 sự kiện chuẩn cho Facebook: <code>PageView</code> (xem trang), <code>ViewContent</code> (xem từng máy), <code>Contact</code> (bấm Zalo/FB/Gọi), <code>Lead</code> (để lại SĐT).</li>
+          </ol>
+        </details>
+      </section>
+
       <div class="list-head">
         <p id="summary"></p>
         <button type="button" class="btn" id="add">Thêm máy</button>

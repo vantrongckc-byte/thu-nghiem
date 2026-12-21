@@ -30,16 +30,16 @@ export async function add(request, env, ctx) {
   if (!phone) return fail(400, 'Số điện thoại chưa đúng, bạn kiểm tra lại giúp mình.');
 
   let need = typeof body.need === 'string' ? body.need.replace(/\s+/g, ' ').trim().slice(0, 300) : '';
-  let link = '';
+  let link = typeof body.link === 'string' && /^\/[a-z0-9/_-]{0,160}$/i.test(body.link) ? body.link : '';
   if (typeof body.product === 'string' && body.product) {
     const p = (await shop(env).list()).find((item) => item.id === body.product);
     if (p) {
       const title = [p.name, p.storage, p.color].filter(Boolean).join(' ');
-      need = p.sold ? `Hỏi máy giống ${title} (máy này đã bán)` : `Hỏi mua ${title}, ${price(p)}`;
+      need = p.sold ? `Hỏi máy giống ${title} (máy này đã bán)` : `Nhận video / hỏi mua ${title}, ${price(p)}`;
       link = productPath(p);
     }
   }
-  if (!need) need = 'Khách muốn shop gọi lại';
+  if (!need) need = 'Khách muốn shop nhắn Zalo / gọi lại';
 
   const day = dayVN();
   const saved = await shop(env).addLead({ day, visitor: visitorOf(request, env, day, 'goi-lai'), phone, need, link }, MAX_PER_VISITOR, MAX_PER_DAY);

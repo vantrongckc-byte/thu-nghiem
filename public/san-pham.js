@@ -32,6 +32,7 @@ if (old) location.replace(old.querySelector('a').href);
     dialog.scrollTop = 0;
     history.pushState({ quick: true }, '', link.href);
     navigator.sendBeacon?.('/api/hit', JSON.stringify({ page: new URL(link.href).pathname, from: '' }));
+    window.fbq?.('track', 'ViewContent', { content_type: 'product', content_name: detail.querySelector('h1')?.textContent?.trim() || '' });
   }
 
   document.addEventListener('click', async (event) => {

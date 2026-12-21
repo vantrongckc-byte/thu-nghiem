@@ -5463,3 +5463,52 @@ body:has(.model-nav) header {
     padding-bottom: 148px;
   }
 }
+
+/* Khối "Chưa thấy máy đúng ý?" trên trang Sản phẩm & ô để lại SĐT trong bài viết */
+.find-request {
+  margin: 40px 0 16px;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--bg-soft);
+}
+
+.find-request h2 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.find-request > p {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 620px;
+}
+
+.find-request .callback {
+  margin-top: 16px;
+}
+
+.find-request-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 10px;
+}
+
+.find-request-grid > input {
+  width: 100%;
+  flex: initial;
+}
+
+.post-ask .callback {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 760px) {
+  .find-request {
+    padding: 20px 16px;
+  }
+  .find-request-grid {
+    grid-template-columns: 1fr;
+  }
+}
