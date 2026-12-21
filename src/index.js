@@ -168,7 +168,7 @@ async function api(request, env, path, ctx) {
 
 async function handle(request, env, ctx) {
   const url = new URL(request.url);
-  if (url.hostname === 'www.happyphonehamtan.com') {
+  if (url.hostname === 'www.happyphonehamtan.com' || (url.hostname === 'happyphone.hamtan.workers.dev' && (request.method === 'GET' || request.method === 'HEAD'))) {
     url.hostname = 'happyphonehamtan.com';
     return Response.redirect(url.href, 301);
   }
