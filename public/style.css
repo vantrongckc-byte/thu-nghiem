@@ -5390,13 +5390,19 @@ body:has(.model-nav) header {
   white-space: nowrap;
 }
 
-/* Khối Chia sẻ kiến thức ở trang chủ */
+/* Khối Chia sẻ kiến thức và lời khen thật ở trang chủ */
 .home-articles {
   padding: 72px 0;
 }
 
-.home-articles .post-list {
+.home-articles .post-list,
+.home-reviews .reviews {
   margin-top: 24px;
+}
+
+.soft .reviews li {
+  background: var(--bg);
+  box-shadow: var(--shade);
 }
 
 /* Thanh chốt đơn nổi ở đáy màn hình điện thoại (trang chi tiết máy) */
