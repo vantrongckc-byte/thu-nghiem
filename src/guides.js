@@ -668,6 +668,72 @@ export const GUIDES = [
     ],
     source: 'Thông số theo trang thông số kỹ thuật của Apple Việt Nam và Wikipedia, cập nhật ngày 20/12/2026.',
   },
+  {
+    path: '/iphone-12-pro-max',
+    compare: { man: ['6,7 inch', 'Super Retina XDR OLED 60Hz'], chip: ['A14 Bionic', 'RAM 6 GB · 5G'], camera: ['12MP', 'Ba camera, tele 2,5x'], pin: ['3.687 mAh', 'Xem video tới 20 giờ'], nang: ['228 g', 'Mỏng 7,4 mm'], nuoc: ['IP68', 'Sâu 6 m trong 30 phút'] },
+    showcaseImage: '/images/may/iphone-12-pro-max.jpg', // ảnh minh hoạ cho ô máy ở trang chủ
+    model: 'iPhone 12 Pro Max',
+    match: /^iphone 12 pro max\b/i,
+    description: 'iPhone 12 Pro Max màn 6,7 inch OLED, khung thép viền vuông, ba camera 12MP có tele 2,5x và LiDAR, chip A14 Bionic có 5G. Thông số, điểm cần lưu ý và máy đang có tại Happyphone, xã Hàm Tân.',
+    share: 'Màn lớn 6,7 inch OLED, khung thép viền vuông sang, ba camera 12MP có tele 2,5x. Xem thông số và máy đang có tại shop.',
+    lead: 'Màn hình lớn 6,7 inch OLED, khung thép viền vuông.<br>Ba camera 12MP có tele 2,5x và cảm biến LiDAR, hỗ trợ 5G.',
+    highlights: [
+      ['6,7 inch', 'Màn Super Retina XDR OLED rộng rãi, xem phim, đọc chữ rõ nét, sáng HDR tới 1.200 nit.'],
+      ['Khung thép', 'Khung thép không gỉ viền phẳng bóng bẩy, mặt trước Ceramic Shield, chống nước IP68.'],
+      ['Ba camera 12MP', 'Chính chống rung dịch chuyển cảm biến, góc siêu rộng và tele zoom quang 2,5x.'],
+      ['A14 Bionic', 'Chip 5 nm, RAM 6 GB, hỗ trợ 5G, dùng mượt các nhu cầu hằng ngày.'],
+      ['Mỏng 7,4 mm', 'Mỏng hơn cả 14 Pro Max, 15 Pro Max và 16 Pro Max dù vẫn dùng màn 6,7 inch.'],
+      ['MagSafe 15W', 'Hỗ trợ sạc không dây nam châm MagSafe 15W và đầy đủ phụ kiện hít lưng.'],
+    ],
+    design: {
+      title: 'Viền vuông khung thép, màn to mà thân mỏng',
+      text: 'Đời Pro Max đầu tiên quay lại thiết kế viền phẳng bằng thép không gỉ, mặt lưng kính nhám và mặt trước Ceramic Shield. Thân máy chỉ dày 7,4 mm, nặng 228 g.',
+      colors: [['#3b5362', 'Xanh Thái Bình Dương'], ['#f3e4c8', 'Vàng'], ['#e6e6e4', 'Bạc'], ['#4b4a48', 'Than Chì']],
+      compare: {
+        title: 'Độ dày thân máy',
+        unit: 'mm',
+        rows: [['iPhone 12 Pro Max', 7.4], ['iPhone 14 Pro Max', 7.85], ['iPhone 15 Pro Max', 8.25], ['iPhone 16 Pro Max', 8.25]],
+      },
+    },
+    sections: [
+      {
+        id: 'camera',
+        nav: 'Camera',
+        title: 'Ba camera 12MP có LiDAR, chụp đêm rõ',
+        facts: [
+          ['Chính 12MP', 'Khẩu f/1.6, chống rung dịch chuyển cảm biến giúp ảnh thiếu sáng ít nhòe hơn.'],
+          ['Tele 12MP, zoom 2,5x', 'Ống kính 65 mm, khẩu f/2.2, chống rung quang học. Chụp chân dung, xóa phông tự nhiên.'],
+          ['Góc siêu rộng & LiDAR', 'Góc nhìn 120°, cảm biến LiDAR hỗ trợ lấy nét nhanh ban đêm và quay video 4K Dolby Vision 60fps.'],
+        ],
+      },
+      {
+        id: 'hieu-nang',
+        nav: 'Hiệu năng và pin',
+        title: 'Đủ mượt hằng ngày, hỗ trợ 5G và MagSafe',
+        facts: [
+          ['Chip A14 Bionic', 'CPU 6 nhân, GPU 4 nhân, RAM 6 GB. Lướt web, mạng xã hội, Zalo, YouTube và đa số game nhẹ–trung bình vẫn ổn định.'],
+          ['Pin 3.687 mAh', 'Xem video tới 20 giờ theo Apple công bố lúc mới ra. Với máy cũ đã chai pin, có thể thay pin dung lượng cao Molithor 4.640 mAh ngay tại shop.'],
+          ['Sạc nhanh & MagSafe', 'Sạc dây đạt 50% trong 30 phút với củ 20W trở lên. Sạc không dây MagSafe tới 15W, chuẩn Qi tới 7,5W.'],
+        ],
+      },
+    ],
+    caveats: {
+      note: 'Đây là máy ra mắt năm 2020. Shop ghi rõ các điểm giới hạn để bạn chọn đúng nhu cầu.',
+      facts: [
+        ['Màn hình 60Hz', 'Chưa có màn hình 120Hz mượt như từ iPhone 13 Pro Max trở lên.'],
+        ['Cổng Lightning', 'Dùng cáp Lightning, không dùng chung dây sạc USB‑C với máy Android hay iPhone 15 trở về sau.'],
+        ['Không có Apple Intelligence', 'Các tính năng AI Apple Intelligence chỉ hỗ trợ từ iPhone 15 Pro trở lên.'],
+        ['Pin cũ thường đã chai', 'Do ra mắt từ 2020, pin zin theo máy thường còn dưới 80%. Shop có sẵn pin dung lượng cao Molithor (bảo hành 12 tháng) nếu bạn muốn thay mới dùng cho sướng.'],
+      ],
+    },
+    faq: [
+      ['iPhone 12 Pro Max dùng năm 2026 còn mượt không?', 'Với nhu cầu phổ thông như nghe gọi, Zalo, Facebook, YouTube, chụp ảnh và chơi game nhẹ–vừa thì chip A14 Bionic cùng 6 GB RAM vẫn đáp ứng tốt, màn 6,7 inch to rõ dễ nhìn.'],
+      ['Pin 12 Pro Max yếu thì thay pin mới có lâu không?', 'Thay pin dung lượng cao Molithor 4.640 mAh ngay tại shop chỉ mất 30–60 phút, bảo hành 12 tháng hoặc 500 chu kỳ sạc.'],
+      ['Máy có chống nước không?', 'Có, đạt chuẩn IP68 (sâu tối đa 6 m trong 30 phút theo Apple lúc xuất xưởng). Tuy nhiên với máy đã qua sử dụng, bạn vẫn nên tránh nước vì nước vào máy không được bảo hành.'],
+      ['Nên mua 12 Pro Max hay ráng lên 14 Pro Max?', '14 Pro Max có màn 120Hz, Dynamic Island, camera 48MP và pin lớn hơn nhưng giá cao hơn đáng kể. Nếu bạn muốn iPhone màn to 6,7 inch, khung thép đẹp, có 5G trong tầm giá dưới 10 triệu thì 12 Pro Max rất hợp lý.'],
+    ],
+    source: 'Thông số theo trang thông số kỹ thuật của Apple và Wikipedia, cập nhật ngày 21/12/2026.',
+  },
 ];
 
 export const guideFor = (name) => GUIDES.find((guide) => guide.match.test(name.trim()));
