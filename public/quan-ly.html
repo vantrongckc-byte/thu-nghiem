@@ -223,6 +223,14 @@
         <div class="field">
           <label for="features">Tình trạng máy</label>
           <textarea id="features" rows="3" maxlength="1500" placeholder="Máy nguyên bản, chưa sửa&#10;Đầy đủ chức năng"></textarea>
+          <div class="quick-chips" data-target="features" aria-label="Chọn nhanh tình trạng máy">
+            <button type="button">+ Máy nguyên bản, chưa sửa chữa</button>
+            <button type="button">+ Đầy đủ chức năng, không lỗi</button>
+            <button type="button">+ Màn hình đẹp, không ám ố</button>
+            <button type="button">+ Face ID nhạy, loa mic rõ</button>
+            <button type="button">+ Hỗ trợ thay pin Molithor giá tốt</button>
+          </div>
+          <p class="hint">Trang máy tự động kèm thêm cam kết kiểm tra kỹ, không iCloud/tài khoản ẩn và bao test 7 ngày.</p>
         </div>
         <div class="field">
           <label for="included">Kèm theo máy</label>
@@ -231,7 +239,12 @@
         <div class="field">
           <label for="delivery">Nhận máy</label>
           <textarea id="delivery" rows="2" maxlength="600" placeholder="Giao lên Sài Gòn trong ngày" aria-describedby="delivery-hint"></textarea>
-          <p class="hint" id="delivery-hint">Địa chỉ và giờ mở cửa đã có sẵn trên trang, bạn không cần ghi.</p>
+          <div class="quick-chips" data-target="delivery" aria-label="Chọn nhanh cách nhận máy">
+            <button type="button">+ Giao lên TP.HCM trong ngày</button>
+            <button type="button">+ Gửi video quay cận máy qua Zalo</button>
+            <button type="button">+ Ship toàn quốc (nhắn Zalo báo phí)</button>
+          </div>
+          <p class="hint" id="delivery-hint">Địa chỉ Hàm Tân, giờ mở cửa, hỗ trợ chép dữ liệu và điểm hẹn TP.HCM đã có sẵn trên trang.</p>
         </div>
         <div class="field">
           <label for="description">Thông tin thêm</label>
@@ -277,6 +290,13 @@
 
       <section class="step">
         <h2><b>2</b><label for="fb-text">Xem nội dung &amp; giờ đăng</label></h2>
+        <div class="fb-writer" id="fb-writer" hidden>
+          <div class="fb-writer-btns">
+            <button type="button" class="btn btn-soft" id="fb-shuffle">🎲 Đổi kiểu khác</button>
+            <button type="button" class="btn btn-outline" id="fb-ai-draft">✨ AI viết bài mới</button>
+          </div>
+          <p class="hint" id="fb-style-note" role="status"></p>
+        </div>
         <textarea id="fb-text" rows="16" maxlength="5000"></textarea>
         <p class="hint" id="fb-lack"></p>
 

@@ -1,7 +1,7 @@
 // Màn hình "Đăng lên fanpage" trong trang quản lý: soạn bài (bán máy hoặc chia sẻ kiến thức),
 // canh ảnh gắn logo, xem thử, đăng ngay hoặc hẹn lịch 07:00 sáng mỗi ngày qua Facebook Pages API.
 // Dùng chung các hàm $, el, api, show, renderList với quan-ly.js.
-import { writePost } from '/bai-dang.js';
+import { STYLE_NAMES, randomStyle, writePost } from '/bai-dang.js';
 
 const MAX_PHOTOS = 4;
 const view = $('fanpage');
@@ -15,6 +15,8 @@ let chosen = []; // các ảnh sẽ đăng, theo thứ tự
 let focused = null; // ảnh đang canh
 let connected = false;
 let fbMode = 'now'; // 'now' | 'schedule'
+let currentStyle = -1;
+let lastAiStyle = '';
 
 const logo = loadImage('/images/logo.png');
 
@@ -249,6 +251,7 @@ async function openComposer({ targetKind, item, title, text, imageUrls, defaultS
   $('fb-name').textContent = title;
   $('fb-text').value = text;
   $('fb-lack').textContent = lackText;
+  if ($('fb-writer')) $('fb-writer').hidden = targetKind !== 'product';
   $('fb-logo').checked = true;
   $('fb-schedule').value = defaultSchedule ? nextSevenAm() : '';
   setMode(defaultSchedule ? 'schedule' : 'now');
@@ -274,16 +277,53 @@ async function openComposer({ targetKind, item, title, text, imageUrls, defaultS
 
 window.openFanpage = (item) => {
   const lack = lackNote(item)[0]?.textContent;
+  currentStyle = randomStyle(currentStyle);
+  lastAiStyle = '';
+  if ($('fb-style-note')) $('fb-style-note').textContent = `Kiểu đang chọn: ${STYLE_NAMES[currentStyle]}`;
   return openComposer({
     targetKind: 'product',
     item,
     title: [item.name, item.storage, item.color].filter(Boolean).join(' '),
-    text: writePost(item, location.origin + item.path),
+    text: writePost(item, location.origin + item.path, { style: currentStyle }),
     imageUrls: item.images,
     defaultSchedule: false,
     lackText: lack ? `${lack}. Bạn bổ sung ở mục Sửa thì bài sẽ đủ thông tin hơn.` : '',
   });
 };
+
+$('fb-shuffle')?.addEventListener('click', () => {
+  if (!product) return;
+  currentStyle = randomStyle(currentStyle);
+  $('fb-text').value = writePost(product, location.origin + product.path, { style: currentStyle });
+  $('fb-style-note').textContent = `Kiểu đang chọn: ${STYLE_NAMES[currentStyle]}`;
+  setError('');
+});
+
+$('fb-ai-draft')?.addEventListener('click', async () => {
+  if (!product) return;
+  const btn = $('fb-ai-draft');
+  const shuffle = $('fb-shuffle');
+  const note = $('fb-style-note');
+  btn.disabled = shuffle.disabled = true;
+  btn.textContent = '✨ Đang viết bài mới...';
+  note.textContent = 'AI đang soạn giọng văn tự nhiên từ đúng thông số máy...';
+  setError('');
+  try {
+    const res = await api('POST', `/products/${product.id}/fanpage/draft`, { prevStyle: lastAiStyle });
+    if (product && res.text) {
+      $('fb-text').value = res.text;
+      lastAiStyle = res.style || '';
+      note.textContent = `AI vừa viết mới · ${res.styleLabel || 'Tự do'}`;
+    }
+  } catch (error) {
+    if (error.status === 401) return show('login');
+    setError(error.message);
+    note.textContent = '';
+  } finally {
+    btn.disabled = shuffle.disabled = false;
+    btn.textContent = '✨ AI viết bài mới';
+  }
+});
 
 function openArticle(item) {
   return openComposer({

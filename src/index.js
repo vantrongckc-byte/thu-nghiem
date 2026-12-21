@@ -158,10 +158,15 @@ async function api(request, env, path, ctx) {
     return Response.json(articleAction ? await fanpage.markArticlePosted(env, found.slug) : await fanpage.publishArticle(env, found.slug, await readJson(request)));
   }
 
-  const [, toPost, action] = path.match(/^\/products\/([a-f0-9]+)\/fanpage(\/done)?$/) ?? [];
+  const [, toPost, action] = path.match(/^\/products\/([a-f0-9]+)\/fanpage(\/done|\/draft)?$/) ?? [];
   if (toPost && request.method === 'POST') {
     const product = (await store.list(env)).find((p) => p.id === toPost);
     if (!product) return fail(404, 'Không tìm thấy sản phẩm này.');
+    if (action === '/draft') {
+      const body = await readJson(request).catch(() => ({}));
+      const link = new URL(request.url).origin + productPath(product);
+      return Response.json(await fanpage.draftProductPost(env, product, link, typeof body.prevStyle === 'string' ? body.prevStyle : ''));
+    }
     return Response.json(action ? await fanpage.markPosted(env, product) : await fanpage.publish(env, product, await readJson(request)));
   }
 

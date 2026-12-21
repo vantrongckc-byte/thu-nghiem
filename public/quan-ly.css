@@ -1434,3 +1434,57 @@ label,
   font-size: 13px;
   color: var(--text);
 }
+
+/* Nút chạm nhanh tình trạng / nhận máy trong form thêm & sửa máy */
+.quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.quick-chips button {
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  min-height: 34px;
+  cursor: pointer;
+}
+
+.quick-chips button[aria-pressed="true"] {
+  background: #e8f2ff;
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Thanh đổi kiểu viết & AI soạn bài fanpage */
+.fb-writer {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.fb-writer[hidden] {
+  display: none;
+}
+
+.fb-writer-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.fb-writer-btns .btn {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+#fb-style-note {
+  margin: 0;
+}

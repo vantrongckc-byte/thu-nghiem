@@ -1,10 +1,54 @@
 // Viết bài đăng fanpage từ thông tin một máy. Dùng chung cho trang quản lý và lệnh soạn bài lam-bai.mjs.
 
-// Câu mở đầu nói với người mua. Claude viết câu riêng cho từng máy, nút trong trang quản lý thì xoay vòng các câu này.
-const OPENINGS = [
-  (name) => `Ai đang tìm ${name} thì xem thử cây này nha 👀`,
-  (name) => `${name} đang chờ chủ mới ở shop em nè 😄`,
-  (name) => `Cả nhà mình ai cần ${name} thì cây này đáng xem lắm nha 💙`,
+export const STYLE_NAMES = [
+  'Thợ test máy kể chuyện',
+  'Đánh thẳng nhu cầu khách',
+  'Gọn sắc nét — đọc 3 giây',
+  'Góc nhìn mua tiết kiệm',
+  'Gần gũi tiệm Hàm Tân',
+];
+
+export function randomStyle(exclude = -1) {
+  const choices = STYLE_NAMES.map((_, i) => i).filter((i) => i !== exclude);
+  return choices[Math.floor(Math.random() * choices.length)] ?? 0;
+}
+
+const pickRandom = (items) => items[Math.floor(Math.random() * items.length)];
+
+const OPENINGS = {
+  tho: [
+    (name) => `Mới test kỹ xong cây ${name} trên bàn, cầm ưng tay nên lên bài liền cho anh chị em xem 👀`,
+    (name) => `Hôm nay tiệm về được cây ${name} nhìn khá ưng mắt, em kiểm tra kỹ từng chức năng rồi mới đăng nè 🙌`,
+    (name) => `Vừa ngồi kiểm tra xong cây ${name}, máy chất nên em chụp ảnh thật đăng luôn cho ai đang tìm 📱`,
+  ],
+  nhuCau: [
+    (name) => `Ai đang tìm ${name} dùng bền, mua về là xài ngay khỏi lo nghĩ thì xem thử cây này nha 👀`,
+    (name) => `Cả nhà mình ai đang ngắm ${name} thì dừng lại vài giây xem cây này, đáng đồng tiền lắm nha 💙`,
+    (name) => `Đang cần lên đời ${name} mà muốn xem tận mắt, test kỹ trước khi xuống tiền? Ghé em xem cây này nhé 👇`,
+  ],
+  tietKiem: [
+    (name) => `Muốn dùng ${name} mà không cần bỏ ra cả đống tiền mua mới? Cây này ở shop em cực kỳ đáng cân nhắc 💡`,
+    (name) => `Tìm ${name} giá hợp lý, mua về có sẵn đủ phụ kiện + bao test 7 ngày cho yên tâm? Xem ngay cây này nhé 👇`,
+    (name) => `Tiết kiệm được một khoản kha khá mà vẫn cầm trên tay ${name} ngon lành — cây này đang sẵn tại tiệm em nè ✨`,
+  ],
+  hamTan: [
+    (name) => `Ở Hàm Tân mà muốn kiếm ${name} cầm thử tận tay trước khi mua thì ghé Happyphone nha 👋`,
+    (name) => `Bà con Hàm Tân – Lâm Đồng ai đang kiếm ${name}? Máy đang nằm sẵn trên kệ, mời ghé tiệm em test thoải mái ☕`,
+    (name) => `${name} đang chờ chủ mới ở thôn Nghĩa Tân, Hàm Tân nè — cứ ghé cầm thử thoải mái, không mua cũng không sao 😄`,
+  ],
+};
+
+const LINK_LINES = [
+  (link) => `👉 Xem ảnh thật và đủ thông số tại đây: ${link}`,
+  (link) => `🔎 Chi tiết máy và ảnh chụp thật em để sẵn trên web: ${link}`,
+  (link) => `📸 Xem trọn bộ ảnh thật + thông số chi tiết: ${link}`,
+];
+
+const CTAS = [
+  '💬 Cần em quay video cận viền, test camera gửi xem trước thì chấm nhẹ bên dưới hoặc nhắn Zalo 09 3330 9192 (Trọng) nhé!',
+  '💬 Anh chị thấy cây này hợp nhu cầu thì bình luận bên dưới hoặc nhắn Zalo 09 3330 9192 (Trọng), em gửi thêm clip thực tế cho xem liền ạ!',
+  '💬 Ai quan tâm cứ để lại bình luận hoặc nhắn Zalo 09 3330 9192 (Trọng) để em giữ máy và quay video chi tiết gửi mình xem nhé!',
+  '💬 Nhắn Zalo 09 3330 9192 (Trọng) hoặc ghé thẳng tiệm cầm thử máy thoải mái nha cả nhà!',
 ];
 
 const list = (text) => (text ?? '').split('\n').map((line) => line.trim()).filter(Boolean);
@@ -131,12 +175,12 @@ function strengths(p) {
   return { hook: found.find((x) => x.hook)?.hook, lines: found.slice(0, 3).map((x) => x.line) };
 }
 
-// Kiểu bài học từ fanpage TrueSmart: câu mở đầu nói đúng nhu cầu của khách, 2–3 dòng điểm mạnh kèm con số thật,
-// link xem thêm ngay sau đó, rồi quà tặng, bảo hành, giá, lời mời nhắn Zalo. Đủ thông số để ở trang của máy.
-// Không chép nguyên mô tả hay bảng thông số vào bài (chủ cửa hàng chê "quá tệ" ngày 18/12/2026).
-export function writePost(p, link, { opening, extra = [] } = {}) {
+// Viết bài theo 5 phong cách khác nhau (tự random hoặc chọn qua `style`) để fanpage không bị lặp một khuôn cứng.
+export function writePost(p, link, { style, opening, extra = [] } = {}) {
   const name = p.name.replace(/^oppo\b/i, 'OPPO');
-  const pick = OPENINGS[parseInt(p.id.slice(-2), 16) % OPENINGS.length];
+  const pickedStyle = Number.isInteger(style) && style >= 0 && style < STYLE_NAMES.length
+    ? style
+    : randomStyle();
   const included = list(p.included).map((item) => item.replace(/^tặng\s+/i, '')).filter(Boolean);
   const points = keyPoints(list(p.features));
   const strong = strengths(p);
@@ -144,36 +188,113 @@ export function writePost(p, link, { opening, extra = [] } = {}) {
   const faults = list(p.description).filter((line) => faulty(line) && noPhone(line) && !points.defects.includes(line));
   const delivery = [...list(p.delivery), ...points.delivery, ...list(p.description).filter((line) => DELIVER.test(line))]
     .filter((line, i, all) => !/hàm tân/i.test(line) && noPhone(line) && all.indexOf(line) === i);
+  const fullName = [name, p.storage, p.color].filter(Boolean).join(' ');
   const intro = [
-    [name, p.storage, p.color].filter(Boolean).join(' '),
+    fullName,
     p.origin && `máy ${lower(p.origin.replace(/^máy /i, ''))}`,
-    // "Đẹp 99" thì ghi thành "đẹp 99%"
     p.condition && lower(p.condition).replace(/(\b\d{2})$/, '$1%'),
   ].filter(Boolean).join(', ');
   const battery = p.battery !== null && `Pin còn ${p.battery}%${p.cycles !== null ? `, mới sạc ${p.cycles} lần` : ''}`;
-  // Máy chưa có điểm mạnh nào đọc được thì nêu 2 thông số chính như cũ
   const specs = !strong.lines.length && points.specs.length && `${points.specs[0]}${points.specs[1] ? `, ${lower(points.specs[1])}` : ''}`;
-  const sections = [
-    [opening || strong.hook || pick(name)],
-    [
-      // Chỉ có tên máy thì dẫn thẳng vào điểm mạnh, khỏi để một dòng trơ trọi
-      intro === name && !battery && !points.states.length && !specs && !extra.length && !points.defects.length && !faults.length && strong.lines.length
-        ? `Điểm đáng tiền của ${name}:`
-        : [intro, battery, ...points.states, specs, ...extra, ...points.defects, ...faults].filter(Boolean).map(sentence).join(' '),
+  const summaryLine = [intro, battery, ...points.states, specs, ...extra, ...points.defects, ...faults]
+    .filter(Boolean).map(sentence).join(' ');
+  const priceText = p.price === null ? 'Inbox em báo giá tốt nhé' : `${p.price.toLocaleString('vi-VN')}đ`;
+  const warrantyText = p.warranty ? p.warranty.replace(/^bảo hành /i, '') : '';
+  const giftText = included.length ? included.map(lower).join(', ') : '';
+  const placeLine = `📍 Thôn Nghĩa Tân, xã Hàm Tân, Lâm Đồng${delivery.map((line) => ` · ${lower(line)}`).join('')} (8h00 – 20h00)`;
+  const linkLine = pickRandom(LINK_LINES)(link);
+  const ctaLine = pickRandom(CTAS);
+  const tags = hashtags(name, delivery);
+
+  let sections;
+  if (pickedStyle === 0) {
+    // 0: Thợ test máy kể chuyện
+    sections = [
+      [opening || pickRandom(OPENINGS.tho)(name)],
+      [summaryLine, ...strong.lines],
+      [
+        `💰 Em để lại: ${priceText}`,
+        giftText && `🎁 Kèm sẵn: ${giftText}`,
+        warrantyText && `🛡️ Bảo hành ${warrantyText} — test thoải mái tại chỗ`,
+      ],
+      [linkLine],
+      [ctaLine, placeLine],
+      [tags],
+    ];
+  } else if (pickedStyle === 2) {
+    // 2: Gọn sắc nét — đọc 3 giây
+    const headline = `🔥 ${fullName}${p.price === null ? '' : ` — ${priceText}`}`;
+    const bullets = [
+      p.origin && `• Xuất xứ: ${p.origin}`,
+      p.condition && `• Ngoại hình: ${p.condition}`,
+      battery && `• ${battery}`,
+      ...points.states.map((s) => `• ${sentence(s).replace(/\.$/, '')}`),
+      ...points.defects.map((s) => `• Lưu ý: ${sentence(s).replace(/\.$/, '')}`),
+      ...faults.map((s) => `• Lưu ý: ${sentence(s).replace(/\.$/, '')}`),
       ...strong.lines,
-    ],
-    [`👉 Xem ảnh thật và đủ thông số: ${link}`],
-    [
-      included.length && `🎁 Tặng kèm ${included.map(lower).join(', ')}`,
-      p.warranty && `🛡️ Bảo hành ${p.warranty.replace(/^bảo hành /i, '')}`,
-      `💰 ${p.price === null ? 'Giá: inbox em nhé' : `${p.price.toLocaleString('vi-VN')}đ`}`,
-    ],
-    [
-      `📍 Máy sẵn ở Hàm Tân${delivery.map((line) => `, ${lower(line)}`).join('')}`,
-      '💬 Bình luận hoặc nhắn Zalo 09 3330 9192 (Trọng), em gửi thêm video máy cho mình xem nhé!',
-      '🕘 Mở cửa 8h00 – 20h00',
-    ],
-    [hashtags(name, delivery)],
-  ];
+    ].filter(Boolean);
+    sections = [
+      [opening || headline],
+      bullets.length ? bullets : [summaryLine],
+      [
+        giftText && `🎁 Tặng kèm: ${giftText}`,
+        warrantyText && `🛡️ Bảo hành: ${warrantyText}`,
+        p.price === null && `💰 Giá: ${priceText}`,
+      ],
+      [linkLine],
+      [ctaLine, placeLine],
+      [tags],
+    ];
+  } else if (pickedStyle === 3) {
+    // 3: Góc nhìn mua tiết kiệm
+    sections = [
+      [opening || pickRandom(OPENINGS.tietKiem)(name)],
+      [
+        `✨ ${summaryLine}`,
+        ...strong.lines,
+      ],
+      [
+        `Vì sao mua ở Happyphone yên tâm hơn:`,
+        warrantyText && `✅ Bảo hành rõ ràng ${warrantyText}`,
+        giftText && `✅ Tặng sẵn ${giftText}, mua về là dùng ngay`,
+        `✅ Giá chỉ ${priceText}`,
+      ],
+      [linkLine],
+      [ctaLine, placeLine],
+      [tags],
+    ];
+  } else if (pickedStyle === 4) {
+    // 4: Gần gũi tiệm Hàm Tân
+    sections = [
+      [opening || pickRandom(OPENINGS.hamTan)(name)],
+      [summaryLine, ...strong.lines],
+      [
+        `💰 Giá công khai: ${priceText}`,
+        warrantyText && `🛡️ ${warrantyText}${giftText ? ` · Tặng kèm ${giftText}` : ''}`,
+      ],
+      [linkLine],
+      [placeLine, ctaLine],
+      [tags],
+    ];
+  } else {
+    // 1: Đánh thẳng nhu cầu khách
+    sections = [
+      [opening || strong.hook || pickRandom(OPENINGS.nhuCau)(name)],
+      [
+        intro === name && !battery && !points.states.length && !specs && !extra.length && !points.defects.length && !faults.length && strong.lines.length
+          ? `Điểm đáng tiền của ${name}:`
+          : summaryLine,
+        ...strong.lines,
+      ],
+      [linkLine],
+      [
+        giftText && `🎁 Tặng kèm ${giftText}`,
+        warrantyText && `🛡️ Bảo hành ${warrantyText}`,
+        `💰 ${p.price === null ? 'Giá: inbox em nhé' : priceText}`,
+      ],
+      [placeLine, ctaLine],
+      [tags],
+    ];
+  }
   return sections.map((lines) => lines.filter(Boolean).join('\n')).filter(Boolean).join('\n\n');
 }

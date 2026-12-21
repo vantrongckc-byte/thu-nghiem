@@ -1,5 +1,6 @@
 // Đăng bài lên fanpage Happy Phone bằng kết nối chính thức của Facebook (Pages API).
 // Bài và ảnh gắn logo được soạn sẵn trên trang quản lý (public/fanpage.js), ở đây chỉ gửi sang Facebook.
+import { answer } from './chat.js';
 import { shop } from './shop.js';
 import { InvalidProduct } from './store.js';
 
@@ -274,4 +275,82 @@ export async function migrateOldLinkPosts(env) {
     }
   }
   return { total: items.length, updated, manual };
+}
+
+/* ---------- AI soạn bài bán máy ngẫu nhiên, tự nhiên cho fanpage ---------- */
+
+const DRAFT_ANGLES = [
+  {
+    id: 'tho-test',
+    label: 'Góc nhìn thợ vừa test máy',
+    guide: 'Viết như anh Trọng vừa kiểm tra kỹ cây máy trên bàn xong, kể tự nhiên ngắn gọn điều mình thích nhất ở cây máy này rồi báo tình trạng thật và giá.',
+  },
+  {
+    id: 'nhu-cau',
+    label: 'Đánh trúng nhu cầu thực tế',
+    guide: 'Mở đầu bằng một câu hỏi trúng nhu cầu đời thường của người mua (chụp ảnh gia đình, pin trâu đi làm, màn to xem video, hoặc máy gọn nhẹ), rồi giải thích vì sao cây máy này hợp.',
+  },
+  {
+    id: 'gon-sac',
+    label: 'Ngắn gọn — đọc 3 giây chốt ý',
+    guide: 'Viết súc tích, nhịp nhanh cho người bận lướt Facebook: dòng đầu nêu bật tên máy + điểm đắt giá + giá tiền, dưới liệt kê 3–4 ý chính rõ ràng và mời nhắn Zalo.',
+  },
+  {
+    id: 'tiet-kiem',
+    label: 'Góc nhìn mua thông minh',
+    guide: 'Nhấn mạnh giá trị thực nhận so với số tiền bỏ ra (có đủ quà tặng kèm, bao test 7 ngày hoàn tiền và bảo hành rõ ràng tại tiệm) để khách thấy yên tâm và đáng tiền.',
+  },
+  {
+    id: 'ham-tan',
+    label: 'Gần gũi địa phương Hàm Tân',
+    guide: 'Giọng thân tình với khách ở Hàm Tân và khu vực lân cận: mời ghé tiệm cầm máy test thoải mái, không mua cũng không sao, có hỗ trợ quay video gửi Zalo cho khách ở xa.',
+  },
+];
+
+export async function draftProductPost(env, product, link, prevStyle = '') {
+  const pool = DRAFT_ANGLES.filter((a) => a.id !== prevStyle);
+  const picked = pool[Math.floor(Math.random() * pool.length)] ?? DRAFT_ANGLES[0];
+  const priceText = product.price === null ? 'Liên hệ (nhắn Zalo báo giá)' : `${product.price.toLocaleString('vi-VN')}đ`;
+  const facts = [
+    `Tên máy: ${product.name}`,
+    product.storage && `Dung lượng: ${product.storage}`,
+    product.color && `Màu sắc: ${product.color}`,
+    product.origin && `Xuất xứ: ${product.origin}`,
+    product.condition && `Ngoại hình: ${product.condition}`,
+    product.battery !== null && `Pin: ${product.battery}%${product.cycles !== null ? ` (đã sạc ${product.cycles} lần)` : ''}`,
+    `Giá bán: ${priceText}`,
+    product.warranty && `Bảo hành: ${product.warranty}`,
+    product.features && `Tình trạng / điểm nổi bật:\n${product.features}`,
+    product.included && `Tặng kèm:\n${product.included}`,
+    product.delivery && `Giao nhận thêm:\n${product.delivery}`,
+    product.description && `Ghi chú thêm:\n${product.description}`,
+    `Đường dẫn xem ảnh thật & thông số: ${link}`,
+  ].filter(Boolean).join('\n');
+
+  const system = `Bạn là người viết bài đăng fanpage Facebook cho tiệm điện thoại Happyphone của anh Trọng tại thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng (mở cửa 8h00 – 20h00, Zalo/SĐT: 09 3330 9192).
+Phong cách lần này: ${picked.label}. ${picked.guide}
+
+Quy tắc bắt buộc:
+- Chỉ viết bài đăng Facebook hoàn chỉnh (120 đến 190 chữ), KHÔNG giải thích, KHÔNG tiêu đề "Bài viết:", KHÔNG dùng dấu ** hay ##.
+- Tuyệt đối trung thực: CHỈ dùng đúng số liệu, tình trạng và giá có trong dữ liệu sản phẩm. KHÔNG tự bịa máy "nguyên bản/zin", không bịa phần trăm pin, chip hay khuyến mãi không có trong dữ liệu.
+- Nếu sản phẩm có ghi lỗi, trầy xước hay đã thay linh kiện thì PHẢI nhắc rõ ràng, lịch sự.
+- Văn phong tiếng Việt tự nhiên như chủ tiệm viết tay, dùng vừa phải 3–6 emoji cho thoáng mắt, chia đoạn ngắn dễ đọc trên điện thoại.
+- Nhất định phải chèn nguyên vẹn đường dẫn sản phẩm (${link}), giá bán, Zalo 09 3330 9192, giờ mở cửa 8h00 – 20h00 và một câu chốt tự nhiên gợi khách bình luận hoặc nhắn Zalo.
+- Cuối bài thêm 4–5 hashtag ngắn gọn không dấu (luôn có #Happyphone #HamTan #LamDong và tên dòng máy).`;
+
+  let text;
+  try {
+    text = await answer(env, [
+      { role: 'system', content: system },
+      { role: 'user', content: `Viết 1 bài đăng bán chiếc máy này thật cuốn hút, khác lạ và tự nhiên:\n\n${facts}` },
+    ], 700, 0.85);
+  } catch (error) {
+    console.error('AI soạn bài fanpage lỗi:', error);
+    throw new InvalidProduct('AI đang bận chút, bạn bấm "Đổi kiểu khác" hoặc thử lại sau vài giây nhé.');
+  }
+
+  // Bảo đảm luôn có đủ link web và SĐT Zalo trong bài
+  if (!text.includes(link)) text += `\n\n👉 Xem ảnh thật & chi tiết máy: ${link}`;
+  if (!/09\s*3330\s*9192/.test(text)) text += '\n💬 Nhắn Zalo 09 3330 9192 (Trọng) để xem thêm video máy nhé!';
+  return { text: text.trim(), style: picked.id, styleLabel: picked.label };
 }

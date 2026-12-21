@@ -408,17 +408,46 @@ function modelNotes(p) {
   return notes;
 }
 
+// Cam kết thật của Happyphone bổ sung tự động khi chủ shop up vội ít dòng (không tự bịa tình trạng phần cứng máy)
+function fullFeatures(p) {
+  const raw = (p.features ?? '').split('\n').map((line) => line.trim()).filter(Boolean);
+  if (p.sold) return raw;
+  const joined = raw.join(' ');
+  const extra = [
+    !/kiểm tra|chức năng/i.test(joined) && 'Đã kiểm tra kỹ đầy đủ chức năng trước khi bán',
+    kindOf(p) === 'iphone'
+      ? (!/icloud|đặt lại|reset/i.test(joined) && 'Không dính iCloud, đặt lại máy sạch trước mặt khách')
+      : (!/tài khoản|đặt lại|reset/i.test(joined) && 'Không dính tài khoản ẩn, đặt lại máy sạch trước mặt khách'),
+    !/bao test|đổi trả|hoàn tiền/i.test(joined) && 'Bao test 7 ngày — lỗi phần cứng trả máy hoàn tiền',
+  ].filter(Boolean);
+  return [...raw, ...extra];
+}
+
+function fullDelivery(p) {
+  const raw = (p.delivery ?? '').split('\n').map((line) => line.trim()).filter(Boolean);
+  const joined = raw.join(' ');
+  const extra = [
+    !/nghĩa tân|hàm tân/i.test(joined) && 'Xem và thử máy trực tiếp tại thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng (8h00 – 20h00 hằng ngày)',
+    !/hỗ trợ chép|cài đặt/i.test(joined) && 'Hỗ trợ chép dữ liệu và cài đặt máy tại chỗ',
+    !/sài gòn|hồ chí minh|tp\.?\s*hcm|ba tháng hai/i.test(joined) && 'Khách ở TP.HCM: nhắn Zalo trước để anh Trọng sắp xếp xem máy khu vực đường Ba Tháng Hai, phường Diên Hồng',
+  ].filter(Boolean);
+  return [...raw, ...extra];
+}
+
 // Nội dung trang từng máy, `others` là các máy khác để khách xem tiếp
 function renderProduct(p, others, link) {
   const bullets = (text, className = '') => `<ul class="${className}">${text.split('\n').filter((line) => line.trim()).map((line) => `<li>${esc(line)}</li>`).join('')}</ul>`;
+  const listHtml = (items, className = '') => `<ul class="${className}">${items.map((line) => `<li>${esc(line)}</li>`).join('')}</ul>`;
   const guide = guideFor(p.name);
   const notes = modelNotes(p);
   const similar = p.sold ? [] : sameRange(p, others);
+  const featureLines = fullFeatures(p);
+  const deliveryLines = fullDelivery(p);
   // Bố cục cố định cho mọi máy, mục nào chưa có thông tin thì ẩn
   const blocks = [
-    p.features && ['Tình trạng máy', bullets(p.features)],
+    featureLines.length && ['Tình trạng máy', listHtml(featureLines)],
     p.included && ['Kèm theo máy', bullets(p.included, 'ticks')],
-    !p.sold && ['Nhận máy', `${p.delivery ? bullets(p.delivery) : ''}<p>Xem máy tại thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng, 8h00 – 20h00.</p>`],
+    !p.sold && ['Nhận máy', listHtml(deliveryLines)],
     notes.length && ['Cần biết', `<ul>${notes.map((note) => `<li>${note}</li>`).join('')}</ul>`],
     !p.sold && ['Khi nhận máy nên kiểm', `${bullets(checklist(p).join('\n'), 'ticks')}${kindOf(p) === 'iphone' ? '<a class="go" href="/kien-thuc/kiem-tra-iphone-cu-truoc-khi-mua">Cách kiểm tra từng bước</a>' : ''}`],
     similar.length && ['Cùng tầm giá tại shop', `<ul class="similar">${similar.map((item) => similarItem(p, item)).join('')}</ul>`, true],

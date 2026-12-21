@@ -731,6 +731,33 @@ $('editor').addEventListener('submit', async (event) => {
 $('add').addEventListener('click', () => openEditor(null));
 $('cancel').addEventListener('click', () => show('list-view'));
 
+// Chạm nhanh để thêm/gỡ dòng gợi ý vào ô Tình trạng máy và Nhận máy
+document.querySelectorAll('.quick-chips').forEach((group) => {
+  const field = $(group.dataset.target);
+  if (!field) return;
+  const sync = () => {
+    const lines = field.value.split('\n').map((s) => s.trim().toLowerCase());
+    group.querySelectorAll('button').forEach((btn) => {
+      const text = btn.textContent.replace(/^\+\s*/, '').trim();
+      btn.setAttribute('aria-pressed', String(lines.includes(text.toLowerCase())));
+    });
+  };
+  group.addEventListener('click', (event) => {
+    const btn = event.target.closest('button');
+    if (!btn) return;
+    const text = btn.textContent.replace(/^\+\s*/, '').trim();
+    const lines = field.value.split('\n').map((s) => s.trim()).filter(Boolean);
+    const idx = lines.findIndex((s) => s.toLowerCase() === text.toLowerCase());
+    if (idx >= 0) lines.splice(idx, 1);
+    else lines.push(text);
+    field.value = lines.join('\n');
+    sync();
+  });
+  field.addEventListener('input', sync);
+  $('editor').addEventListener('reset', () => setTimeout(sync));
+  $('organize').addEventListener('click', () => setTimeout(sync, 100));
+});
+
 /* ---------- Meta Pixel (chạy quảng cáo Facebook) ---------- */
 
 function paintPixel(id) {

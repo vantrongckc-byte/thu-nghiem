@@ -31,11 +31,11 @@ function clean(messages) {
   return list.at(-1)?.role === 'user' ? list : null;
 }
 
-async function ask(env, model, messages, maxTokens) {
+async function ask(env, model, messages, maxTokens, temperature = 0.3) {
   const result = await env.AI.run(model, {
     messages,
     max_tokens: maxTokens,
-    temperature: 0.3,
+    temperature,
     chat_template_kwargs: { enable_thinking: false },
   });
   const text = result.choices?.[0]?.message?.content ?? result.response;
@@ -46,11 +46,11 @@ async function ask(env, model, messages, maxTokens) {
 }
 
 // Hỏi AI chính, chậm quá thì hỏi thêm AI dự phòng và lấy câu tới trước
-export async function answer(env, messages, maxTokens = 500) {
-  const main = ask(env, MAIN_MODEL, messages, maxTokens);
+export async function answer(env, messages, maxTokens = 500, temperature = 0.3) {
+  const main = ask(env, MAIN_MODEL, messages, maxTokens, temperature);
   const backup = Promise.race([wait(BACKUP_AFTER), main.catch(() => {})]).then((done) => {
     if (done) return done;
-    return ask(env, BACKUP_MODEL, messages, maxTokens);
+    return ask(env, BACKUP_MODEL, messages, maxTokens, temperature);
   });
   return Promise.race([
     Promise.any([main, backup]),
