@@ -31,7 +31,7 @@ const store = (origin) => ({
   openingHoursSpecification: [{
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-    opens: '09:30',
+    opens: '08:00',
     closes: '20:00',
   }],
   sameAs: ['https://www.facebook.com/happyphone.com.vn', 'https://www.tiktok.com/@pinmolithorhcm', 'https://www.youtube.com/@molithorhcm'],
@@ -97,7 +97,7 @@ export function productTags(page, p, origin) {
 // Dữ liệu cấu trúc cho 10 trang tìm hiểu dòng máy: hỏi đáp (FAQPage) và đường dẫn điều hướng (BreadcrumbList).
 export function guideTags(page, guide, origin) {
   const url = origin + guide.path;
-  const faq = [...guide.faq, ['Mình xem máy trực tiếp ở đâu?', 'Bạn ghé Happyphone ở thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng, mở cửa 9h30 – 20h00. Nhắn Zalo 09 3330 9192 trước để shop để sẵn máy cho bạn xem.']];
+  const faq = [...guide.faq, ['Mình xem máy trực tiếp ở đâu?', 'Bạn ghé Happyphone ở thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng, mở cửa 8h00 – 20h00. Nhắn Zalo 09 3330 9192 trước để shop để sẵn máy cho bạn xem.']];
   const data = [{
     '@context': 'https://schema.org',
     '@type': 'FAQPage',

@@ -42,7 +42,7 @@ export const FOOTER = `  <footer>
         <div>
           <h2>Happyphone</h2>
           <p>Thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng</p>
-          <p>Mở cửa 9h30 – 20h00</p>
+          <p>Mở cửa 8h00 – 20h00</p>
           <a href="${MAPS_URL}" target="_blank" rel="noopener">Xem đường đi trên Google Maps</a>
         </div>
         <div>

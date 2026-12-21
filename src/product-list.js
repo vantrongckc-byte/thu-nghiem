@@ -270,7 +270,7 @@ function features(p) {
 
 // Dải cuối khung máy: những điều khách cần biết trước khi mua
 const benefits = (p) => `<ul class="benefits">
-            <li>${icon('store')}<span><b>Xem máy tại shop</b>Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00 · <a href="${MAPS_URL}" target="_blank" rel="noopener">Xem bản đồ</a></span></li>
+            <li>${icon('store')}<span><b>Xem máy tại shop</b>Thôn Nghĩa Tân, xã Hàm Tân · 8h00 – 20h00 · <a href="${MAPS_URL}" target="_blank" rel="noopener">Xem bản đồ</a></span></li>
             <li>${icon('chat')}<span><b>Hỏi nhanh qua Zalo</b>09 3330 9192 (Trọng)</span></li>${p.warranty ? `
             <li>${icon('warranty')}<span><b>Bảo hành ${esc(p.warranty)}</b><a href="/bao-hanh">Xem chính sách bảo hành</a></span></li>` : ''}
           </ul>`;
@@ -402,7 +402,7 @@ function renderProduct(p, others, link) {
   const blocks = [
     p.features && ['Tình trạng máy', bullets(p.features)],
     p.included && ['Kèm theo máy', bullets(p.included, 'ticks')],
-    !p.sold && ['Nhận máy', `${p.delivery ? bullets(p.delivery) : ''}<p>Xem máy tại thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng, 9h30 – 20h00.</p>`],
+    !p.sold && ['Nhận máy', `${p.delivery ? bullets(p.delivery) : ''}<p>Xem máy tại thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng, 8h00 – 20h00.</p>`],
     notes.length && ['Cần biết', `<ul>${notes.map((note) => `<li>${note}</li>`).join('')}</ul>`],
     !p.sold && ['Khi nhận máy nên kiểm', `${bullets(checklist(p).join('\n'), 'ticks')}${kindOf(p) === 'iphone' ? '<a class="go" href="/kien-thuc/kiem-tra-iphone-cu-truoc-khi-mua">Cách kiểm tra từng bước</a>' : ''}`],
     similar.length && ['Cùng tầm giá tại shop', `<ul class="similar">${similar.map((item) => similarItem(p, item)).join('')}</ul>`, true],

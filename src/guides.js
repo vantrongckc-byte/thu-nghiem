@@ -767,7 +767,7 @@ ${guide.sections.map((s, i) => `
     <section id="hoi-dap" class="soft">
       <div class="container">
         <h2>Hỏi đáp</h2>
-        <div class="faq">${[...guide.faq, ['Mình xem máy trực tiếp ở đâu?', 'Bạn ghé Happyphone ở thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng, mở cửa 9h30 – 20h00. Nhắn Zalo 09 3330 9192 trước để shop để sẵn máy cho bạn xem.']].map(([q, a]) => `
+        <div class="faq">${[...guide.faq, ['Mình xem máy trực tiếp ở đâu?', 'Bạn ghé Happyphone ở thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng, mở cửa 8h00 – 20h00. Nhắn Zalo 09 3330 9192 trước để shop để sẵn máy cho bạn xem.']].map(([q, a]) => `
           <details>
             <summary>${q}</summary>
             <p>${a}</p>

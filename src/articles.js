@@ -70,7 +70,7 @@ export const ARTICLES = [
 
       <h2>Địa chỉ và giờ làm việc</h2>
       <ul>
-        <li><b>Tại Hàm Tân:</b> Thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng · Mở cửa <b>9h30 – 20h00</b> hằng ngày.</li>
+        <li><b>Tại Hàm Tân:</b> Thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng · Mở cửa <b>8h00 – 20h00</b> hằng ngày.</li>
         <li><b>Zalo / Điện thoại:</b> 09 3330 9192 (anh Trọng, 7 năm kinh doanh iPhone tại TP.HCM về quê mở tiệm).</li>
         <li><b>Khách ở TP. Hồ Chí Minh:</b> shop có cửa hàng đối tác ở đường Ba Tháng Hai, phường Diên Hồng. Bạn nhắn Zalo trước để anh Trọng sắp xếp.</li>
       </ul>
@@ -525,7 +525,7 @@ Em ghi công khai hết trên web để bà con mình xem trước cho thoải m
 👉 Xem đủ bảng giá từng đời máy tại đây ạ:
 ${link}
 
-📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00
+📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 8h00 – 20h00
 💬 Cần hỏi lỗi máy cứ nhắn Zalo 09 3330 9192 (Trọng), em tư vấn miễn phí nhé!
 
 #Happyphone #SuaChuaiPhone #ThayPinIphone #HamTan #LamDong`,
@@ -540,7 +540,7 @@ Em tổng hợp lại toàn bộ thông tin thật để mình tự xem trước
 👉 Mời cả nhà xem bài chi tiết + video test tại đây ạ:
 ${link}
 
-📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00
+📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 8h00 – 20h00
 💬 Pin máy mình đang chai bao nhiêu % rồi? Bình luận hoặc nhắn Zalo 09 3330 9192 (Trọng), em xem giúp nhé!
 
 #Happyphone #PinMolithor #ThayPinIphone #HamTan #LamDong`,
@@ -555,7 +555,7 @@ Trên thị trường có tới 3 loại màn thay thế (LCD, OLED thường v�
 👉 Xem bảng so sánh dễ hiểu giữa 3 loại màn tại đây ạ:
 ${link}
 
-📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00
+📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 8h00 – 20h00
 💬 Màn máy mình bị nứt hay sọc? Gửi ảnh qua Zalo 09 3330 9192 (Trọng), em xem giúp ngay nhé!
 
 #Happyphone #ThayManHinhIphone #SoftOLED #HamTan #LamDong`,
@@ -570,7 +570,7 @@ Em gom lại 10 bước tự kiểm tra rất dễ, ai cũng làm được trong
 👉 Lưu lại 10 bước kiểm tra chi tiết tại đây ạ:
 ${link}
 
-📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00
+📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 8h00 – 20h00
 💬 Mua máy ở đâu cần hỏi cách kiểm tra, cứ nhắn Zalo 09 3330 9192 (Trọng), em chỉ miễn phí nhé!
 
 #Happyphone #KinhNghiemMuaIphone #IphoneCu #HamTan #LamDong`,
@@ -585,7 +585,7 @@ Em trả lời ngắn gọn những câu khách hay hỏi nhất:
 👉 Đọc kỹ hướng dẫn tự kiểm tra tình trạng pin tại đây ạ:
 ${link}
 
-📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00
+📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 8h00 – 20h00
 💬 Nhắn Zalo 09 3330 9192 (Trọng) báo đời máy, em gửi giá trọn gói nhé!
 
 #Happyphone #ThayPinIphone #PinMolithor #HamTan #LamDong`,
@@ -600,7 +600,7 @@ Nắm 3 điểm này là chọn máy không bao giờ bị hớ:
 👉 Xem chi tiết cách phân biệt từng mã máy tại đây ạ:
 ${link}
 
-📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00
+📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 8h00 – 20h00
 💬 Đang xem máy mà chưa rõ mã nào hợp với mình, nhắn Zalo 09 3330 9192 (Trọng) em xem giúp nhé!
 
 #Happyphone #KienThucIphone #IphoneQuocTe #HamTan #LamDong`,
@@ -615,7 +615,7 @@ Cả hai đều có khung titan, cổng USB-C, zoom 5x và dùng được Apple 
 👉 Xem bảng so sánh thẳng thắn giữa 2 máy tại đây ạ:
 ${link}
 
-📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00
+📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 8h00 – 20h00
 💬 Shop đang sẵn cả hai đời cho anh chị cầm thử trực tiếp — nhắn Zalo 09 3330 9192 (Trọng) nhé!
 
 #Happyphone #iPhone15ProMax #iPhone16ProMax #HamTan #LamDong`,
@@ -630,7 +630,7 @@ Thử trước cách khởi động lại bắt buộc theo hướng dẫn của
 👉 Xem hướng dẫn chi tiết theo từng đời máy (kèm trường hợp cần kiểm tra phần cứng) tại đây ạ:
 ${link}
 
-📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00
+📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 8h00 – 20h00
 💬 Thử rồi mà máy vẫn không lên, nhắn Zalo 09 3330 9192 (Trọng) em hướng dẫn tiếp nhé!
 
 #Happyphone #SuaChuaiPhone #MeoIphone #HamTan #LamDong`,
@@ -645,7 +645,7 @@ Câu hỏi lớn nhất không phải cấu hình mà là ứng dụng trên Har
 👉 Xem review thực tế chi tiết + ảnh thật tại đây ạ:
 ${link}
 
-📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00
+📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 8h00 – 20h00
 💬 Cần tư vấn chọn máy hợp nhu cầu cứ nhắn Zalo 09 3330 9192 (Trọng) nhé!
 
 #Happyphone #HuaweiPuraXView #ReviewDienThoai #HamTan #LamDong`,
@@ -654,7 +654,7 @@ ${link}
 export function articleSharePost(a, origin) {
   const link = origin + articlePath(a);
   if (SHARE_COPY[a.slug]) return SHARE_COPY[a.slug](link);
-  return `${a.title}\n\n${a.description}\n\n👉 Đọc bài chi tiết tại đây ạ:\n${link}\n\n📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00\n💬 Cần tư vấn thêm cứ nhắn Zalo 09 3330 9192 (Trọng) nhé!\n\n#Happyphone #ChiaSeKienThuc #HamTan #LamDong`;
+  return `${a.title}\n\n${a.description}\n\n👉 Đọc bài chi tiết tại đây ạ:\n${link}\n\n📍 Happyphone – Thôn Nghĩa Tân, xã Hàm Tân · 8h00 – 20h00\n💬 Cần tư vấn thêm cứ nhắn Zalo 09 3330 9192 (Trọng) nhé!\n\n#Happyphone #ChiaSeKienThuc #HamTan #LamDong`;
 }
 
 const NAMES = {

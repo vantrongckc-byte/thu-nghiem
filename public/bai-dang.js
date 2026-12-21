@@ -171,7 +171,7 @@ export function writePost(p, link, { opening, extra = [] } = {}) {
     [
       `📍 Máy sẵn ở Hàm Tân${delivery.map((line) => `, ${lower(line)}`).join('')}`,
       '💬 Bình luận hoặc nhắn Zalo 09 3330 9192 (Trọng), em gửi thêm video máy cho mình xem nhé!',
-      '🕘 Mở cửa 9h30 – 20h00',
+      '🕘 Mở cửa 8h00 – 20h00',
     ],
     [hashtags(name, delivery)],
   ];

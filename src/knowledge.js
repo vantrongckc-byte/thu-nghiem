@@ -1,7 +1,7 @@
 // Những gì trợ lý AI trên website được biết. Muốn AI trả lời khác đi (ví dụ thêm bảng giá) thì sửa ở đây.
 const SHOP = `# Về cửa hàng
 - Happyphone, chủ cửa hàng là anh Trọng, 7 năm kinh doanh iPhone tại TP. Hồ Chí Minh, nay mở tại quê.
-- Địa chỉ: thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng. Mở cửa 9h30 – 20h00.
+- Địa chỉ: thôn Nghĩa Tân, xã Hàm Tân, tỉnh Lâm Đồng. Mở cửa 8h00 – 20h00.
 - Điện thoại và Zalo: 09 3330 9192. Có thể nhắn Facebook bằng nút trong khung chat.
 - Khách ở TP. Hồ Chí Minh: có cửa hàng đối tác ở đường Ba Tháng Hai, phường Diên Hồng. Khách nhắn Zalo trước để anh Trọng sắp xếp. Bạn không có số nhà hay tên cửa hàng đối tác, khách hỏi thì nói anh Trọng sẽ gửi qua Zalo.
 

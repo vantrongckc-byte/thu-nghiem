@@ -238,7 +238,7 @@ window.quoteMaker = (() => {
     ctx.font = `700 48px ${FONT}`;
     ctx.fillText('Zalo / Gọi: 09 3330 9192 (Trọng)', W / 2, footY + 86);
     ctx.font = `500 30px ${FONT}`;
-    ctx.fillText('Happyphone · Thôn Nghĩa Tân, xã Hàm Tân · 9h30 – 20h00', W / 2, footY + 142);
+    ctx.fillText('Happyphone · Thôn Nghĩa Tân, xã Hàm Tân · 8h00 – 20h00', W / 2, footY + 142);
     return canvas;
   }
 
@@ -251,7 +251,7 @@ window.quoteMaker = (() => {
       `${KINDS[kind].title} ${title} (đã gồm công thay):`,
       ...lines,
       after,
-      'Shop báo giá trước, mình đồng ý mới thay. Thay tại thôn Nghĩa Tân, xã Hàm Tân, mở cửa 9h30 – 20h00.',
+      'Shop báo giá trước, mình đồng ý mới thay. Thay tại thôn Nghĩa Tân, xã Hàm Tân, mở cửa 8h00 – 20h00.',
       `Bảng giá đủ các đời máy: ${location.origin}/sua-chua`,
     ].join('\n');
   }
